@@ -35,7 +35,7 @@ These are real limits, not disclaimers:
 ## Use
 
 ```js
-import { conjugate, conjugatePassive, conjugateQuad, derive, conjugateAny } from 'musarrif';
+import { conjugate, conjugatePassive, conjugateQuad, derive, conjugateAny } from './src/all.js';  // path relative to a clone of this repo; or load dist/musarrif.js with a script tag (global: Musarrif)
 
 const c = conjugate('كتب');
 c.madi[7].word;           // كَتَبَ  (هو)
