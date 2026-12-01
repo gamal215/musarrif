@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مصرّف — تصريف الأفعال العربية</title>
+<style>
+  :root { --ink:#1d2321; --soft:#5c6b66; --line:#dfe5e2; --bg:#fbfbf8; --accent:#2f6b53; --warn:#8a5a00; --chip:#eef4f0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Amiri","Scheherazade New","Noto Naskh Arabic","Times New Roman",serif; line-height:1.9; }
+  main { max-width:1080px; margin:0 auto; padding:40px 24px 80px; }
+  h1 { font-size:2.1rem; margin:0 0 4px; font-weight:700; }
+  .sub { color:var(--soft); margin:0 0 28px; font-size:1.02rem; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:22px; }
+  .row { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; }
+  label { display:block; font-size:.85rem; color:var(--soft); margin-bottom:6px; }
+  input,select { font:inherit; font-size:1.05rem; padding:8px 10px; border:1px solid var(--line);
+    border-radius:9px; background:#fff; color:var(--ink); min-width:120px; }
+  input { min-width:160px; font-size:1.25rem; }
+  button { font:inherit; font-size:1.05rem; padding:9px 22px; border-radius:9px; border:1px solid var(--accent);
+    background:var(--accent); color:#fff; cursor:pointer; }
+  button:hover { filter:brightness(1.08); }
+  h2 { font-size:1.3rem; margin:0 0 10px; }
+  .meta { color:var(--soft); font-size:.95rem; margin:0 0 14px; }
+  table { border-collapse:collapse; width:100%; font-size:1.06rem; }
+  th,td { text-align:right; padding:7px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--soft); font-weight:600; font-size:.9rem; }
+  td.w { font-size:1.2rem; }
+  td.n { color:var(--warn); font-size:.82rem; line-height:1.5; width:42%; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:1.08rem; }
+  .card p { margin:0; color:var(--soft); font-size:.95rem; }
+  .wide { grid-column:1/-1; }
+  .rule { margin-top:34px; }
+  .rule h2 { margin-bottom:14px; }
+  .warn { color:var(--warn); font-size:.9rem; }
+  .note { color:var(--soft); font-size:.88rem; }
+  .chip { display:inline-block; background:var(--chip); border-radius:8px; padding:2px 10px; margin:2px 0; font-size:1.1rem; }
+  .kv { display:flex; gap:10px; align-items:baseline; border-bottom:1px dashed var(--line); padding:5px 0; }
+  .kv b { font-weight:600; font-size:1.15rem; }
+  .kv span { color:var(--soft); font-size:.85rem; }
+  ul.r { margin:8px 0 0; padding-inline-start:18px; color:var(--warn); font-size:.88rem; }
+  code { font-family:"DejaVu Sans Mono",monospace; font-size:.85rem; direction:ltr; display:inline-block; }
+</style>
+<main>
+  <h1>مصرّف</h1>
+  <p class="sub">تصريف الفعل العربي بالأوزان العشرة وكل ضمير، مع قاعدة كل صيغة ومشتقاتها. يعمل في الصفحة نفسها بلا خادم.</p>
+
+  <div class="panel">
+    <div class="row">
+      <div>
+        <label for="root">الجذر (ثلاثة أحرف، أو أربعة للرباعي)</label>
+        <input id="root" value="كتب" maxlength="12" autocomplete="off">
+      </div>
+      <div>
+        <label for="form">الوزن</label>
+        <select id="form"></select>
+      </div>
+      <div>
+        <label for="voice">البناء</label>
+        <select id="voice">
+          <option value="a">معلوم</option>
+          <option value="p">مجهول</option>
+        </select>
+      </div>
+      <div>
+        <label for="vowel">حركة عين المضارع (للثلاثي)</label>
+        <select id="vowel">
+          <option value="">من المعجم أو الافتراضي</option>
+          <option value="a">فتحة (يَفْعَلُ)</option>
+          <option value="i">كسرة (يَفْعِلُ)</option>
+          <option value="u">ضمة (يَفْعُلُ)</option>
+        </select>
+      </div>
+      <div><button id="go">صرّف</button></div>
+    </div>
+    <p class="note" id="hint"></p>
+  </div>
+
+  <div id="out"></div>
+
+  <section class="rule">
+    <h2>دفتر القواعد</h2>
+    <div class="grid">
+      <div class="card"><h3>الأجوف</h3><p>تُقلب عينه ألفًا في الماضي (قال، باع). مع ضمائر المتكلم والمخاطب تُحذف الألف وتُسكَّن العين: قُلْتُ، بِعْتُمْ. في المضارع تظهر الواو أو الياء (يقول، يبيع)، وتُحذف في الجزم (لم يقل)، وتثبت في النصب (لن يقولَ).</p></div>
+      <div class="card"><h3>الناقص</h3><p>تظهر لامه مع المتكلم (دعوت، رميت)، وتُقلب ألفًا مع الغائب المفرد (دعا، رمى)، وتحذف في الجزم (لم يدعُ، لم يرمِ)، وتنصب بفتحة ظاهرة على الياء أو مقدّرة على الألف (لن يرميَ، لن يرضى).</p></div>
+      <div class="card"><h3>الناقص على فَعِلَ</h3><p>إذا كان الماضي مكسور العين (رَضِيَ، وَلِيَ) ظهرت اللام مع أكثر الضمائر: رَضِيتُ، رَضِيَتْ، رَضِيَا، وحُذفت مع واو الجماعة وضُمّ ما قبلها: رَضُوا.</p></div>
+      <div class="card"><h3>المضعّف</h3><p>تُدغم العين في اللام مع الغائب (مدَّ، مدَّتْ، مدُّوا)، ويُفكّ الإدغام مع ضمائر المتكلم والمخاطب (مددتُ، مددتم)، وقبل نون النسوة (مددنَ، يمدُدْنَ). وفي الجزم يجوز الفكّ: لم يمدُدْ.</p></div>
+      <div class="card"><h3>المثال</h3><p>تُحذف فاؤه في الثلاثي مضارعًا وأمرًا (وعد يعد، عِدْ)، وتثبت في المزيد (أوعد، اتَّصل، استوعد). في افتعل تُقلب الواو تاءً وتُدغم: وصل ← اتَّصل.</p></div>
+      <div class="card"><h3>اللفيف المفروق</h3><p>واو في الفاء وياء في اللام (وقى، وفى، ولي). تُحذف الواو من المضارع والأمر: يَقِي، قِ. وفي افتعل تُدغم: اِتَّقَى يَتَّقِي، اِتَّقِ.</p></div>
+      <div class="card"><h3>اللفيف المقرون</h3><p>عين ولام معتلتان (طوى، روى). تُقلب اللام ألفًا مع الغائب، وتعود ياءً مع المتكلم: طَوَى يَطْوِي، طَوَيْتُ. والجزم: لم يَطْوِ.</p></div>
+      <div class="card"><h3>المهموز</h3><p>الهمزة أصلية تُراعى في مقاعدها: أكل ← يأكل، وقرأ ← يقرأ، وسأل ← يسأل. وفي الأمر تُحذف همزة الفاء: كُلْ، خُذْ، مُرْ. وفي افتعل تُقلب تاءً وتُدغم: أخذ ← اتَّخذ.</p></div>
+      <div class="card"><h3>الأفعال الخمسة</h3><p>ترفع بثبوت النون (يفعلون، تفعلين، يفعلان)، وتنصب وتُجزم بحذفها (لن يفعلوا، لم يفعلوا)، وتبقى الألف الفارقة بعد واو الجماعة. ونون النسوة لا تدخل في ذلك (يفعلْنَ في الحالين).</p></div>
+      <div class="card"><h3>الأمر</h3><p>يُبنى على ما يُجزم به المضارع بعد حذف حرف المضارعة: اُكتبْ (همزة وصل مضمومة مع عين مضمومة)، اِجلسْ (مكسورة)، أرسِلْ (همزة قطع)، قُلْ وبِعْ (بلا همزة وصل)، اِرمِ، اُدعُ، قِ.</p></div>
+      <div class="card"><h3>المصدر</h3><p>مصدر الثلاثي سماعي يُؤخذ من المعجم (كتابة، ضرب، علم)، والتطبيق يعرضه من معجم داخلي ويذكر بديله. ومصادر المزيد قياسية: تفعيل، مفاعلة، إفعال، تفعُّل، تفاعُل، انفعال، افتعال، افعلال، استفعال.</p></div>
+      <div class="card"><h3>المبني للمجهول</h3><p>في الثلاثي: يُضمّ أوله ويُكسر ما قبل الآخر (كَتَبَ ← كُتِبَ، يَكْتُبُ ← يُكْتَبُ). وفي المزيد: يُضمّ أوله ويُكسر ما قبل الآخر (عَلَّمَ ← عُلِّمَ، اسْتَخْرَجَ ← اسْتُخْرِجَ). ولا أمر ولا مصدر للمجهول.</p></div>
+      <div class="card"><h3>المشتقات</h3><p>اسم الفاعل من الثلاثي على فاعِل (كاتب) ومن المزيد على وزن المضارع بضم أوله وكسر ما قبل آخره (مُعَلِّم، مُسْتَخْرِج). واسم المفعول على مَفْعُول (مكتوب) ومن المزيد بفتح ما قبل آخره (مُعَلَّم). واسم الزمان والمكان من الثلاثي مَفْعَل أو مَفْعِل، ومن المزيد على وزن اسم المفعول.</p></div>
+      <div class="card"><h3>الجامد والشاذ</h3><p>ليس وعسى ونعم وبئس أفعال جامدة لا مضارع لها ولا أمر (عسى تُستعمل غالبًا مع «أن»). ورأى وأرى ووأى شاذة تُصرَّف على غير القياس: رأى يرى، وأمرها «رَ» على حرف واحد.</p></div>
+      <div class="card"><h3>كان وأخواتها</h3><p>كان وأصبح وأمسى وأضحى وظلّ وبات وصار وليس وما زال وما برح وما فتئ وما انفكّ وما دام: ترفع الاسم وتنصب الخبر. وأفعال الرجاء والشروع: عسى، أوشك، كاد، شرع، أخذ، طفق، جعل، أنشأ.</p></div>
+    </div>
+  </section>
+</main>
+<script src="../dist/musarrif.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const forms = Musarrif.listForms();
+const QUAD_FORMS = [
+  { form: 1, name: 'فَعْلَلَ' }, { form: 2, name: 'تَفَعْلَلَ' },
+  { form: 3, name: 'اِفْعَنْلَلَ' }, { form: 4, name: 'اِفْعَلَلَّ' },
+];
+function fillForms(isQuad) {
+  const list = isQuad ? QUAD_FORMS : forms;
+  $('#form').innerHTML = list.map((f) => `<option value="${f.form}">${f.form} — ${f.name}</option>`).join('');
+}
+fillForms(false);
+
+const bare = (s) => String(s).replace(/[\u064B-\u0652\u0670]/g, '').trim();
+$('#root').addEventListener('input', () => {
+  const b = bare($('#root').value);
+  fillForms(b.length === 4);
+});
+
+function table(rows, title) {
+  if (!rows || !rows.length) return '';
+  const body = rows.map((r) => `<tr><td>${r.pron}</td><td class="w">${r.word || '—'}</td><td class="n">${r.note || ''}</td></tr>`).join('');
+  return `<div class="card"><h2>${title}</h2><table><thead><tr><th>الضمير</th><th>الصيغة</th><th>القاعدة</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function card(title, inner) { return `<div class="card"><h2>${title}</h2>${inner}</div>`; }
+
+function derivCard(d) {
+  if (!d || d.error) return '';
+  const line = (k, v, note) => v ? `<div class="kv"><span>${k}</span><b>${v}</b>${note ? `<span>${note}</span>` : ''}</div>` : '';
+  let html = '';
+  html += line('اسم الفاعل', d.fa && d.fa.word);
+  html += line('اسم المفعول', d.mf && d.mf.word);
+  if (d.mubalagha && d.mubalagha.length) html += `<div class="kv"><span>صيغ المبالغة (محتملة)</span><b>${d.mubalagha.map((x) => x.word).join(' · ')}</b></div>`;
+  if (d.zamanMakan && d.zamanMakan.length) html += `<div class="kv"><span>الزمان والمكان</span><b>${d.zamanMakan.map((x) => x.word).join(' · ')}</b></div>`;
+  if (d.ala && d.ala.length) html += `<div class="kv"><span>اسم الآلة (محتملة)</span><b>${d.ala.map((x) => x.word).join(' · ')}</b></div>`;
+  if (d.tafdil) html += line('اسم التفضيل', d.tafdil.word, d.tafdil.shadh ? 'شاذ' : '');
+  if (d.masdar && d.masdar.word) html += line('المصدر', d.masdar.word, d.masdar.others && d.masdar.others.length ? 'وأيضًا: ' + d.masdar.others.join('، ') : '');
+  const w = (d.warnings || []).filter((x) => /مبالغة|الآلة|التفضيل/.test(x));
+  return card('المشتقات', html + (w.length ? `<ul class="r">${w.map((x) => `<li>${x}</li>`).join('')}</ul>` : ''));
+}
+
+function run() {
+  const root = $('#root').value.trim();
+  const b = bare(root);
+  const form = +$('#form').value;
+  const mv = $('#vowel').value;
+  const voice = $('#voice').value;
+  const out = $('#out');
+  const isQuad = b.length === 4;
+
+  let c, title, extra = '';
+  if (isQuad) {
+    c = voice === 'p' ? Musarrif.conjugateQuadPassive(root, { form }) : Musarrif.conjugateQuad(root, { form });
+    if (c && c.error) { out.innerHTML = `<div class="panel warn">${c.error}</div>`; $('#hint').textContent = ''; return; }
+    $('#hint').textContent = `الرباعي — ${c.formName || ''}`;
+  } else {
+    const irr = Musarrif.conjugateIrregular(root);
+    if (irr) {
+      c = irr;
+      $('#hint').textContent = `${c.formName} — ${c.type}`;
+      const parts = [table(c.madi, 'الماضي')];
+      if (c.mudari) {
+        parts.push(table(c.mudari.marfu, 'المضارع المرفوع'), table(c.mudari.mansub, 'المنصوب'), table(c.mudari.majzum, 'المجزوم'));
+      }
+      if (c.amr) parts.push(table(c.amr, 'الأمر'));
+      const mas = c.masdar ? card('المصدر', `<div class="kv"><b>${c.masdar.word}</b><span>${c.masdar.note || ''}</span></div>`) : '';
+      const rules = c.rules && c.rules.length ? card('لماذا', `<ul class="r">${c.rules.map((x) => `<li>${x}</li>`).join('')}</ul>`) : '';
+      const note = card('تنبيه', `<p>${c.note}</p>`);
+      out.innerHTML = `<div class="grid">${note}${mas}${rules}${parts.join('')}</div>`;
+      return;
+    }
+    if (voice === 'p') {
+      c = Musarrif.conjugatePassive(root, { form, mudariVowel: mv || undefined });
+    } else {
+      c = Musarrif.conjugate(root, { form, mudariVowel: mv || undefined });
+    }
+    if (c.error) { out.innerHTML = `<div class="panel warn">${c.error}</div>`; $('#hint').textContent = ''; return; }
+    $('#hint').textContent = `${c.formName} — ${c.typeName}${c.typeNote ? ' — ' + c.typeNote : ''}`;
+  }
+
+  const masdar = (c.masdar && c.masdar.word) ? c.masdar.word : (voice === 'p' ? '—' : 'غير قياسي');
+  const masdarNote = c.masdar ? (c.masdar.note || '') + (c.masdar.others && c.masdar.others.length ? ' — وأيضًا: ' + c.masdar.others.join('، ') : '') : 'لا مصدر للمبني للمجهول';
+  const warn = (c.warnings || []).length ? `<p class="warn">${c.warnings.join('<br>')}</p>` : '';
+  const deriv = (voice === 'a' && !isQuad) ? derivCard(Musarrif.derive(root, { form, mudariVowel: mv || undefined })) : '';
+  const quadDeriv = (isQuad && c.fa) ? card('المشتقات', `<div class="kv"><span>اسم الفاعل</span><b>${c.fa.word}</b></div><div class="kv"><span>اسم المفعول</span><b>${c.mf.word}</b></div>`) : '';
+
+  out.innerHTML = `<div class="grid">
+    ${table(c.madi, 'الماضي')}
+    ${table(c.mudari.marfu, 'المضارع المرفوع')}
+    ${table(c.mudari.mansub, 'المضارع المنصوب')}
+    ${table(c.mudari.majzum, 'المضارع المجزوم')}
+    ${c.amr ? table(c.amr, 'الأمر') : ''}
+    ${card('المصدر', `<div class="kv"><b>${masdar}</b></div><p class="note">${masdarNote}</p>${warn}`)}
+    ${deriv || quadDeriv}
+  </div>`;
+}
+// ?root=رأى&form=10&voice=p  لفتح الصفحة على مثال بعينه
+const qp = new URLSearchParams(location.search);
+if (qp.get('root')) { $('#root').value = qp.get('root'); fillForms(bare(qp.get('root')).length === 4); }
+if (qp.get('form')) $('#form').value = qp.get('form');
+if (qp.get('voice')) $('#voice').value = qp.get('voice');
+$('#go').addEventListener('click', run);
+$('#root').addEventListener('keydown', (e) => { if (e.key === 'Enter') run(); });
+$('#form').addEventListener('change', run);
+$('#voice').addEventListener('change', run);
+run();
+</script>
+</html>
