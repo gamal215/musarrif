@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this tool, please cite it as below."
+title: "مصرّف — Arabic verb conjugator"
+abstract: "Rule-based conjugation of Arabic verbs in the ten forms for all thirteen pronouns, with the grammar rule attached to every form: the passive, the four-root verb, the derived nouns, and hand-written irregular and frozen verbs."
+authors:
+  - family-names: "أيمن"
+    given-names: "جمال"
+    alias: "Gamal Ayman"
+    orcid: "https://orcid.org/0009-0009-6853-7174"
+version: 0.2.1
+date-released: 2026-12-01
+license: Apache-2.0
+repository-code: "https://github.com/gamal215/musarrif"
+keywords:
+  - arabic
+  - conjugation
+  - grammar
+  - education
