@@ -1,0 +1,37 @@
+{
+  "name": "musarrif",
+  "version": "0.2.1",
+  "description": "تصريف الأفعال العربية بالأوزان العشرة، المبني للمجهول، الرباعي، المشتقات، والأفعال الشاذة — Arabic verb conjugator, rule-based, offline.",
+  "type": "module",
+  "main": "src/all.js",
+  "exports": {
+    ".": "./src/all.js"
+  },
+  "files": [
+    "src",
+    "dist",
+    "demo",
+    "test",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "CITATION.cff"
+  ],
+  "scripts": {
+    "test": "node test/test.mjs",
+    "build": "esbuild src/all.js --bundle --format=iife --global-name=Musarrif --outfile=dist/musarrif.js"
+  },
+  "keywords": [
+    "arabic",
+    "conjugation",
+    "verbs",
+    "نحو",
+    "صرف",
+    "تعليم"
+  ],
+  "author": "جمال أيمن (Gamal Ayman)",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
