@@ -1,0 +1,1508 @@
+var Musarrif = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // src/all.js
+  var all_exports = {};
+  __export(all_exports, {
+    IRREGULAR: () => IRREGULAR,
+    JAMID: () => JAMID,
+    LEX: () => LEX,
+    PHASE: () => PHASE,
+    PRONOUNS: () => PRONOUNS,
+    SISTERS: () => SISTERS,
+    TYPES: () => TYPES,
+    _h: () => _h,
+    conjugate: () => conjugate,
+    conjugateAny: () => conjugateAny,
+    conjugateIrregular: () => conjugateIrregular,
+    conjugatePassive: () => conjugatePassive,
+    conjugateQuad: () => conjugateQuad,
+    conjugateQuadPassive: () => conjugateQuadPassive,
+    derive: () => derive,
+    detectType: () => detectType,
+    isIrregular: () => isIrregular,
+    listDerivatives: () => listDerivatives,
+    listForms: () => listForms,
+    listIrregular: () => listIrregular,
+    listTypes: () => listTypes
+  });
+
+  // src/lexicon.js
+  var LEX = {
+    // سالم
+    "\u0643\u062A\u0628": { mudariVowel: "u", masdar: ["\u0643\u0650\u062A\u064E\u0627\u0628\u064E\u0629", "\u0643\u064E\u062A\u0652\u0628"] },
+    "\u0636\u0631\u0628": { mudariVowel: "i", masdar: ["\u0636\u064E\u0631\u0652\u0628"] },
+    "\u0639\u0644\u0645": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0639\u0650\u0644\u0652\u0645"] },
+    "\u0641\u0647\u0645": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0641\u064E\u0647\u0652\u0645", "\u0641\u064E\u0647\u064E\u0627\u0645\u064E\u0629"] },
+    "\u0641\u062A\u062D": { mudariVowel: "a", masdar: ["\u0641\u064E\u062A\u0652\u062D"] },
+    "\u0630\u0647\u0628": { mudariVowel: "a", masdar: ["\u0630\u064E\u0647\u064E\u0627\u0628", "\u0630\u064F\u0647\u064F\u0648\u0628"] },
+    "\u062C\u0644\u0633": { mudariVowel: "i", masdar: ["\u062C\u064F\u0644\u064F\u0648\u0633"] },
+    "\u062E\u0631\u062C": { mudariVowel: "u", masdar: ["\u062E\u064F\u0631\u064F\u0648\u062C", "\u0645\u064E\u062E\u0652\u0631\u064E\u062C"] },
+    "\u062F\u062E\u0644": { mudariVowel: "u", masdar: ["\u062F\u064F\u062E\u064F\u0648\u0644"] },
+    "\u0646\u0638\u0631": { mudariVowel: "u", masdar: ["\u0646\u064E\u0638\u064E\u0631", "\u0646\u064E\u0638\u0652\u0631\u064E\u0629"] },
+    "\u0637\u0644\u0628": { mudariVowel: "u", masdar: ["\u0637\u064E\u0644\u064E\u0628"] },
+    "\u062D\u0645\u0644": { mudariVowel: "i", masdar: ["\u062D\u064E\u0645\u0652\u0644"] },
+    "\u0642\u062A\u0644": { mudariVowel: "u", masdar: ["\u0642\u064E\u062A\u0652\u0644"] },
+    "\u0631\u0643\u0628": { madiVowel: "a", mudariVowel: "a", masdar: ["\u0631\u064F\u0643\u064F\u0648\u0628"] },
+    "\u0633\u0645\u0639": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0633\u064E\u0645\u0652\u0639", "\u0633\u064E\u0645\u064E\u0627\u0639"] },
+    "\u0634\u0631\u0628": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0634\u064F\u0631\u0652\u0628", "\u0634\u064E\u0631\u0652\u0628"] },
+    "\u0639\u0645\u0644": { mudariVowel: "a", madiVowel: "i", masdar: ["\u0639\u064E\u0645\u064E\u0644"] },
+    "\u0641\u0639\u0644": { mudariVowel: "a", masdar: ["\u0641\u0650\u0639\u0652\u0644"] },
+    "\u0635\u062F\u0642": { mudariVowel: "u", masdar: ["\u0635\u0650\u062F\u0652\u0642"] },
+    "\u0633\u0643\u0646": { mudariVowel: "u", masdar: ["\u0633\u064F\u0643\u064F\u0648\u0646", "\u0633\u064E\u0643\u064E\u0646"] },
+    "\u0646\u0635\u0631": { mudariVowel: "u", masdar: ["\u0646\u064E\u0635\u0652\u0631"] },
+    "\u062F\u0631\u0633": { mudariVowel: "u", masdar: ["\u062F\u0650\u0631\u064E\u0627\u0633\u064E\u0629", "\u062F\u064E\u0631\u0652\u0633"] },
+    "\u0631\u0633\u0645": { mudariVowel: "u", masdar: ["\u0631\u064E\u0633\u0652\u0645"] },
+    "\u0633\u062C\u062F": { mudariVowel: "u", masdar: ["\u0633\u064F\u062C\u064F\u0648\u062F"] },
+    "\u062E\u0644\u0642": { mudariVowel: "u", masdar: ["\u062E\u064E\u0644\u0652\u0642"] },
+    "\u062C\u0645\u0639": { mudariVowel: "a", masdar: ["\u062C\u064E\u0645\u0652\u0639"] },
+    "\u0628\u062D\u062B": { mudariVowel: "a", masdar: ["\u0628\u064E\u062D\u0652\u062B"] },
+    "\u0633\u0628\u062D": { mudariVowel: "a", masdar: ["\u0633\u0650\u0628\u064E\u0627\u062D\u064E\u0629"] },
+    "\u0645\u062F\u062D": { mudariVowel: "a", masdar: ["\u0645\u064E\u062F\u0652\u062D"] },
+    "\u0642\u0637\u0639": { mudariVowel: "a", masdar: ["\u0642\u064E\u0637\u0652\u0639"] },
+    "\u0646\u0641\u0639": { mudariVowel: "a", masdar: ["\u0646\u064E\u0641\u0652\u0639"] },
+    "\u0645\u0646\u0639": { mudariVowel: "a", masdar: ["\u0645\u064E\u0646\u0652\u0639"] },
+    "\u0631\u062C\u0639": { mudariVowel: "i", masdar: ["\u0631\u064F\u062C\u064F\u0648\u0639"] },
+    "\u063A\u0633\u0644": { mudariVowel: "i", masdar: ["\u063A\u064E\u0633\u0652\u0644"] },
+    "\u062D\u0641\u0638": { mudariVowel: "a", madiVowel: "i", masdar: ["\u062D\u0650\u0641\u0652\u0638"] },
+    "\u0644\u0639\u0628": { mudariVowel: "a", madiVowel: "i", masdar: ["\u0644\u064E\u0639\u0650\u0628"] },
+    "\u0641\u0631\u062D": { mudariVowel: "a", madiVowel: "i", masdar: ["\u0641\u064E\u0631\u064E\u062D"] },
+    "\u062D\u0632\u0646": { mudariVowel: "a", madiVowel: "i", masdar: ["\u062D\u064F\u0632\u0652\u0646"] },
+    "\u062C\u0644\u0628": { mudariVowel: "i", masdar: ["\u062C\u064E\u0644\u0652\u0628"] },
+    "\u062D\u0643\u0645": { mudariVowel: "u", masdar: ["\u062D\u064F\u0643\u0652\u0645"] },
+    "\u0634\u0643\u0631": { mudariVowel: "u", masdar: ["\u0634\u064F\u0643\u0652\u0631"] },
+    "\u0630\u0643\u0631": { mudariVowel: "u", masdar: ["\u0630\u0650\u0643\u0652\u0631", "\u0630\u064F\u0643\u0652\u0631"] },
+    "\u0646\u0632\u0644": { mudariVowel: "i", masdar: ["\u0646\u064F\u0632\u064F\u0648\u0644"] },
+    "\u062D\u0636\u0631": { mudariVowel: "u", masdar: ["\u062D\u064F\u0636\u064F\u0648\u0631"] },
+    "\u0642\u0639\u062F": { mudariVowel: "u", masdar: ["\u0642\u064F\u0639\u064F\u0648\u062F"] },
+    "\u0633\u0631\u0642": { mudariVowel: "i", madiVowel: "a", masdar: ["\u0633\u064E\u0631\u0650\u0642\u064E\u0629", "\u0633\u064E\u0631\u064E\u0642"] },
+    "\u0643\u0641\u0631": { mudariVowel: "u", masdar: ["\u0643\u064F\u0641\u0652\u0631"] },
+    "\u0645\u0644\u0643": { mudariVowel: "i", masdar: ["\u0645\u0650\u0644\u0652\u0643", "\u0645\u064F\u0644\u0652\u0643"] },
+    "\u0639\u0631\u0641": { mudariVowel: "i", masdar: ["\u0645\u064E\u0639\u0652\u0631\u0650\u0641\u064E\u0629", "\u0639\u0650\u0631\u0652\u0641\u064E\u0627\u0646"] },
+    "\u0628\u0639\u062B": { mudariVowel: "a", masdar: ["\u0628\u064E\u0639\u0652\u062B"] },
+    "\u062D\u0633\u0628": { mudariVowel: "i", masdar: ["\u062D\u0650\u0633\u064E\u0627\u0628", "\u062D\u064E\u0633\u0652\u0628"] },
+    "\u0638\u0644\u0645": { mudariVowel: "i", masdar: ["\u0638\u064F\u0644\u0652\u0645"] },
+    "\u062C\u0631\u062D": { mudariVowel: "a", masdar: ["\u062C\u064E\u0631\u0652\u062D"] },
+    // مهموز
+    "\u0623\u0643\u0644": { mudariVowel: "u", masdar: ["\u0623\u064E\u0643\u0652\u0644"] },
+    "\u0623\u062E\u0630": { mudariVowel: "u", masdar: ["\u0623\u064E\u062E\u0652\u0630"] },
+    "\u0623\u0645\u0631": { mudariVowel: "u", masdar: ["\u0623\u064E\u0645\u0652\u0631"] },
+    "\u0623\u0645\u0646": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0623\u064E\u0645\u0652\u0646", "\u0623\u064E\u0645\u064E\u0627\u0646"] },
+    "\u0633\u0623\u0644": { mudariVowel: "a", masdar: ["\u0633\u064F\u0624\u064E\u0627\u0644"] },
+    "\u0642\u0631\u0623": { mudariVowel: "a", masdar: ["\u0642\u0650\u0631\u064E\u0627\u0621\u064E\u0629", "\u0642\u064F\u0631\u0652\u0622\u0646"] },
+    "\u0628\u062F\u0623": { mudariVowel: "a", masdar: ["\u0628\u064E\u062F\u0652\u0621"] },
+    "\u0647\u062F\u0623": { mudariVowel: "a", masdar: ["\u0647\u064F\u062F\u064F\u0648\u0621"] },
+    "\u0645\u0644\u0623": { mudariVowel: "a", masdar: ["\u0645\u064E\u0644\u0652\u0621"] },
+    "\u0628\u0637\u0624": { mudariVowel: "u", masdar: ["\u0628\u064F\u0637\u0652\u0621"] },
+    // مثال
+    "\u0648\u0639\u062F": { mudariVowel: "i", masdar: ["\u0648\u064E\u0639\u0652\u062F", "\u0645\u064E\u0648\u0652\u0639\u0650\u062F"] },
+    "\u0648\u0635\u0644": { mudariVowel: "i", masdar: ["\u0648\u064F\u0635\u064F\u0648\u0644", "\u0648\u064E\u0635\u0652\u0644"] },
+    "\u0648\u0642\u0641": { mudariVowel: "i", masdar: ["\u0648\u064F\u0642\u064F\u0648\u0641", "\u0648\u064E\u0642\u0652\u0641"] },
+    "\u0648\u0636\u0639": { mudariVowel: "a", masdar: ["\u0648\u064E\u0636\u0652\u0639"] },
+    "\u0648\u0642\u0639": { mudariVowel: "a", masdar: ["\u0648\u064F\u0642\u064F\u0648\u0639"] },
+    "\u0648\u0633\u0639": { mudariVowel: "a", masdar: ["\u0633\u064E\u0639\u064E\u0629"] },
+    "\u0648\u0644\u062F": { mudariVowel: "i", masdar: ["\u0648\u0650\u0644\u064E\u0627\u062F\u064E\u0629"] },
+    "\u0648\u062C\u062F": { mudariVowel: "i", masdar: ["\u0648\u064F\u062C\u064F\u0648\u062F", "\u0648\u0650\u062C\u0652\u062F\u064E\u0627\u0646"] },
+    "\u0648\u0631\u062B": { mudariVowel: "i", masdar: ["\u0625\u0650\u0631\u0652\u062B", "\u0648\u0650\u0631\u064E\u0627\u062B\u064E\u0629"] },
+    "\u0648\u0632\u0646": { mudariVowel: "i", masdar: ["\u0648\u064E\u0632\u0652\u0646"] },
+    "\u0648\u0635\u0641": { mudariVowel: "i", masdar: ["\u0648\u064E\u0635\u0652\u0641"] },
+    "\u0648\u0647\u0628": { mudariVowel: "a", masdar: ["\u0647\u0650\u0628\u064E\u0629", "\u0648\u064E\u0647\u0652\u0628"] },
+    "\u064A\u0628\u0633": { madiVowel: "i", mudariVowel: "a", masdar: ["\u064A\u064F\u0628\u064F\u0648\u0633\u064E\u0629", "\u064A\u064E\u0628\u064E\u0633"] },
+    "\u064A\u0626\u0633": { madiVowel: "i", mudariVowel: "a", masdar: ["\u064A\u064E\u0623\u0652\u0633"] },
+    // أجوف
+    "\u0642\u0627\u0644": { masdar: ["\u0642\u064E\u0648\u0652\u0644", "\u0642\u064E\u0648\u0652\u0644\u064E\u0629"] },
+    "\u0628\u0627\u0639": { masdar: ["\u0628\u064E\u064A\u0652\u0639"] },
+    "\u0646\u0627\u0645": { mudariVowel: "a", masdar: ["\u0646\u064E\u0648\u0652\u0645"] },
+    "\u062E\u0627\u0641": { mudariVowel: "a", masdar: ["\u062E\u064E\u0648\u0652\u0641", "\u0645\u064E\u062E\u064E\u0627\u0641\u064E\u0629"] },
+    "\u0645\u0627\u062A": { mudariVowel: "u", masdar: ["\u0645\u064E\u0648\u0652\u062A", "\u0645\u064E\u0645\u064E\u0627\u062A"] },
+    "\u0643\u0627\u0646": { masdar: ["\u0643\u064E\u0648\u0652\u0646"] },
+    "\u0632\u0627\u0631": { masdar: ["\u0632\u0650\u064A\u064E\u0627\u0631\u064E\u0629", "\u0632\u064E\u0648\u0652\u0631"] },
+    "\u0635\u0627\u0645": { masdar: ["\u0635\u0650\u064A\u064E\u0627\u0645", "\u0635\u064E\u0648\u0652\u0645"], mudariVowel: "u" },
+    "\u0642\u0627\u0645": { masdar: ["\u0642\u0650\u064A\u064E\u0627\u0645"], mudariVowel: "u" },
+    "\u0646\u0627\u0644": { mudariVowel: "a", masdar: ["\u0646\u064E\u064A\u0652\u0644"] },
+    "\u0633\u0627\u0631": { masdar: ["\u0633\u064E\u064A\u0652\u0631", "\u0645\u064E\u0633\u0650\u064A\u0631"], mudariVowel: "i" },
+    "\u0639\u0627\u0634": { masdar: ["\u0639\u064E\u064A\u0652\u0634", "\u0645\u064E\u0639\u0650\u064A\u0634\u064E\u0629"], mudariVowel: "i" },
+    "\u0637\u0627\u0631": { mudariVowel: "i", masdar: ["\u0637\u064E\u064A\u064E\u0631\u064E\u0627\u0646", "\u0637\u064E\u064A\u0652\u0631"] },
+    "\u0639\u0627\u062F": { masdar: ["\u0639\u064E\u0648\u0652\u062F\u064E\u0629", "\u0639\u064E\u0648\u0652\u062F"], mudariVowel: "u" },
+    "\u062C\u0627\u0621": { masdar: ["\u0645\u064E\u062C\u0650\u064A\u0621", "\u062C\u064E\u064A\u0652\u0626\u064E\u0629"] },
+    "\u0634\u0627\u0621": { mudariVowel: "a", masdar: ["\u0645\u064E\u0634\u0650\u064A\u0626\u064E\u0629"] },
+    "\u0633\u0627\u0642": { masdar: ["\u0633\u064E\u0648\u0652\u0642"] },
+    "\u0642\u0627\u062F": { masdar: ["\u0642\u0650\u064A\u064E\u0627\u062F\u064E\u0629", "\u0642\u064E\u0648\u0652\u062F"] },
+    "\u0637\u0627\u0644": { masdar: ["\u0637\u064F\u0648\u0644"] },
+    "\u062D\u0627\u0644": { masdar: ["\u062D\u064E\u0648\u0652\u0644", "\u062D\u064F\u0624\u064F\u0648\u0644"] },
+    "\u063A\u0627\u0628": { masdar: ["\u063A\u064E\u064A\u0652\u0628\u064E\u0629", "\u063A\u0650\u064A\u064E\u0627\u0628"] },
+    "\u0635\u0627\u062F": { masdar: ["\u0635\u064E\u064A\u0652\u062F"] },
+    "\u0641\u0627\u0632": { masdar: ["\u0641\u064E\u0648\u0652\u0632"], mudariVowel: "u" },
+    "\u0636\u0627\u0639": { masdar: ["\u0636\u064E\u064A\u064E\u0627\u0639"] },
+    // ناقص
+    "\u062F\u0639\u0627": { mudariVowel: "u", masdar: ["\u062F\u064F\u0639\u064E\u0627\u0621", "\u062F\u064E\u0639\u0652\u0648\u064E\u0629", "\u062F\u064E\u0639\u0652\u0648"] },
+    "\u0631\u0645\u0649": { masdar: ["\u0631\u064E\u0645\u0652\u064A"] },
+    "\u0645\u0634\u0649": { masdar: ["\u0645\u064E\u0634\u0652\u064A"] },
+    "\u0628\u0643\u0649": { masdar: ["\u0628\u064F\u0643\u064E\u0627\u0621", "\u0628\u064E\u0643\u0652\u064A"] },
+    "\u0633\u0639\u0649": { mudariVowel: "a", masdar: ["\u0633\u064E\u0639\u0652\u064A"] },
+    "\u063A\u0632\u0627": { mudariVowel: "u", masdar: ["\u063A\u064E\u0632\u0652\u0648"] },
+    "\u062C\u0631\u0649": { masdar: ["\u062C\u064E\u0631\u0652\u064A", "\u062C\u064E\u0631\u064E\u064A\u064E\u0627\u0646"] },
+    "\u0628\u0646\u0649": { masdar: ["\u0628\u0650\u0646\u064E\u0627\u0621", "\u0628\u064F\u0646\u0652\u064A\u064E\u0627\u0646", "\u0628\u064E\u0646\u0652\u064A"] },
+    "\u0642\u0636\u0649": { mudariVowel: "i", masdar: ["\u0642\u064E\u0636\u064E\u0627\u0621"] },
+    "\u0647\u062F\u0649": { masdar: ["\u0647\u064F\u062F\u064B\u0649", "\u0647\u0650\u062F\u064E\u0627\u064A\u064E\u0629"] },
+    "\u0631\u0648\u0649": { masdar: ["\u0631\u0650\u0648\u064E\u0627\u064A\u064E\u0629"] },
+    "\u0637\u0648\u0649": { masdar: ["\u0637\u064E\u064A\u0651"] },
+    "\u0646\u0648\u0649": { masdar: ["\u0646\u0650\u064A\u064E\u0651\u0629", "\u0646\u064E\u0648\u064B\u0649"] },
+    "\u0634\u0641\u0649": { masdar: ["\u0634\u0650\u0641\u064E\u0627\u0621"] },
+    "\u062D\u0643\u0649": { masdar: ["\u062D\u0650\u0643\u064E\u0627\u064A\u064E\u0629", "\u062D\u064E\u0643\u0652\u064A"] },
+    "\u0633\u0642\u0649": { mudariVowel: "i", masdar: ["\u0633\u064E\u0642\u0652\u064A", "\u0633\u0650\u0642\u064E\u0627\u064A\u064E\u0629"] },
+    "\u0639\u062F\u0627": { masdar: ["\u0639\u064E\u062F\u0652\u0648", "\u0639\u064E\u062F\u0652\u0648\u064E\u0649"] },
+    "\u0635\u0641\u0627": { mudariVowel: "u", masdar: ["\u0635\u064E\u0641\u064E\u0627\u0621"] },
+    "\u062E\u0644\u0627": { masdar: ["\u062E\u064E\u0644\u064E\u0627\u0621", "\u062E\u064F\u0644\u064F\u0648\u0651"] },
+    "\u0639\u0644\u0627": { masdar: ["\u0639\u064F\u0644\u064F\u0648\u0651", "\u0639\u064E\u0644\u064E\u0627\u0621"] },
+    "\u0646\u0645\u0649": { masdar: ["\u0646\u064F\u0645\u064F\u0648\u0651", "\u0646\u064E\u0645\u064E\u0627\u0621"] },
+    "\u0644\u0642\u064A": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0644\u0650\u0642\u064E\u0627\u0621", "\u0644\u064F\u0642\u0650\u064A\u0651"] },
+    "\u0648\u0642\u0649": { masdar: ["\u0648\u0650\u0642\u064E\u0627\u064A\u064E\u0629", "\u0648\u064E\u0642\u0652\u064A"] },
+    "\u0648\u0641\u0649": { masdar: ["\u0648\u064E\u0641\u064E\u0627\u0621"] },
+    "\u0648\u0644\u064A": { madiVowel: "i", mudariVowel: "i", masdar: ["\u0648\u0650\u0644\u064E\u0627\u064A\u064E\u0629", "\u0648\u064E\u0644\u0652\u064A"] },
+    "\u0648\u0639\u0649": { masdar: ["\u0648\u064E\u0639\u0652\u064A"] },
+    // مضعّف
+    "\u0645\u062F": { mudariVowel: "u", masdar: ["\u0645\u064E\u062F\u0651"] },
+    "\u0634\u062F": { mudariVowel: "u", masdar: ["\u0634\u064E\u062F\u0651"] },
+    "\u0631\u062F\u062F": { mudariVowel: "u", masdar: ["\u0631\u064E\u062F\u0651"] },
+    "\u062D\u0628\u0628": { mudariVowel: "i", masdar: ["\u062D\u064F\u0628\u0651", "\u062D\u064E\u0628\u0651"] },
+    "\u0641\u0631\u0631": { mudariVowel: "i", masdar: ["\u0641\u0650\u0631\u064E\u0627\u0631"] },
+    "\u0639\u062F\u062F": { mudariVowel: "u", masdar: ["\u0639\u064E\u062F\u0651"] },
+    "\u0638\u0646\u0646": { mudariVowel: "u", masdar: ["\u0638\u064E\u0646\u0651"] },
+    "\u0645\u0633\u0633": { mudariVowel: "a", madiVowel: "i", masdar: ["\u0645\u064E\u0633\u0651"] },
+    "\u0636\u0644\u0644": { mudariVowel: "i", masdar: ["\u0636\u064E\u0644\u064E\u0627\u0644"] },
+    "\u0647\u0645\u0645": { mudariVowel: "u", masdar: ["\u0647\u064E\u0645\u0651"] },
+    "\u0633\u0631\u0631": { mudariVowel: "u", masdar: ["\u0633\u064F\u0631\u064F\u0648\u0631"] },
+    // لفيف وناقص ومضعّف بفَعِلَ/فَعَلَ
+    "\u0631\u0636\u064A": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0631\u0650\u0636\u064B\u0627", "\u0631\u0650\u0636\u0652\u0648\u064E\u0627\u0646"] },
+    "\u0646\u0647\u0649": { mudariVowel: "a", masdar: ["\u0646\u064E\u0647\u0652\u064A"] },
+    "\u0628\u0642\u064A": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0628\u064E\u0642\u064E\u0627\u0621"] },
+    "\u0646\u0633\u064A": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0646\u0650\u0633\u0652\u064A\u064E\u0627\u0646"] },
+    "\u0637\u063A\u0649": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0637\u064F\u063A\u0652\u064A\u064E\u0627\u0646"] },
+    "\u062D\u0646": { mudariVowel: "i", masdar: ["\u062D\u064E\u0646\u0650\u064A\u0646"] },
+    "\u0645\u0644": { mudariVowel: "a", masdar: ["\u0645\u064E\u0644\u064E\u0644"] },
+    "\u0639\u0632": { mudariVowel: "i", masdar: ["\u0639\u0650\u0632\u064E\u0651\u0629"] },
+    // دفعة ثانية من الشائع
+    "\u0643\u0631\u0645": { madiVowel: "u", mudariVowel: "u", masdar: ["\u0643\u064E\u0631\u064E\u0645"] },
+    "\u0635\u0628\u0631": { mudariVowel: "i", masdar: ["\u0635\u064E\u0628\u0652\u0631"] },
+    "\u0636\u062D\u0643": { madiVowel: "i", mudariVowel: "a", masdar: ["\u0636\u064E\u062D\u0650\u0643", "\u0636\u0650\u062D\u0652\u0643"] },
+    "\u0639\u0628\u062F": { mudariVowel: "u", masdar: ["\u0639\u0650\u0628\u064E\u0627\u062F\u064E\u0629"] },
+    "\u0642\u062F\u0645": { mudariVowel: "i", masdar: ["\u0642\u064F\u062F\u064F\u0648\u0645"] },
+    "\u0644\u0628\u0633": { mudariVowel: "a", masdar: ["\u0644\u064F\u0628\u0652\u0633"] },
+    "\u0637\u0628\u062E": { mudariVowel: "u", masdar: ["\u0637\u064E\u0628\u0652\u062E"] },
+    "\u0632\u0631\u0639": { mudariVowel: "a", masdar: ["\u0632\u064E\u0631\u0652\u0639"] },
+    "\u0643\u0628\u0631": { madiVowel: "u", mudariVowel: "u", masdar: ["\u0643\u0650\u0628\u0652\u0631"] },
+    "\u062D\u0633\u0646": { madiVowel: "u", mudariVowel: "u", masdar: ["\u062D\u064F\u0633\u0652\u0646"] },
+    "\u0642\u0631\u0628": { madiVowel: "u", mudariVowel: "u", masdar: ["\u0642\u064F\u0631\u0652\u0628"] },
+    "\u0628\u0639\u062F": { madiVowel: "u", mudariVowel: "u", masdar: ["\u0628\u064F\u0639\u0652\u062F"] },
+    "\u0633\u0647\u0644": { madiVowel: "u", mudariVowel: "u", masdar: ["\u0633\u064F\u0647\u064F\u0648\u0644\u064E\u0629"] },
+    // أجوف ومهموز شائع
+    "\u0635\u0627\u0631": { mudariVowel: "i", masdar: ["\u0635\u064E\u064A\u0652\u0631\u064F\u0648\u0631\u064E\u0629"] },
+    "\u0637\u0627\u0641": { mudariVowel: "u", masdar: ["\u0637\u064E\u0648\u064E\u0627\u0641"] },
+    "\u062F\u0627\u0631": { mudariVowel: "u", masdar: ["\u062F\u064E\u0648\u0652\u0631", "\u062F\u064E\u0648\u064E\u0631\u064E\u0627\u0646"] },
+    "\u062C\u0627\u0644": { mudariVowel: "u", masdar: ["\u062C\u064E\u0648\u0652\u0644", "\u062C\u064E\u0648\u064E\u0644\u064E\u0627\u0646"] },
+    // دفعة ثالثة: أفعال شائعة (حركة المضارع)
+    "\u0631\u0632\u0642": { mudariVowel: "u", masdar: ["\u0631\u0650\u0632\u0652\u0642"] },
+    "\u0643\u062B\u0631": { mudariVowel: "u", masdar: ["\u0643\u064E\u062B\u0652\u0631\u064E\u0629"] },
+    "\u0634\u0631\u0641": { mudariVowel: "u", masdar: ["\u0634\u064E\u0631\u064E\u0641"] },
+    "\u0646\u0634\u0631": { mudariVowel: "u", masdar: ["\u0646\u064E\u0634\u0652\u0631"] },
+    "\u062B\u0628\u062A": { mudariVowel: "u", masdar: ["\u062B\u064E\u0628\u064E\u0627\u062A"] },
+    "\u0628\u0633\u0637": { mudariVowel: "u", masdar: ["\u0628\u064E\u0633\u0652\u0637"] },
+    "\u062D\u0635\u062F": { mudariVowel: "u", masdar: ["\u062D\u064E\u0635\u0652\u062F", "\u062D\u064E\u0635\u064E\u0627\u062F"] },
+    "\u0631\u0635\u062F": { mudariVowel: "u", masdar: ["\u0631\u064E\u0635\u0652\u062F"] },
+    "\u0633\u062A\u0631": { mudariVowel: "u", masdar: ["\u0633\u064E\u062A\u0652\u0631"] },
+    "\u0635\u063A\u0631": { mudariVowel: "u", masdar: ["\u0635\u0650\u063A\u064E\u0631"] },
+    "\u0634\u063A\u0644": { mudariVowel: "a", masdar: ["\u0634\u064F\u063A\u0652\u0644", "\u0634\u064E\u063A\u0652\u0644"] },
+    "\u0631\u0641\u0639": { mudariVowel: "a", masdar: ["\u0631\u064E\u0641\u0652\u0639"] },
+    "\u062F\u0641\u0639": { mudariVowel: "a", masdar: ["\u062F\u064E\u0641\u0652\u0639"] },
+    "\u0633\u062D\u0628": { mudariVowel: "a", masdar: ["\u0633\u064E\u062D\u0652\u0628"] },
+    "\u0646\u0633\u062E": { mudariVowel: "a", masdar: ["\u0646\u064E\u0633\u0652\u062E"] },
+    "\u0634\u062D\u0646": { mudariVowel: "a", masdar: ["\u0634\u064E\u062D\u0652\u0646"] },
+    "\u0637\u0628\u0639": { mudariVowel: "a", masdar: ["\u0637\u064E\u0628\u0652\u0639"] },
+    "\u0645\u0646\u062D": { mudariVowel: "a", masdar: ["\u0645\u064E\u0646\u0652\u062D"] },
+    "\u0633\u0645\u062D": { mudariVowel: "a", masdar: ["\u0633\u064E\u0645\u064E\u0627\u062D"] },
+    "\u062C\u0639\u0644": { mudariVowel: "a", masdar: ["\u062C\u064E\u0639\u0652\u0644"] },
+    "\u0635\u0631\u0641": { mudariVowel: "i", masdar: ["\u0635\u064E\u0631\u0652\u0641"] },
+    "\u0636\u0628\u0637": { mudariVowel: "i", masdar: ["\u0636\u064E\u0628\u0652\u0637"] },
+    "\u0642\u0637\u0641": { mudariVowel: "i", masdar: ["\u0642\u064E\u0637\u0652\u0641"] },
+    "\u0643\u0633\u0628": { mudariVowel: "i", masdar: ["\u0643\u064E\u0633\u0652\u0628"] },
+    "\u0647\u0628\u0637": { mudariVowel: "i", masdar: ["\u0647\u064F\u0628\u064F\u0648\u0637"] },
+    "\u0643\u0630\u0628": { mudariVowel: "i", masdar: ["\u0643\u064E\u0630\u0650\u0628"] },
+    "\u0639\u0636": { mudariVowel: "a", masdar: ["\u0639\u064E\u0636\u0651"] },
+    "\u0644\u0641": { mudariVowel: "u", masdar: ["\u0644\u064E\u0641\u0651"] },
+    "\u0631\u062F": { mudariVowel: "u", masdar: ["\u0631\u064E\u062F\u0651"] },
+    "\u0636\u0645": { mudariVowel: "u", masdar: ["\u0636\u064E\u0645\u0651"] },
+    "\u0647\u0645": { mudariVowel: "u", masdar: ["\u0647\u064E\u0645\u0651"] },
+    "\u0633\u0631": { mudariVowel: "u", masdar: ["\u0633\u064F\u0631\u064F\u0648\u0631"] },
+    "\u062C\u0644": { mudariVowel: "i", masdar: ["\u062C\u064E\u0644\u064E\u0627\u0644"] },
+    "\u0648\u062C\u0628": { mudariVowel: "i", masdar: ["\u0648\u064F\u062C\u064F\u0648\u0628"] },
+    "\u0646\u0634\u0623": { mudariVowel: "a", masdar: ["\u0646\u064E\u0634\u0652\u0621", "\u0646\u064E\u0634\u0652\u0623\u064E\u0629"] },
+    "\u0644\u062C\u0623": { mudariVowel: "a", masdar: ["\u0644\u064F\u062C\u064F\u0648\u0621"] },
+    "\u0623\u0645\u0644": { mudariVowel: "a", masdar: ["\u0623\u064E\u0645\u064E\u0644"] },
+    "\u0636\u0627\u0642": { mudariVowel: "i", masdar: ["\u0636\u0650\u064A\u0642"] },
+    "\u0645\u0627\u0644": { mudariVowel: "i", masdar: ["\u0645\u064E\u064A\u0652\u0644"] },
+    "\u062D\u0627\u062F": { mudariVowel: "i", masdar: ["\u062D\u064E\u064A\u0652\u062F", "\u062D\u064F\u064A\u064F\u0648\u062F"] },
+    "\u062E\u0627\u0628": { mudariVowel: "i", masdar: ["\u062E\u064E\u064A\u0652\u0628\u064E\u0629"] },
+    "\u0643\u0641\u0649": { mudariVowel: "i", masdar: ["\u0643\u0650\u0641\u064E\u0627\u064A\u064E\u0629"] },
+    "\u0633\u0645\u0627": { mudariVowel: "u", masdar: ["\u0633\u064F\u0645\u064F\u0648\u0651"] },
+    "\u0631\u0639\u0649": { mudariVowel: "a", masdar: ["\u0631\u064E\u0639\u0652\u064A", "\u0631\u0650\u0639\u064E\u0627\u064A\u064E\u0629"] },
+    "\u062A\u0644\u0627": { mudariVowel: "u", masdar: ["\u062A\u0650\u0644\u064E\u0627\u0648\u064E\u0629"] },
+    "\u0639\u0641\u0627": { mudariVowel: "u", masdar: ["\u0639\u064E\u0641\u0652\u0648"] },
+    "\u0631\u0645\u064A": { mudariVowel: "i", masdar: ["\u0631\u064E\u0645\u0652\u064A"] }
+  };
+
+  // src/index.js
+  var TASH = /[ً-ْٰ]/g;
+  var bare = (w) => String(w || "").replace(TASH, "").trim();
+  var PRONOUNS = [
+    { id: "ana", ar: "\u0623\u0646\u0627" },
+    { id: "nahnu", ar: "\u0646\u062D\u0646" },
+    { id: "anta", ar: "\u0623\u0646\u062A\u064E" },
+    { id: "anti", ar: "\u0623\u0646\u062A\u0650" },
+    { id: "antuma", ar: "\u0623\u0646\u062A\u0645\u0627" },
+    { id: "antum", ar: "\u0623\u0646\u062A\u0645" },
+    { id: "antunna", ar: "\u0623\u0646\u062A\u0646\u064E\u0651" },
+    { id: "huwa", ar: "\u0647\u0648" },
+    { id: "hiya", ar: "\u0647\u064A" },
+    { id: "huma_m", ar: "\u0647\u0645\u0627 (\u0645)" },
+    { id: "huma_f", ar: "\u0647\u0645\u0627 (\u0641)" },
+    { id: "hum", ar: "\u0647\u0645" },
+    { id: "hunna", ar: "\u0647\u0646\u064E\u0651" }
+  ];
+  var MADI_MK = { ana: "\u062A\u064F", nahnu: "\u0646\u064E\u0627", anta: "\u062A\u064E", anti: "\u062A\u0650", antuma: "\u062A\u064F\u0645\u064E\u0627", antum: "\u062A\u064F\u0645\u0652", antunna: "\u062A\u064F\u0646\u064E\u0651", hunna: "\u0646\u064E" };
+  var TYPES = {
+    sound: "\u0633\u0627\u0644\u0645",
+    hamzF: "\u0645\u0647\u0645\u0648\u0632 \u0627\u0644\u0641\u0627\u0621",
+    hamzA: "\u0645\u0647\u0645\u0648\u0632 \u0627\u0644\u0639\u064A\u0646",
+    hamzL: "\u0645\u0647\u0645\u0648\u0632 \u0627\u0644\u0644\u0627\u0645",
+    mudaf: "\u0645\u0636\u0639\u0651\u0641",
+    mithalW: "\u0645\u062B\u0627\u0644 \u0648\u0627\u0648\u064A",
+    mithalY: "\u0645\u062B\u0627\u0644 \u064A\u0627\u0626\u064A",
+    ajwafW: "\u0623\u062C\u0648\u0641 \u0648\u0627\u0648\u064A",
+    ajwafY: "\u0623\u062C\u0648\u0641 \u064A\u0627\u0626\u064A",
+    naqisW: "\u0646\u0627\u0642\u0635 \u0648\u0627\u0648\u064A",
+    naqisY: "\u0646\u0627\u0642\u0635 \u064A\u0627\u0626\u064A",
+    lafifW: "\u0644\u0641\u064A\u0641 \u0645\u0641\u0631\u0648\u0642",
+    lafifM: "\u0644\u0641\u064A\u0641 \u0645\u0642\u0631\u0648\u0646"
+  };
+  var AJWAF_Y = /* @__PURE__ */ new Set(["\u0628\u0627\u0639", "\u0633\u0627\u0631", "\u0639\u0627\u0634", "\u0637\u0627\u0631", "\u062E\u0627\u0628"]);
+  var detectType = (root, opt = {}) => {
+    let b = bare(root);
+    const w = opt.weak;
+    if (b.length === 2) b = b[0] + b[1] + b[1];
+    if (b.length !== 3) return { error: "\u0627\u0644\u062C\u0630\u0631 \u062B\u0644\u0627\u062B\u064A \u0645\u0646 \u062B\u0644\u0627\u062B\u0629 \u0623\u062D\u0631\u0641: " + b };
+    const out = (o) => ({ ...o, root3: b });
+    const hamz = (ch) => "\u0623\u0625\u0621\u0624\u0626".includes(ch);
+    if (b[1] === b[2]) return out({ type: "mudaf" });
+    if (hamz(b[0])) return out({ type: "hamzF" });
+    if (hamz(b[1])) return out({ type: "hamzA" });
+    if (hamz(b[2])) return out({ type: "hamzL" });
+    const weakL = (ch) => "\u0648\u064A\u0627\u0649".includes(ch);
+    if (weakL(b[1]) && weakL(b[2])) return out({ type: "lafifM" });
+    if (weakL(b[0]) && weakL(b[2])) return out({ type: "lafifW" });
+    if (b[1] === "\u0648") return out({ type: "ajwafW" });
+    if (b[1] === "\u064A") return out({ type: "ajwafY" });
+    if (b[1] === "\u0627") {
+      const y = w ? w === "y" : AJWAF_Y.has(b);
+      return out({ type: y ? "ajwafY" : "ajwafW", unsure: !w && !AJWAF_Y.has(b) });
+    }
+    if (b[2] === "\u0648") return out({ type: "naqisW" });
+    if (b[2] === "\u064A") return out({ type: "naqisY" });
+    if (b[2] === "\u0627") return out({ type: w === "y" ? "naqisY" : "naqisW", unsure: !w });
+    if (b[2] === "\u0649") return out({ type: "naqisY" });
+    if (b[0] === "\u0648") return out({ type: "mithalW" });
+    if (b[0] === "\u064A") return out({ type: "mithalY" });
+    return out({ type: "sound" });
+  };
+  var T = {
+    1: {
+      sound: ["1\u064E2\u064E3\u064E", "1\u064E2\u064E3\u0652", null, "1\u06522\u064F3\u064F", "\u0627\u064F1\u06522\u064F3\u0652", null],
+      hamzF: ["\u0623\u064E2\u064E3\u064E", "\u0623\u064E2\u064E3\u0652", null, "\u0623\u06522\u064F3\u064F", "2\u064F3\u0652", null],
+      hamzA: ["1\u064E2\u064E3\u064E", "1\u064E2\u064E3\u0652", null, "1\u06522\u064E3\u064F", "\u0627\u06501\u06522\u064E3\u0652", null],
+      hamzL: ["1\u064E2\u064E3\u064E", "1\u064E2\u064E3\u0652", null, "1\u06522\u064E3\u064F", "\u0627\u06501\u06522\u064E3\u0652", null],
+      mudaf: ["1\u064E2\u064E\u0651", "1\u064E2\u064E2\u0652", null, "1\u064F2\u064F\u0651", "1\u064F2\u064E\u0651", null],
+      mithalW: ["1\u064E2\u064E3\u064E", "1\u064E2\u064E3\u0652", null, "2\u06503\u064F", "2\u06503\u0652", null],
+      mithalY: ["1\u064E2\u064E3\u064E", "1\u064E2\u064E3\u0652", null, "1\u06522\u06503\u064F", "\u0623\u064E1\u06522\u06503\u0652", null],
+      ajwafW: ["1\u064E\u06273\u064E", "1\u064F3\u0652", null, "1\u064F\u06483\u064F", "1\u064F3\u0652", null],
+      ajwafY: ["1\u064E\u06273\u064E", "1\u06503\u0652", null, "1\u0650\u064A3\u064F", "1\u06503\u0652", null],
+      naqisW: ["1\u064E2\u064E\u0627", "1\u064E2\u064E\u0648\u0652", null, "1\u06522\u064F\u0648", "\u0627\u064F1\u06522\u064F", null],
+      naqisY: ["1\u064E2\u064E\u0649", "1\u064E2\u064E\u064A\u0652", null, "1\u06522\u0650\u064A", "\u0627\u06501\u06522\u0650", null]
+    },
+    2: {
+      sound: ["1\u064E2\u064E\u06513\u064E", "1\u064E2\u064E\u06513\u0652", "u", "1\u064E2\u0650\u06513\u064F", "1\u064E2\u0650\u06513\u0652", "\u062A\u064E1\u06522\u0650\u064A3"],
+      hamzF: ["1\u064E2\u064E\u06513\u064E", "1\u064E2\u064E\u06513\u0652", "u", "1\u064E2\u0650\u06513\u064F", "1\u064E2\u0650\u06513\u0652", "\u062A\u064E1\u06522\u0650\u064A3"],
+      hamzA: ["1\u064E2\u064E\u06513\u064E", "1\u064E2\u064E\u06513\u0652", "u", "1\u064E2\u0650\u06513\u064F", "1\u064E2\u0650\u06513\u0652", "\u062A\u064E1\u06522\u0650\u064A3"],
+      hamzL: ["1\u064E2\u064E\u06513\u064E", "1\u064E2\u064E\u06513\u0652", "u", "1\u064E2\u0650\u06513\u064F", "1\u064E2\u0650\u06513\u0652", "\u062A\u064E1\u06522\u0650\u064A3"],
+      mudaf: ["1\u064E2\u064E\u06512\u064E", "1\u064E2\u064E\u06512\u0652", "u", "1\u064E2\u0650\u06512\u064F", "1\u064E2\u0650\u06512\u0652", "\u062A\u064E1\u06522\u0650\u064A2"],
+      mithalW: ["1\u064E2\u064E\u06513\u064E", "1\u064E2\u064E\u06513\u0652", "u", "1\u064E2\u0650\u06513\u064F", "1\u064E2\u0650\u06513\u0652", "\u062A\u064E1\u06522\u0650\u064A3"],
+      mithalY: ["1\u064E2\u064E\u06513\u064E", "1\u064E2\u064E\u06513\u0652", "u", "1\u064E2\u0650\u06513\u064F", "1\u064E2\u0650\u06513\u0652", "\u062A\u064E1\u06522\u0650\u064A3"],
+      ajwafW: ["1\u064E\u0648\u064E\u06513\u064E", "1\u064E\u0648\u064E\u06513\u0652", "u", "1\u064E\u0648\u0650\u06513\u064F", "1\u064E\u0648\u0650\u06513\u0652", "\u062A\u064E1\u0652\u0648\u0650\u064A3"],
+      ajwafY: ["1\u064E\u064A\u064E\u06513\u064E", "1\u064E\u064A\u064E\u06513\u0652", "u", "1\u064E\u064A\u0650\u06513\u064F", "1\u064E\u064A\u0650\u06513\u0652", "\u062A\u064E1\u0652\u064A\u0650\u064A3"],
+      naqisW: ["1\u064E2\u064E\u0651\u0649", "1\u064E2\u064E\u0651\u064A\u0652", "u", "1\u064E2\u0650\u0651\u064A", "1\u064E2\u0650\u0651", "\u062A\u064E1\u06522\u0650\u064A\u064E\u0629"],
+      naqisY: ["1\u064E2\u064E\u0651\u0649", "1\u064E2\u064E\u0651\u064A\u0652", "u", "1\u064E2\u0650\u0651\u064A", "1\u064E2\u0650\u0651", "\u062A\u064E1\u06522\u0650\u064A\u064E\u0629"]
+    },
+    3: {
+      sound: ["1\u064E\u06272\u064E3\u064E", "1\u064E\u06272\u064E3\u0652", "u", "1\u064E\u06272\u06503\u064F", "1\u064E\u06272\u06503\u0652", "\u0645\u064F1\u064E\u06272\u064E3\u064E\u0629"],
+      hamzF: ["1\u064E\u06272\u064E3\u064E", "1\u064E\u06272\u064E3\u0652", "u", "1\u064E\u06272\u06503\u064F", "1\u064E\u06272\u06503\u0652", "\u0645\u064F1\u064E\u06272\u064E3\u064E\u0629"],
+      hamzA: ["1\u064E\u06272\u064E3\u064E", "1\u064E\u06272\u064E3\u0652", "u", "1\u064E\u06272\u06503\u064F", "1\u064E\u06272\u06503\u0652", "\u0645\u064F1\u064E\u06272\u064E3\u064E\u0629"],
+      hamzL: ["1\u064E\u06272\u064E3\u064E", "1\u064E\u06272\u064E3\u0652", "u", "1\u064E\u06272\u06503\u064F", "1\u064E\u06272\u06503\u0652", "\u0645\u064F1\u064E\u06272\u064E3\u064E\u0629"],
+      mudaf: ["1\u064E\u06272\u064E\u0651", "1\u064E\u06272\u064E2\u0652", "u", "1\u064E\u06272\u064F\u0651", "1\u064E\u06272\u06502\u0652", "\u0645\u064F1\u064E\u06272\u064E\u0651\u0629"],
+      mithalW: ["1\u064E\u06272\u064E3\u064E", "1\u064E\u06272\u064E3\u0652", "u", "1\u064E\u06272\u06503\u064F", "1\u064E\u06272\u06503\u0652", "\u0645\u064F1\u064E\u06272\u064E3\u064E\u0629"],
+      mithalY: ["1\u064E\u06272\u064E3\u064E", "1\u064E\u06272\u064E3\u0652", "u", "1\u064E\u06272\u06503\u064F", "1\u064E\u06272\u06503\u0652", "\u0645\u064F1\u064E\u06272\u064E3\u064E\u0629"],
+      ajwafW: ["1\u064E\u06272\u064E3\u064E", "1\u064E\u06272\u064E3\u0652", "u", "1\u064E\u06272\u06503\u064F", "1\u064E\u06272\u06503\u0652", "\u0645\u064F1\u064E\u06272\u064E3\u064E\u0629"],
+      ajwafY: ["1\u064E\u06272\u064E3\u064E", "1\u064E\u06272\u064E3\u0652", "u", "1\u064E\u06272\u06503\u064F", "1\u064E\u06272\u06503\u0652", "\u0645\u064F1\u064E\u06272\u064E3\u064E\u0629"],
+      naqisW: ["1\u064E\u06272\u064E\u0649", "1\u064E\u06272\u064E\u064A\u0652", "u", "1\u064E\u06272\u0650\u064A", "1\u064E\u06272\u0650", "\u0645\u064F1\u064E\u06272\u064E\u0627\u0629"],
+      naqisY: ["1\u064E\u06272\u064E\u0649", "1\u064E\u06272\u064E\u064A\u0652", "u", "1\u064E\u06272\u0650\u064A", "1\u064E\u06272\u0650", "\u0645\u064F1\u064E\u06272\u064E\u0627\u0629"]
+    },
+    4: {
+      sound: ["\u0623\u064E1\u06522\u064E3\u064E", "\u0623\u064E1\u06522\u064E3\u0652", "u", "1\u06522\u06503\u064F", "\u0623\u064E1\u06522\u06503\u0652", "\u0625\u06501\u06522\u064E\u06273"],
+      hamzF: ["\u06222\u064E3\u064E", "\u06222\u064E3\u0652", "u", "\u0624\u06522\u06503\u064F", "\u06222\u06503\u0652", "\u0625\u0650\u064A2\u064E\u06273"],
+      hamzA: ["\u0623\u064E1\u06522\u064E3\u064E", "\u0623\u064E1\u06522\u064E3\u0652", "u", "1\u0652\u0626\u06503\u064F", "\u0623\u064E1\u0652\u0626\u06503\u0652", "\u0625\u06501\u06522\u064E\u06273"],
+      hamzL: ["\u0623\u064E1\u06522\u064E3\u064E", "\u0623\u064E1\u06522\u064E3\u0652", "u", "1\u06522\u0650\u0626\u064F", "\u0623\u064E1\u06522\u0650\u0626\u0652", "\u0625\u06501\u06522\u064E\u06273"],
+      mudaf: ["\u0623\u064E1\u064E2\u064E\u0651", "\u0623\u064E1\u064E2\u064E2\u0652", "u", "1\u06502\u064F\u0651", "\u0623\u064E1\u06522\u06502\u0652", "\u0625\u06501\u06522\u064E\u06272"],
+      mithalW: ["\u0623\u064E1\u06522\u064E3\u064E", "\u0623\u064E1\u06522\u064E3\u0652", "u", "1\u06522\u06503\u064F", "\u0623\u064E1\u06522\u06503\u0652", "\u0625\u0650\u064A2\u064E\u06273"],
+      mithalY: ["\u0623\u064E1\u06522\u064E3\u064E", "\u0623\u064E1\u06522\u064E3\u0652", "u", "1\u06522\u06503\u064F", "\u0623\u064E1\u06522\u06503\u0652", "\u0625\u0650\u064A2\u064E\u06273"],
+      ajwafW: ["\u0623\u064E1\u064E\u06273\u064E", "\u0623\u064E1\u064E3\u0652", "u", "1\u0650\u064A3\u064F", "\u0623\u064E1\u06503\u0652", "\u0625\u06501\u064E\u06273\u064E\u0629"],
+      ajwafY: ["\u0623\u064E1\u064E\u06273\u064E", "\u0623\u064E1\u064E3\u0652", "u", "1\u0650\u064A3\u064F", "\u0623\u064E1\u06503\u0652", "\u0625\u06501\u064E\u06273\u064E\u0629"],
+      naqisW: ["\u0623\u064E1\u06522\u064E\u0649", "\u0623\u064E1\u06522\u064E\u064A\u0652", "u", "1\u06522\u0650\u064A", "\u0623\u064E1\u06522\u0650", "\u0625\u06501\u06522\u064E\u0627\u0621"],
+      naqisY: ["\u0623\u064E1\u06522\u064E\u0649", "\u0623\u064E1\u06522\u064E\u064A\u0652", "u", "1\u06522\u0650\u064A", "\u0623\u064E1\u06522\u0650", "\u0625\u06501\u06522\u064E\u0627\u0621"]
+    }
+  };
+  Object.assign(T, {
+    5: {
+      sound: ["\u062A\u064E1\u064E2\u064E\u06513\u064E", "\u062A\u064E1\u064E2\u064E\u06513\u0652", null, "\u062A\u064E1\u064E2\u064E\u06513\u064F", "\u062A\u064E1\u064E2\u064E\u06513\u0652", "\u062A\u064E1\u064E2\u064F\u06513"],
+      hamzF: ["\u062A\u064E1\u064E2\u064E\u06513\u064E", "\u062A\u064E1\u064E2\u064E\u06513\u0652", null, "\u062A\u064E1\u064E2\u064E\u06513\u064F", "\u062A\u064E1\u064E2\u064E\u06513\u0652", "\u062A\u064E1\u064E2\u064F\u06513"],
+      hamzA: ["\u062A\u064E1\u064E2\u064E\u06513\u064E", "\u062A\u064E1\u064E2\u064E\u06513\u0652", null, "\u062A\u064E1\u064E2\u064E\u06513\u064F", "\u062A\u064E1\u064E2\u064E\u06513\u0652", "\u062A\u064E1\u064E2\u064F\u06513"],
+      hamzL: ["\u062A\u064E1\u064E2\u064E\u06513\u064E", "\u062A\u064E1\u064E2\u064E\u06513\u0652", null, "\u062A\u064E1\u064E2\u064E\u06513\u064F", "\u062A\u064E1\u064E2\u064E\u06513\u0652", "\u062A\u064E1\u064E2\u064F\u06513"],
+      mudaf: ["\u062A\u064E1\u064E2\u064E\u06512\u064E", "\u062A\u064E1\u064E2\u064E\u06512\u0652", null, "\u062A\u064E1\u064E2\u064E\u06512\u064F", "\u062A\u064E1\u064E2\u064E\u06512\u0652", "\u062A\u064E1\u064E2\u064F\u06512"],
+      mithalW: ["\u062A\u064E1\u064E2\u064E\u06513\u064E", "\u062A\u064E1\u064E2\u064E\u06513\u0652", null, "\u062A\u064E1\u064E2\u064E\u06513\u064F", "\u062A\u064E1\u064E2\u064E\u06513\u0652", "\u062A\u064E1\u064E2\u064F\u06513"],
+      mithalY: ["\u062A\u064E1\u064E2\u064E\u06513\u064E", "\u062A\u064E1\u064E2\u064E\u06513\u0652", null, "\u062A\u064E1\u064E2\u064E\u06513\u064F", "\u062A\u064E1\u064E2\u064E\u06513\u0652", "\u062A\u064E1\u064E2\u064F\u06513"],
+      ajwafW: ["\u062A\u064E1\u064E\u0648\u064E\u06513\u064E", "\u062A\u064E1\u064E\u0648\u064E\u06513\u0652", null, "\u062A\u064E1\u064E\u0648\u064E\u06513\u064F", "\u062A\u064E1\u064E\u0648\u064E\u06513\u0652", "\u062A\u064E1\u064E\u0648\u064F\u06513"],
+      ajwafY: ["\u062A\u064E1\u064E\u064A\u064E\u06513\u064E", "\u062A\u064E1\u064E\u064A\u064E\u06513\u0652", null, "\u062A\u064E1\u064E\u064A\u064E\u06513\u064F", "\u062A\u064E1\u064E\u064A\u064E\u06513\u0652", "\u062A\u064E1\u064E\u064A\u064F\u06513"],
+      naqisW: ["\u062A\u064E1\u064E2\u064E\u0651\u0649", "\u062A\u064E1\u064E2\u064E\u0651\u064A\u0652", null, "\u062A\u064E1\u064E2\u064E\u0651\u0649", "\u062A\u064E1\u064E2\u064E\u0651", "\u062A\u064E1\u064E2\u064F\u0651\u064A"],
+      naqisY: ["\u062A\u064E1\u064E2\u064E\u0651\u0649", "\u062A\u064E1\u064E2\u064E\u0651\u064A\u0652", null, "\u062A\u064E1\u064E2\u064E\u0651\u0649", "\u062A\u064E1\u064E2\u064E\u0651", "\u062A\u064E1\u064E2\u064F\u0651\u064A"]
+    },
+    6: {
+      sound: ["\u062A\u064E1\u064E\u06272\u064E3\u064E", "\u062A\u064E1\u064E\u06272\u064E3\u0652", null, "\u062A\u064E1\u064E\u06272\u064E3\u064F", "\u062A\u064E1\u064E\u06272\u064E3\u0652", "\u062A\u064E1\u064E\u06272\u064F3"],
+      hamzF: ["\u062A\u064E1\u064E\u06272\u064E3\u064E", "\u062A\u064E1\u064E\u06272\u064E3\u0652", null, "\u062A\u064E1\u064E\u06272\u064E3\u064F", "\u062A\u064E1\u064E\u06272\u064E3\u0652", "\u062A\u064E1\u064E\u06272\u064F3"],
+      hamzA: ["\u062A\u064E1\u064E\u06272\u064E3\u064E", "\u062A\u064E1\u064E\u06272\u064E3\u0652", null, "\u062A\u064E1\u064E\u06272\u064E3\u064F", "\u062A\u064E1\u064E\u06272\u064E3\u0652", "\u062A\u064E1\u064E\u06272\u064F3"],
+      hamzL: ["\u062A\u064E1\u064E\u06272\u064E3\u064E", "\u062A\u064E1\u064E\u06272\u064E3\u0652", null, "\u062A\u064E1\u064E\u06272\u064E3\u064F", "\u062A\u064E1\u064E\u06272\u064E3\u0652", "\u062A\u064E1\u064E\u06272\u064F3"],
+      mudaf: ["\u062A\u064E1\u064E\u06272\u064E\u0651", "\u062A\u064E1\u064E\u06272\u064E2\u0652", null, "\u062A\u064E1\u064E\u06272\u064F\u0651", "\u062A\u064E1\u064E\u06272\u06502\u0652", "\u062A\u064E1\u064E\u06272\u064F2"],
+      mithalW: ["\u062A\u064E1\u064E\u06272\u064E3\u064E", "\u062A\u064E1\u064E\u06272\u064E3\u0652", null, "\u062A\u064E1\u064E\u06272\u064E3\u064F", "\u062A\u064E1\u064E\u06272\u064E3\u0652", "\u062A\u064E1\u064E\u06272\u064F3"],
+      mithalY: ["\u062A\u064E1\u064E\u06272\u064E3\u064E", "\u062A\u064E1\u064E\u06272\u064E3\u0652", null, "\u062A\u064E1\u064E\u06272\u064E3\u064F", "\u062A\u064E1\u064E\u06272\u064E3\u0652", "\u062A\u064E1\u064E\u06272\u064F3"],
+      ajwafW: ["\u062A\u064E1\u064E\u06272\u064E3\u064E", "\u062A\u064E1\u064E\u06272\u064E3\u0652", null, "\u062A\u064E1\u064E\u06272\u064E3\u064F", "\u062A\u064E1\u064E\u06272\u064E3\u0652", "\u062A\u064E1\u064E\u06272\u064F3"],
+      ajwafY: ["\u062A\u064E1\u064E\u06272\u064E3\u064E", "\u062A\u064E1\u064E\u06272\u064E3\u0652", null, "\u062A\u064E1\u064E\u06272\u064E3\u064F", "\u062A\u064E1\u064E\u06272\u064E3\u0652", "\u062A\u064E1\u064E\u06272\u064F3"],
+      naqisW: ["\u062A\u064E1\u064E\u06272\u064E\u0649", "\u062A\u064E1\u064E\u06272\u064E\u064A\u0652", null, "\u062A\u064E1\u064E\u06272\u064E\u0649", "\u062A\u064E1\u064E\u06272\u064E", "\u062A\u064E1\u064E\u06272\u0650\u064A"],
+      naqisY: ["\u062A\u064E1\u064E\u06272\u064E\u0649", "\u062A\u064E1\u064E\u06272\u064E\u064A\u0652", null, "\u062A\u064E1\u064E\u06272\u064E\u0649", "\u062A\u064E1\u064E\u06272\u064E", "\u062A\u064E1\u064E\u06272\u0650\u064A"]
+    },
+    7: {
+      sound: ["\u0627\u0650\u0646\u06521\u064E2\u064E3\u064E", "\u0627\u0650\u0646\u06521\u064E2\u064E3\u0652", null, "\u0646\u06521\u064E2\u06503\u064F", "\u0627\u0650\u0646\u06521\u064E2\u06503\u0652", "\u0627\u0650\u0646\u06521\u06502\u064E\u06273"],
+      hamzF: ["\u0627\u0650\u0646\u06521\u064E2\u064E3\u064E", "\u0627\u0650\u0646\u06521\u064E2\u064E3\u0652", null, "\u0646\u06521\u064E2\u06503\u064F", "\u0627\u0650\u0646\u06521\u064E2\u06503\u0652", "\u0627\u0650\u0646\u06521\u06502\u064E\u06273"],
+      hamzA: ["\u0627\u0650\u0646\u06521\u064E2\u064E3\u064E", "\u0627\u0650\u0646\u06521\u064E2\u064E3\u0652", null, "\u0646\u06521\u064E2\u06503\u064F", "\u0627\u0650\u0646\u06521\u064E2\u06503\u0652", "\u0627\u0650\u0646\u06521\u06502\u064E\u06273"],
+      hamzL: ["\u0627\u0650\u0646\u06521\u064E2\u064E3\u064E", "\u0627\u0650\u0646\u06521\u064E2\u064E3\u0652", null, "\u0646\u06521\u064E2\u06503\u064F", "\u0627\u0650\u0646\u06521\u064E2\u06503\u0652", "\u0627\u0650\u0646\u06521\u06502\u064E\u06273"],
+      mudaf: ["\u0627\u0650\u0646\u06521\u064E2\u064E\u0651", "\u0627\u0650\u0646\u06521\u064E2\u064E2\u0652", null, "\u0646\u06521\u064E2\u064F\u0651", "\u0627\u0650\u0646\u06521\u064E2\u06502\u0652", "\u0627\u0650\u0646\u06521\u06502\u064E\u06272"],
+      mithalW: null,
+      mithalY: ["\u0627\u0650\u0646\u06521\u064E2\u064E3\u064E", "\u0627\u0650\u0646\u06521\u064E2\u064E3\u0652", null, "\u0646\u06521\u064E2\u06503\u064F", "\u0627\u0650\u0646\u06521\u064E2\u06503\u0652", "\u0627\u0650\u0646\u06521\u06502\u064E\u06273"],
+      ajwafW: ["\u0627\u0650\u0646\u06521\u064E\u06273\u064E", "\u0627\u0650\u0646\u06521\u064E3\u0652", null, "\u0646\u06521\u064E\u06273\u064F", "\u0627\u0650\u0646\u06521\u064E3\u0652", "\u0627\u0650\u0646\u06521\u0650\u064A\u064E\u06273"],
+      ajwafY: ["\u0627\u0650\u0646\u06521\u064E\u06273\u064E", "\u0627\u0650\u0646\u06521\u064E3\u0652", null, "\u0646\u06521\u064E\u06273\u064F", "\u0627\u0650\u0646\u06521\u064E3\u0652", "\u0627\u0650\u0646\u06521\u0650\u064A\u064E\u06273"],
+      naqisW: ["\u0627\u0650\u0646\u06521\u064E2\u064E\u0649", "\u0627\u0650\u0646\u06521\u064E2\u064E\u064A\u0652", null, "\u0646\u06521\u064E2\u0650\u064A", "\u0627\u0650\u0646\u06521\u064E2\u0650", "\u0627\u0650\u0646\u06521\u06502\u064E\u0627\u0621"],
+      naqisY: ["\u0627\u0650\u0646\u06521\u064E2\u064E\u0649", "\u0627\u0650\u0646\u06521\u064E2\u064E\u064A\u0652", null, "\u0646\u06521\u064E2\u0650\u064A", "\u0627\u0650\u0646\u06521\u064E2\u0650", "\u0627\u0650\u0646\u06521\u06502\u064E\u0627\u0621"]
+    },
+    8: {
+      sound: ["\u0627\u06501\u0652\u062A\u064E2\u064E3\u064E", "\u0627\u06501\u0652\u062A\u064E2\u064E3\u0652", null, "1\u0652\u062A\u064E2\u06503\u064F", "\u0627\u06501\u0652\u062A\u064E2\u06503\u0652", "\u0627\u06501\u0652\u062A\u06502\u064E\u06273"],
+      hamzF: ["\u0627\u0650\u062A\u064E\u06512\u064E3\u064E", "\u0627\u0650\u062A\u064E\u06512\u064E3\u0652", null, "\u062A\u064E\u06512\u06503\u064F", "\u0627\u0650\u062A\u064E\u06512\u06503\u0652", "\u0627\u0650\u062A\u0650\u06512\u064E\u06273"],
+      hamzA: ["\u0627\u06501\u0652\u062A\u064E2\u064E3\u064E", "\u0627\u06501\u0652\u062A\u064E2\u064E3\u0652", null, "1\u0652\u062A\u064E2\u06503\u064F", "\u0627\u06501\u0652\u062A\u064E2\u06503\u0652", "\u0627\u06501\u0652\u062A\u06502\u064E\u06273"],
+      hamzL: ["\u0627\u06501\u0652\u062A\u064E2\u064E3\u064E", "\u0627\u06501\u0652\u062A\u064E2\u064E3\u0652", null, "1\u0652\u062A\u064E2\u06503\u064F", "\u0627\u06501\u0652\u062A\u064E2\u06503\u0652", "\u0627\u06501\u0652\u062A\u06502\u064E\u06273"],
+      mudaf: ["\u0627\u06501\u0652\u062A\u064E2\u064E\u0651", "\u0627\u06501\u0652\u062A\u064E2\u064E2\u0652", null, "1\u0652\u062A\u064E2\u064F\u0651", "\u0627\u06501\u0652\u062A\u064E2\u06502\u0652", "\u0627\u06501\u0652\u062A\u06502\u064E\u06272"],
+      mithalW: ["\u0627\u0650\u062A\u064E\u06512\u064E3\u064E", "\u0627\u0650\u062A\u064E\u06512\u064E3\u0652", null, "\u062A\u064E\u06512\u06503\u064F", "\u0627\u0650\u062A\u064E\u06512\u06503\u0652", "\u0627\u0650\u062A\u0650\u06512\u064E\u06273"],
+      mithalY: ["\u0627\u06501\u0652\u062A\u064E2\u064E3\u064E", "\u0627\u06501\u0652\u062A\u064E2\u064E3\u0652", null, "1\u0652\u062A\u064E2\u06503\u064F", "\u0627\u06501\u0652\u062A\u064E2\u06503\u0652", "\u0627\u06501\u0652\u062A\u06502\u064E\u06273"],
+      ajwafW: ["\u0627\u06501\u0652\u062A\u064E\u06273\u064E", "\u0627\u06501\u0652\u062A\u064E3\u0652", null, "1\u0652\u062A\u064E\u06273\u064F", "\u0627\u06501\u0652\u062A\u064E3\u0652", "\u0627\u06501\u0652\u062A\u0650\u064A\u064E\u06273"],
+      ajwafY: ["\u0627\u06501\u0652\u062A\u064E\u06273\u064E", "\u0627\u06501\u0652\u062A\u06503\u0652", null, "1\u0652\u062A\u064E\u06273\u064F", "\u0627\u06501\u0652\u062A\u064E3\u0652", "\u0627\u06501\u0652\u062A\u0650\u064A\u064E\u06273"],
+      naqisW: ["\u0627\u06501\u0652\u062A\u064E2\u064E\u0649", "\u0627\u06501\u0652\u062A\u064E2\u064E\u064A\u0652", null, "1\u0652\u062A\u064E2\u0650\u064A", "\u0627\u06501\u0652\u062A\u064E2\u0650", "\u0627\u06501\u0652\u062A\u06502\u064E\u0627\u0621"],
+      naqisY: ["\u0627\u06501\u0652\u062A\u064E2\u064E\u0649", "\u0627\u06501\u0652\u062A\u064E2\u064E\u064A\u0652", null, "1\u0652\u062A\u064E2\u0650\u064A", "\u0627\u06501\u0652\u062A\u064E2\u0650", "\u0627\u06501\u0652\u062A\u06502\u064E\u0627\u0621"]
+    },
+    9: {
+      _any: ["\u0627\u06501\u06522\u064E3\u064E\u0651", "\u0627\u06501\u06522\u064E3\u064E3\u0652", null, "1\u06522\u064E3\u064F\u0651", "\u0627\u06501\u06522\u064E3\u06503\u0652", "\u0627\u06501\u06522\u06503\u064E\u06273"]
+    },
+    10: {
+      sound: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u064E", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u0652", null, "\u0633\u0652\u062A\u064E1\u06522\u06503\u064F", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u06503\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u06273"],
+      hamzF: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u064E", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u0652", null, "\u0633\u0652\u062A\u064E1\u06522\u06503\u064F", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u06503\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u06273"],
+      hamzA: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u064E", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u0652", null, "\u0633\u0652\u062A\u064E1\u06522\u06503\u064F", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u06503\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u06273"],
+      hamzL: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u064E", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u0652", null, "\u0633\u0652\u062A\u064E1\u06522\u06503\u064F", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u06503\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u06273"],
+      mudaf: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u064E2\u064E\u0651", "\u0627\u0650\u0633\u0652\u062A\u064E1\u064E2\u064E2\u0652", null, "\u0633\u0652\u062A\u064E1\u06502\u064F\u0651", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u06502\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u06272"],
+      mithalW: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u064E", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u0652", null, "\u0633\u0652\u062A\u064E1\u06522\u06503\u064F", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u06503\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u06273"],
+      mithalY: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u064E", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E3\u0652", null, "\u0633\u0652\u062A\u064E1\u06522\u06503\u064F", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u06503\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u06273"],
+      ajwafW: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u064E\u06273\u064E", "\u0627\u0650\u0633\u0652\u062A\u064E1\u064E3\u0652", null, "\u0633\u0652\u062A\u064E1\u0650\u064A3\u064F", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06503\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u064E\u06273\u064E\u0629"],
+      ajwafY: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u064E\u06273\u064E", "\u0627\u0650\u0633\u0652\u062A\u064E1\u064E3\u0652", null, "\u0633\u0652\u062A\u064E1\u0650\u064A3\u064F", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06503\u0652", "\u0627\u0650\u0633\u0652\u062A\u06501\u064E\u06273\u064E\u0629"],
+      naqisW: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E\u0649", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E\u064A\u0652", null, "\u0633\u0652\u062A\u064E1\u06522\u0650\u064A", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u0650", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u0627\u0621"],
+      naqisY: ["\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E\u0649", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u064E\u064A\u0652", null, "\u0633\u0652\u062A\u064E1\u06522\u0650\u064A", "\u0627\u0650\u0633\u0652\u062A\u064E1\u06522\u0650", "\u0627\u0650\u0633\u0652\u062A\u06501\u06522\u064E\u0627\u0621"]
+    }
+  });
+  var FORM_NAMES = { 1: "\u0641\u064E\u0639\u064E\u0644\u064E", 2: "\u0641\u064E\u0639\u064E\u0651\u0644\u064E", 3: "\u0641\u064E\u0627\u0639\u064E\u0644\u064E", 4: "\u0623\u064E\u0641\u0652\u0639\u064E\u0644\u064E", 5: "\u062A\u064E\u0641\u064E\u0639\u064E\u0651\u0644\u064E", 6: "\u062A\u064E\u0641\u064E\u0627\u0639\u064E\u0644\u064E", 7: "\u0627\u0650\u0646\u0652\u0641\u064E\u0639\u064E\u0644\u064E", 8: "\u0627\u0650\u0641\u0652\u062A\u064E\u0639\u064E\u0644\u064E", 9: "\u0627\u0650\u0641\u0652\u0639\u064E\u0644\u064E\u0651", 10: "\u0627\u0650\u0633\u0652\u062A\u064E\u0641\u0652\u0639\u064E\u0644\u064E" };
+  var TYPE_NOTE = {
+    sound: "\u0633\u0627\u0644\u0645: \u0644\u0627 \u062A\u063A\u064A\u064A\u0631 \u0641\u064A \u0628\u0646\u064A\u0629 \u0627\u0644\u0641\u0639\u0644",
+    hamzF: "\u0645\u0647\u0645\u0648\u0632 \u0627\u0644\u0641\u0627\u0621: \u0627\u0644\u0647\u0645\u0632\u0629 \u0623\u0635\u0644\u064A\u0629 \u062A\u064F\u0631\u0627\u0639\u0649 \u0645\u0642\u0627\u0639\u062F\u0647\u0627",
+    hamzA: "\u0645\u0647\u0645\u0648\u0632 \u0627\u0644\u0639\u064A\u0646",
+    hamzL: "\u0645\u0647\u0645\u0648\u0632 \u0627\u0644\u0644\u0627\u0645",
+    mudaf: "\u0645\u0636\u0639\u0651\u0641: \u0623\u064F\u062F\u063A\u0645\u062A \u0627\u0644\u0639\u064A\u0646 \u0641\u064A \u0627\u0644\u0644\u0627\u0645 \u0645\u0639 \u0627\u0644\u063A\u0627\u0626\u0628\u060C \u0648\u0641\u064F\u0643\u0651 \u0627\u0644\u0625\u062F\u063A\u0627\u0645 \u0645\u0639 \u0636\u0645\u0627\u0626\u0631 \u0627\u0644\u0645\u062A\u0643\u0644\u0645 \u0648\u0627\u0644\u0645\u062E\u0627\u0637\u0628",
+    mithalW: "\u0645\u062B\u0627\u0644 \u0648\u0627\u0648\u064A: \u062A\u064F\u062D\u0630\u0641 \u0627\u0644\u0648\u0627\u0648 \u0645\u0646 \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0648\u0627\u0644\u0623\u0645\u0631 \u0641\u064A \u0627\u0644\u062B\u0644\u0627\u062B\u064A\u060C \u0648\u062A\u062B\u0628\u062A \u0641\u064A \u0627\u0644\u0645\u0632\u064A\u062F",
+    mithalY: "\u0645\u062B\u0627\u0644 \u064A\u0627\u0626\u064A",
+    ajwafW: "\u0623\u062C\u0648\u0641 \u0648\u0627\u0648\u064A: \u0623\u064F\u0639\u0644\u0651\u062A \u0627\u0644\u0639\u064A\u0646 \u0623\u0644\u0641\u064B\u0627 \u0641\u064A \u0627\u0644\u0645\u0627\u0636\u064A\u060C \u0648\u062A\u0638\u0647\u0631 \u0627\u0644\u0648\u0627\u0648 \u0641\u064A \u0627\u0644\u0645\u0636\u0627\u0631\u0639\u060C \u0648\u062A\u064F\u062D\u0630\u0641 \u0641\u064A \u0627\u0644\u062C\u0632\u0645",
+    ajwafY: "\u0623\u062C\u0648\u0641 \u064A\u0627\u0626\u064A: \u0623\u064F\u0639\u0644\u0651\u062A \u0627\u0644\u0639\u064A\u0646 \u0623\u0644\u0641\u064B\u0627 \u0641\u064A \u0627\u0644\u0645\u0627\u0636\u064A\u060C \u0648\u062A\u0638\u0647\u0631 \u0627\u0644\u064A\u0627\u0621 \u0641\u064A \u0627\u0644\u0645\u0636\u0627\u0631\u0639\u060C \u0648\u062A\u064F\u062D\u0630\u0641 \u0641\u064A \u0627\u0644\u062C\u0632\u0645",
+    naqisW: "\u0646\u0627\u0642\u0635 \u0648\u0627\u0648\u064A: \u062A\u0638\u0647\u0631 \u0627\u0644\u0648\u0627\u0648 \u0645\u0639 \u0627\u0644\u0645\u062A\u0643\u0644\u0645\u060C \u0648\u062A\u064F\u0642\u0644\u0628 \u0623\u0644\u0641\u064B\u0627 \u0645\u0639 \u0627\u0644\u063A\u0627\u0626\u0628 \u0627\u0644\u0645\u0641\u0631\u062F\u060C \u0648\u062A\u064F\u062D\u0630\u0641 \u0641\u064A \u0627\u0644\u062C\u0632\u0645",
+    naqisY: "\u0646\u0627\u0642\u0635 \u064A\u0627\u0626\u064A: \u062A\u0638\u0647\u0631 \u0627\u0644\u064A\u0627\u0621 \u0645\u0639 \u0627\u0644\u0645\u062A\u0643\u0644\u0645\u060C \u0648\u062A\u064F\u0642\u0644\u0628 \u0623\u0644\u0641\u064B\u0627 \u0645\u0642\u0635\u0648\u0631\u0629 \u0645\u0639 \u0627\u0644\u063A\u0627\u0626\u0628 \u0627\u0644\u0645\u0641\u0631\u062F\u060C \u0648\u062A\u064F\u062D\u0630\u0641 \u0641\u064A \u0627\u0644\u062C\u0632\u0645",
+    lafifW: "\u0644\u0641\u064A\u0641 \u0645\u0641\u0631\u0648\u0642: \u0648\u0627\u0648 \u0641\u064A \u0627\u0644\u0641\u0627\u0621 \u0648\u064A\u0627\u0621 \u0641\u064A \u0627\u0644\u0644\u0627\u0645\u060C \u062A\u064F\u062D\u0630\u0641 \u0627\u0644\u0648\u0627\u0648 \u0645\u0646 \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0648\u0627\u0644\u0623\u0645\u0631: \u0648\u064E\u0642\u064E\u0649 \u064A\u064E\u0642\u0650\u064A\u060C \u0642\u0650",
+    lafifM: "\u0644\u0641\u064A\u0641 \u0645\u0642\u0631\u0648\u0646: \u0639\u064A\u0646 \u0648\u0644\u0627\u0645 \u0645\u0639\u062A\u0644\u062A\u0627\u0646\u060C \u062A\u064F\u0642\u0644\u0628 \u0627\u0644\u0644\u0627\u0645 \u0623\u0644\u0641\u064B\u0627 \u0645\u0639 \u0627\u0644\u063A\u0627\u0626\u0628 \u0648\u062A\u0639\u0648\u062F \u064A\u0627\u0621\u064B \u0645\u0639 \u0627\u0644\u0645\u062A\u0643\u0644\u0645: \u0637\u064E\u0648\u064E\u0649 \u064A\u064E\u0637\u0652\u0648\u0650\u064A"
+  };
+  var FORM_NOTE = {
+    "4-ajwafW": "\u0642\u064F\u0644\u0628\u062A \u0627\u0644\u0648\u0627\u0648 \u064A\u0627\u0621\u064B \u0641\u064A \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0644\u0643\u0633\u0631\u0629 \u0645\u0627 \u0642\u0628\u0644\u0647\u0627: \u064A\u064F\u0642\u0650\u064A\u0645",
+    "4-ajwafY": "\u064A\u064F\u0638\u0647\u0631 \u0627\u0644\u064A\u0627\u0621 \u0641\u064A \u0627\u0644\u0645\u0636\u0627\u0631\u0639: \u064A\u064F\u0628\u0650\u064A\u0639",
+    "8-mithalW": "\u0642\u064F\u0644\u0628\u062A \u0627\u0644\u0648\u0627\u0648 \u062A\u0627\u0621\u064B \u0648\u0623\u064F\u062F\u063A\u0645\u062A \u0641\u064A \u062A\u0627\u0621 \u0627\u0644\u0627\u0641\u062A\u0639\u0627\u0644: \u0627\u062A\u064E\u0651\u0635\u0644",
+    "8-hamzF": "\u0642\u064F\u0644\u0628\u062A \u0627\u0644\u0647\u0645\u0632\u0629 \u062A\u0627\u0621\u064B \u0648\u0623\u064F\u062F\u063A\u0645\u062A \u0641\u064A \u062A\u0627\u0621 \u0627\u0644\u0627\u0641\u062A\u0639\u0627\u0644: \u0627\u062A\u064E\u0651\u062E\u0630",
+    "7-ajwafW": "\u0627\u0644\u0623\u062C\u0648\u0641 \u0627\u0644\u0648\u0627\u0648\u064A \u0639\u0644\u0649 \u0627\u0646\u0641\u0639\u0644 \u0642\u0644\u064A\u0644\u060C \u0648\u0631\u062F \u0641\u064A \u0627\u0646\u0642\u0627\u062F \u0648\u0646\u062D\u0648\u0647\u0627",
+    "8-ajwafW": "\u0627\u0644\u0623\u062C\u0648\u0641 \u0627\u0644\u0648\u0627\u0648\u064A \u0639\u0644\u0649 \u0627\u0641\u062A\u0639\u0644 \u0642\u0644\u064A\u0644\u060C \u0648\u0631\u062F \u0641\u064A \u0627\u0642\u062A\u0627\u062F \u0648\u0646\u062D\u0648\u0647\u0627",
+    "9-any": "\u0627\u0641\u0639\u0644\u064E\u0651 \u0644\u0644\u0623\u0644\u0648\u0627\u0646 \u0648\u0627\u0644\u0639\u064A\u0648\u0628\u060C \u0648\u062A\u064F\u0636\u0639\u064E\u0651\u0641 \u0627\u0644\u0639\u064A\u0646 \u0644\u0627\u0645\u064B\u0627",
+    "1-hamzF": "\u062A\u064F\u062D\u0630\u0641 \u0647\u0645\u0632\u0629 \u0627\u0644\u0641\u0627\u0621 \u0641\u064A \u0627\u0644\u0623\u0645\u0631: \u0643\u064F\u0644\u0652\u060C \u062E\u064F\u0630\u0652\u060C \u0645\u064F\u0631\u0652",
+    "1-mithalW": "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0648\u0627\u0648 \u0645\u0646 \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0648\u0627\u0644\u0623\u0645\u0631: \u064A\u064E\u0639\u0650\u062F\u064F\u060C \u0639\u0650\u062F\u0652"
+  };
+  var nz = (s) => s.replace(/([\u064B-\u0652])(\u0651)/g, "\u0651$1");
+  var fill = (tpl, r) => nz(tpl.replaceAll("1", r[0]).replaceAll("2", r[1]).replaceAll("3", r[2]));
+  var stripEnd = (s) => s.replace(/[َُِ]$/, "");
+  var deSukun = (s) => s.replace(/[َُِْ]$/, "");
+  var sukun = (s) => stripEnd(s) + "\u0652";
+  var LONG = { "\u064E": "\u0627", "\u064F": "\u0648", "\u0650": "\u064A" };
+  var conjugate = (root, opt = {}) => {
+    const form = opt.form || 1;
+    let det = detectType(root, opt);
+    if (det.error) return { error: det.error };
+    const lexEntry = form === 1 ? LEX[bare(root)] || LEX[det.root3] || null : null;
+    if (lexEntry) {
+      const o2 = { ...opt };
+      if (o2.madiVowel == null && lexEntry.madiVowel) o2.madiVowel = lexEntry.madiVowel;
+      if (o2.mudariVowel == null && lexEntry.mudariVowel) o2.mudariVowel = lexEntry.mudariVowel;
+      if (o2.masdar == null && lexEntry.masdar && lexEntry.masdar.length) o2.masdar = lexEntry.masdar[0];
+      opt = o2;
+      if (det.unsure && lexEntry.mudariVowel === "i") det = detectType(root, { ...opt, weak: "y" });
+    }
+    const type = form === 9 ? "any" : det.type;
+    const cellKey = type === "lafifW" || type === "lafifM" ? "naqisY" : type;
+    let cell = form === 9 ? T[9]._any : T[form] && T[form][cellKey];
+    if (form === 9 && ["naqisW", "naqisY", "lafifW", "lafifM", "mithalW", "mithalY", "hamzF"].includes(det.type)) {
+      return { error: "\u0627\u0641\u0639\u0644\u064E\u0651 \u0625\u0646\u0645\u0627 \u064A\u064F\u0628\u0646\u0649 \u0645\u0646 \u0627\u0644\u0635\u062D\u064A\u062D \u0648\u0627\u0644\u0623\u062C\u0648\u0641 (\u0627\u062D\u0645\u0631\u0651\u060C \u0627\u0633\u0648\u062F\u0651)\u060C \u0648\u0644\u0627 \u064A\u064F\u0628\u0646\u0649 \u0645\u0646 " + (TYPES[det.type] || det.type), root: bare(root) };
+    }
+    if (!cell) {
+      if (form === 7 && det.type === "mithalW") return { error: "\u0627\u0644\u0645\u062B\u0627\u0644 \u0627\u0644\u0648\u0627\u0648\u064A \u0644\u0627 \u064A\u062C\u064A\u0621 \u0639\u0644\u0649 \u0648\u0632\u0646 \u0627\u0650\u0646\u0652\u0641\u064E\u0639\u064E\u0644\u064E \u0642\u064A\u0627\u0633\u064B\u0627", root: bare(root) };
+      return { error: "\u0647\u0630\u0627 \u0627\u0644\u062A\u0631\u0643\u064A\u0628 \u063A\u064A\u0631 \u0645\u062F\u0639\u0648\u0645: " + FORM_NAMES[form] + " \u0645\u0639 " + (TYPES[det.type] || det.type) };
+    }
+    const b = det.root3 || bare(root);
+    const r = [b[0], b[1], b[2]];
+    const note = FORM_NOTE[form + "-" + type] || (form === 9 ? FORM_NOTE["9-any"] : TYPE_NOTE[det.type]);
+    const warnings = [];
+    if (det.unsure && det.type === "ajwafW") warnings.push('\u0639\u064A\u0646 \u0627\u0644\u062C\u0630\u0631 \u0623\u0644\u0641: \u0627\u0641\u062A\u0631\u0636\u0646\u0627 \u0623\u0646\u0647 \u0623\u062C\u0648\u0641 \u0648\u0627\u0648\u064A (\u0642\u0627\u0644 \u064A\u0642\u0648\u0644). \u0625\u0646 \u0643\u0627\u0646 \u064A\u0627\u0626\u064A\u064B\u0627 (\u0628\u0627\u0639 \u064A\u0628\u064A\u0639) \u0645\u0631\u0651\u0631 weak:"y".');
+    if (det.unsure && det.type === "naqisW") warnings.push('\u0644\u0627\u0645 \u0627\u0644\u062C\u0630\u0631 \u0623\u0644\u0641: \u0627\u0641\u062A\u0631\u0636\u0646\u0627 \u0623\u0646\u0647 \u0646\u0627\u0642\u0635 \u0648\u0627\u0648\u064A (\u062F\u0639\u0627 \u064A\u062F\u0639\u0648). \u0625\u0646 \u0643\u0627\u0646 \u064A\u0627\u0626\u064A\u064B\u0627 \u0645\u0631\u0651\u0631 weak:"y".');
+    if (form === 1) {
+      warnings.push(lexEntry ? "\u0627\u0644\u062B\u0644\u0627\u062B\u064A: \u062D\u0631\u0643\u0629 \u0627\u0644\u0639\u064A\u0646 \u0648\u0627\u0644\u0645\u0635\u062F\u0631 \u0623\u064F\u062E\u0630\u062A\u0627 \u0645\u0646 \u0645\u0639\u062C\u0645 \u062F\u0627\u062E\u0644\u064A (\u0633\u0645\u0627\u0639\u064A)\u060C \u0648\u064A\u0645\u0643\u0646 \u062A\u0645\u0631\u064A\u0631 madiVowel \u0648mudariVowel \u0648masdar \u0644\u062A\u062C\u0627\u0648\u0632\u0647." : "\u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u062B\u0644\u0627\u062B\u064A: \u062D\u0631\u0643\u0629 \u0639\u064A\u0646 \u0627\u0644\u0645\u0627\u0636\u064A \u0648\u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0648\u0627\u0644\u0645\u0635\u062F\u0631 \u063A\u064A\u0631 \u0642\u064A\u0627\u0633\u064A\u0629\u061B \u0627\u0633\u062A\u064F\u0639\u0645\u0644 \u0627\u0644\u0627\u0641\u062A\u0631\u0627\u0636\u064A (\u0641\u064E\u0639\u064E\u0644\u064E \u064A\u064E\u0641\u0652\u0639\u064F\u0644\u064F) \u0648\u064A\u0645\u0643\u0646 \u062A\u0645\u0631\u064A\u0631 madiVowel \u0648mudariVowel \u0648masdar.");
+    }
+    let [ghT, mkT, pre, muT, amrT, masdT] = cell;
+    if (form === 1) {
+      const mv = { a: "\u064E", i: "\u0650", u: "\u064F" };
+      const dv = mv[opt.mudariVowel || "u"], madiV = mv[opt.madiVowel || "a"];
+      if (["sound", "mithalY", "hamzF", "hamzA", "hamzL"].includes(det.type)) {
+        ghT = ghT.replace("2\u064E", "2" + madiV);
+        mkT = mkT.replace("2\u064E", "2" + madiV);
+        muT = muT.replace(/2[َُِ]/, "2" + dv);
+      }
+      if (det.type === "sound") amrT = dv === "\u064F" ? "\u0627\u064F1\u06522\u064F3\u0652" : "\u0627\u06501\u06522" + dv + "3\u0652";
+      if (det.type === "mithalW") {
+        muT = "2" + (opt.mudariVowel === "a" ? "\u064E" : "\u0650") + "3\u064F";
+        amrT = "2" + (opt.mudariVowel === "a" ? "\u064E" : "\u0650") + "3\u0652";
+      }
+      if (det.type === "ajwafW" || det.type === "ajwafY") {
+        if (opt.mudariVowel === "a") {
+          muT = "1\u064E\u06273\u064F";
+          amrT = "1\u064E3\u0652";
+          mkT = "1\u06503\u0652";
+        }
+        if (opt.mudariVowel === "i") {
+          muT = "1\u0650\u064A3\u064F";
+          amrT = "1\u06503\u0652";
+          mkT = "1\u06503\u0652";
+        }
+      }
+      if (det.type === "lafifW" && opt.madiVowel === "i") {
+        ghT = "1\u064E2\u0650\u064A\u064E";
+        mkT = "1\u064E2\u0650\u064A";
+      }
+      if ((det.type === "naqisY" || det.type === "lafifW") && opt.madiVowel === "i") {
+        ghT = "1\u064E2\u0650\u064A\u064E";
+        mkT = "1\u064E2\u0650\u064A";
+      }
+      if (det.type === "naqisY" && opt.mudariVowel === "a") {
+        muT = "1\u06522\u064E\u0649";
+        amrT = "\u0627\u06501\u06522\u064E";
+      }
+      if (det.type === "mudaf") {
+        if (opt.mudariVowel === "i") muT = "1\u06502\u064F\u0651";
+        else if (opt.mudariVowel === "a") muT = "1\u064E2\u064F\u0651";
+        amrT = "1" + dv + "2\u064E\u0651";
+      }
+    }
+    let gh = fill(ghT, r), mk = fill(mkT, r), mu = fill(muT, r), amrB = fill(amrT, r);
+    if (det.type === "hamzA") {
+      const seat = (x) => x.replace(/(.)ْئ/g, "$1\u0652\u0623");
+      gh = seat(gh);
+      mk = seat(mk);
+      mu = seat(mu);
+      amrB = seat(amrB);
+    }
+    if (det.type === "lafifW") {
+      if (form === 1) {
+        mu = mu.replace(/^[وي]ْ/, "");
+        amrB = amrB.replace(/^اِ[وي]ْ/, "");
+      } else if (form === 8) {
+        gh = gh.replace(/^اِ[وي]ْتَ/, "\u0627\u0650\u062A\u064E\u0651");
+        mk = mk.replace(/^اِ[وي]ْتَ/, "\u0627\u0650\u062A\u064E\u0651");
+        mu = mu.replace(/^[وي]ْتَ/, "\u062A\u064E\u0651");
+        amrB = amrB.replace(/^اِ[وي]ْتَ/, "\u0627\u0650\u062A\u064E\u0651");
+      }
+    }
+    if (det.type === "mudaf" && form === 1 && b[0] === "\u0623") mu = mu.replace(/^أُ/, "\u0624\u064F");
+    const naqis = det.type === "naqisW" || det.type === "naqisY" || det.type === "lafifW" || det.type === "lafifM";
+    const ajwaf = det.type === "ajwafW" || det.type === "ajwafY";
+    const mudaf = det.type === "mudaf" || form === 9;
+    const yLike = det.type === "naqisY" || det.type === "lafifM" || det.type === "lafifW" || det.type === "naqisW" && form > 1;
+    const naqisI = naqis && /ِيَ$/.test(gh);
+    const muAlif = naqis && /[ىا]$/.test(mu);
+    const joinMk = (a, b2) => {
+      const m = a.match(/(.)ْ$/);
+      if (m && b2.startsWith(m[1])) return a.slice(0, -2) + m[1] + "\u0651" + b2.slice(1);
+      return a + b2;
+    };
+    const madiRow = (id, word, n) => ({ pron: PRONOUNS.find((p) => p.id === id).ar, word, note: n || void 0 });
+    const madi = [];
+    for (const p of PRONOUNS) {
+      const id = p.id;
+      if (id === "huwa") {
+        madi.push(madiRow(id, gh));
+        continue;
+      }
+      if (id === "huma_m") {
+        madi.push(madiRow(id, naqis ? naqisI ? gh + "\u0627" : gh.slice(0, -1) + (yLike ? "\u064A\u064E\u0627" : "\u0648\u064E\u0627") : gh + "\u0627", naqis ? "\u062A\u0639\u0648\u062F \u0644\u0627\u0645 \u0627\u0644\u0641\u0639\u0644 (\u0627\u0644\u0648\u0627\u0648 \u0623\u0648 \u0627\u0644\u064A\u0627\u0621) \u0645\u0639 \u0623\u0644\u0641 \u0627\u0644\u0627\u062B\u0646\u064A\u0646" : void 0));
+        continue;
+      }
+      if (MADI_MK[id] && id !== "hunna") {
+        madi.push(madiRow(id, joinMk(mk, MADI_MK[id])));
+        continue;
+      }
+      if (id === "hunna") {
+        const w = naqis ? naqisI ? gh.slice(0, -2) + "\u064A\u0646\u064E" : gh.slice(0, -1) + (yLike ? "\u064A\u0652\u0646\u064E" : "\u0648\u0652\u0646\u064E") : mk + "\u0646\u064E";
+        madi.push(madiRow(id, w));
+        continue;
+      }
+      if (id === "hiya") madi.push(madiRow(id, naqis ? naqisI ? gh + "\u062A\u0652" : gh.slice(0, -1) + "\u062A\u0652" : gh + "\u062A\u0652"));
+      else if (id === "huma_f") madi.push(madiRow(id, naqis ? naqisI ? gh + "\u062A\u064E\u0627" : gh.slice(0, -1) + "\u062A\u064E\u0627" : gh + "\u062A\u064E\u0627"));
+      else if (id === "hum") {
+        let w;
+        if (naqisI) {
+          w = gh.slice(0, -2).replace(/ِ$/, "\u064F") + "\u0648\u0627";
+          madi.push(madiRow(id, w, "\u062D\u064F\u0630\u0641\u062A \u0644\u0627\u0645 \u0627\u0644\u0641\u0639\u0644 \u0648\u0636\u064F\u0645\u0651 \u0645\u0627 \u0642\u0628\u0644 \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629\u060C \u0648\u0643\u064F\u062A\u0628\u062A \u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629"));
+          continue;
+        }
+        if (naqis) {
+          w = gh.slice(0, -1) + "\u0648\u0652\u0627";
+          madi.push(madiRow(id, w, "\u062D\u064F\u0630\u0641\u062A \u0644\u0627\u0645 \u0627\u0644\u0641\u0639\u0644 \u0642\u0628\u0644 \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629\u060C \u0648\u0643\u064F\u062A\u0628\u062A \u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629"));
+          continue;
+        }
+        if (mudaf && gh.endsWith("\u064E\u0651")) {
+          w = gh.slice(0, -2) + "\u064F\u0651\u0648\u0627";
+          madi.push(madiRow(id, w, "\u0628\u0642\u064A \u0627\u0644\u0625\u062F\u063A\u0627\u0645 \u0645\u0639 \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629\u060C \u0648\u0643\u064F\u062A\u0628\u062A \u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629"));
+          continue;
+        }
+        w = stripEnd(gh) + "\u064F\u0648\u0627";
+        madi.push(madiRow(id, w, "\u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629 \u062A\u062A\u0628\u0639\u0647\u0627 \u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629"));
+      }
+    }
+    const SH_F = "\u0651\u064E", SH_I = "\u0651\u0650", SH_U = "\u0651\u064F";
+    const preV = pre === "u" ? "\u064F" : "\u064E";
+    const muPre = { ana: "\u0623" + preV, nahnu: "\u0646" + preV, anta: "\u062A" + preV, anti: "\u062A" + preV, antuma: "\u062A" + preV, antum: "\u062A" + preV, antunna: "\u062A" + preV, huwa: "\u064A" + preV, hiya: "\u062A" + preV, huma_m: "\u064A" + preV, huma_f: "\u062A" + preV, hum: "\u064A" + preV, hunna: "\u064A" + preV };
+    let jzm;
+    if (ajwaf) {
+      jzm = mu.replace(/([َُِ])[اوي](.?)[َُِ]$/, "$1$2\u0652");
+    } else if (naqis) {
+      jzm = mu.replace(/[ويى]$/, "");
+    } else if (mudaf) {
+      jzm = form === 1 ? mu.replace(/^(.)([َُِ])(.)ّ[َُِ]$/, "$1\u0652$3$2$3\u0652") : mu.replace(/(.)ّ([َُِ])$/, "$1$2$1\u0652");
+    } else jzm = sukun(mu);
+    const is52 = (id) => ["anti", "antuma", "antum", "huma_m", "huma_f", "hum"].includes(id);
+    const FIVE2 = { anti: "\u0650\u064A\u0646\u064E", antuma: "\u064E\u0627\u0646\u0650", antum: "\u064F\u0648\u0646\u064E", huma_m: "\u064E\u0627\u0646\u0650", huma_f: "\u064E\u0627\u0646\u0650", hum: "\u064F\u0648\u0646\u064E" };
+    const muRow = (id, w, n) => ({ pron: PRONOUNS.find((p) => p.id === id).ar, word: w, note: n || void 0 });
+    const buildMudari = (state) => PRONOUNS.map((p) => {
+      const id = p.id, P2 = muPre[id];
+      if (state === "marfu") {
+        if (is52(id)) {
+          if (id === "anti" && naqis && mu.endsWith("\u064F\u0648")) return muRow(id, P2 + mu.replace(/ُو$/, "\u0650\u064A") + "\u0646\u064E", "\u0642\u064F\u0644\u0628\u062A \u0627\u0644\u0648\u0627\u0648 \u064A\u0627\u0621\u064B \u0644\u0643\u0633\u0631\u0629 \u0645\u0627 \u0642\u0628\u0644\u0647\u0627");
+          if (id === "anti" && naqis && !muAlif) return muRow(id, P2 + mu + "\u0646\u064E");
+          if ((id === "antum" || id === "hum") && naqis && mu.endsWith("\u0650\u064A")) return muRow(id, P2 + mu.replace(/ِي$/, "\u064F\u0648\u0646\u064E"), "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u064A\u0627\u0621 \u0642\u0628\u0644 \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629 \u0648\u062F\u0644\u0651\u062A \u0639\u0644\u064A\u0647\u0627 \u0636\u0645\u0629");
+          if ((id === "antum" || id === "hum") && naqis && mu.endsWith("\u064F\u0648")) return muRow(id, P2 + mu + "\u0646\u064E", "\u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629 \u0647\u064A \u0648\u0627\u0648 \u0627\u0644\u0641\u0639\u0644 \u0646\u0641\u0633\u0647\u0627");
+          if ((id === "antum" || id === "hum") && mudaf && mu.endsWith("\u0651")) return muRow(id, P2 + mu + "\u0648\u0646\u064E");
+          if (id === "anti" && mudaf && mu.endsWith("\u0651")) return muRow(id, P2 + mu.slice(0, -2) + SH_I + "\u064A\u0646\u064E");
+          if ((id === "antuma" || id === "huma_m" || id === "huma_f") && mudaf && mu.endsWith("\u0651")) return muRow(id, P2 + mu.slice(0, -2) + SH_F + "\u0627\u0646\u0650");
+          if (det.type === "hamzL" && /أ[َُِ]?$/.test(mu)) {
+            const base = mu.replace(/أ[َُِ]?$/, "");
+            if (id === "anti") return muRow(id, P2 + base + "\u0626\u0650\u064A\u0646\u064E", "\u0627\u0644\u0647\u0645\u0632\u0629 \u0639\u0644\u0649 \u0646\u0628\u0631\u0629 \u0642\u0628\u0644 \u064A\u0627\u0621 \u0627\u0644\u0645\u062E\u0627\u0637\u0628\u0629");
+            if (id === "antuma" || id === "huma_m" || id === "huma_f") return muRow(id, P2 + base + "\u0621\u064E\u0627\u0646\u0650", "\u0627\u0644\u0647\u0645\u0632\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u0637\u0631 \u0642\u0628\u0644 \u0623\u0644\u0641 \u0627\u0644\u0627\u062B\u0646\u064A\u0646");
+            return muRow(id, P2 + base + "\u0621\u064F\u0648\u0646\u064E", "\u0627\u0644\u0647\u0645\u0632\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u0637\u0631 \u0642\u0628\u0644 \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629");
+          }
+          if (muAlif) {
+            const base = mu.slice(0, -1);
+            if (id === "anti") return muRow(id, P2 + base + "\u064A\u0652\u0646\u064E", "\u0642\u0644\u0628\u062A \u0627\u0644\u0623\u0644\u0641 \u064A\u0627\u0621\u064B \u0644\u0643\u0633\u0631\u0629 \u0645\u0627 \u0642\u0628\u0644 \u064A\u0627\u0621 \u0627\u0644\u0645\u062E\u0627\u0637\u0628\u0629");
+            if (id === "antuma" || id === "huma_m" || id === "huma_f") return muRow(id, P2 + base + "\u064A\u064E\u0627\u0646\u0650", "\u0642\u0644\u0628\u062A \u0627\u0644\u0623\u0644\u0641 \u064A\u0627\u0621\u064B \u0642\u0628\u0644 \u0623\u0644\u0641 \u0627\u0644\u0627\u062B\u0646\u064A\u0646");
+            return muRow(id, P2 + base + "\u0648\u0652\u0646\u064E", "\u0642\u0644\u0628\u062A \u0627\u0644\u0623\u0644\u0641 \u0648\u0627\u0648\u064B\u0627 \u0642\u0628\u0644 \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629");
+          }
+          return muRow(id, P2 + stripEnd(mu) + FIVE2[id]);
+        }
+        if (id === "antunna" || id === "hunna") {
+          if (ajwaf) return muRow(id, P2 + jzm + "\u0646\u064E", "\u062D\u064F\u0630\u0641\u062A \u0644\u0627\u0645 \u0627\u0644\u0641\u0639\u0644 \u0642\u0628\u0644 \u0646\u0648\u0646 \u0627\u0644\u0646\u0633\u0648\u0629");
+          if (mudaf) {
+            let ex = mu.replace(/(.)ّ([َُِ])$/, "$1$2$1\u0652");
+            if (form === 9) ex = mu.replace(/(.)ّ([َُِ])$/, "$1\u0650$1\u0652");
+            else if (form === 1) ex = mu.replace(/^(.)([َُِ])(.)ّ[َُِ]$/, "$1\u0652$3$2$3\u0652");
+            return muRow(id, P2 + ex + "\u0646\u064E", "\u0641\u064F\u0643\u0651 \u0627\u0644\u0625\u062F\u063A\u0627\u0645 \u0642\u0628\u0644 \u0646\u0648\u0646 \u0627\u0644\u0646\u0633\u0648\u0629");
+          }
+          if (muAlif) return muRow(id, P2 + mu.slice(0, -1) + "\u064A\u0652\u0646\u064E", "\u0642\u0644\u0628\u062A \u0627\u0644\u0623\u0644\u0641 \u064A\u0627\u0621\u064B \u0642\u0628\u0644 \u0646\u0648\u0646 \u0627\u0644\u0646\u0633\u0648\u0629");
+          return muRow(id, P2 + (naqis ? mu : sukun(mu)) + "\u0646\u064E");
+        }
+        if (id === "ana" && det.type === "hamzF" && form === 1) return muRow(id, "\u0622" + mu.slice(2), "\u0623\u064F\u062F\u063A\u0645\u062A \u0647\u0645\u0632\u062A\u0627 \u0627\u0644\u0645\u0636\u0627\u0631\u0639: \u0623\u064E\u0623\u0652\u0643\u064F\u0644\u064F \u2190 \u0622\u0643\u064F\u0644\u064F");
+        return muRow(id, P2 + mu);
+      }
+      if (state === "mansub") {
+        if (id === "antunna" || id === "hunna") return muRow(id, buildMudari("marfu").find((x) => x.pron === p.ar).word);
+        if (is52(id)) {
+          const w0 = buildMudari("marfu").find((x) => x.pron === p.ar).word;
+          const w = /و[ُْ]?نَ$/.test(w0) ? w0.replace(/نَ$/, "") + "\u0627" : w0.replace(/ن[َِ]$/, "");
+          return muRow(id, w, "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0646\u0648\u0646 \u0644\u0644\u0646\u0635\u0628" + (w.endsWith("\u0648\u0627") ? "\u060C \u0648\u0628\u0642\u064A\u062A \u0627\u0644\u0623\u0644\u0641 \u0627\u0644\u0641\u0627\u0631\u0642\u0629" : ""));
+        }
+        if (id === "ana" && det.type === "hamzF" && form === 1) return muRow(id, "\u0622" + mu.slice(2), "\u0623\u064F\u062F\u063A\u0645\u062A \u0647\u0645\u0632\u062A\u0627 \u0627\u0644\u0645\u0636\u0627\u0631\u0639");
+        if (naqis && !is52(id)) return muRow(id, P2 + mu + (/[ىا]$/.test(mu) ? "" : "\u064E"), "\u062A\u0638\u0647\u0631 \u0644\u0627\u0645 \u0627\u0644\u0641\u0639\u0644 \u0648\u062A\u064F\u0646\u0635\u0628 \u0628\u0641\u062A\u062D\u0629 \u0638\u0627\u0647\u0631\u0629" + (/[ىا]$/.test(mu) ? " \u0645\u0642\u062F\u0651\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u0644\u0641" : ""));
+        return muRow(id, P2 + stripEnd(mu) + "\u064E");
+      }
+      if (is52(id)) {
+        const w0 = buildMudari("marfu").find((x) => x.pron === p.ar).word;
+        const w = /و[ُْ]?نَ$/.test(w0) ? w0.replace(/نَ$/, "") + "\u0627" : w0.replace(/ن[َِ]$/, "");
+        return muRow(id, w, "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0646\u0648\u0646 \u0644\u0644\u062C\u0632\u0645" + (w.endsWith("\u0648\u0627") ? "\u060C \u0648\u0628\u0642\u064A\u062A \u0627\u0644\u0623\u0644\u0641 \u0627\u0644\u0641\u0627\u0631\u0642\u0629" : ""));
+      }
+      if (id === "antunna" || id === "hunna") return muRow(id, buildMudari("marfu").find((x) => x.pron === p.ar).word);
+      if (id === "ana" && det.type === "hamzF" && form === 1) return muRow(id, "\u0622" + jzm.slice(2), "\u0623\u064F\u062F\u063A\u0645\u062A \u0647\u0645\u0632\u062A\u0627 \u0627\u0644\u0645\u0636\u0627\u0631\u0639");
+      return muRow(id, P2 + jzm, ajwaf || naqis ? "\u062D\u064F\u0630\u0641\u062A \u0644\u0627\u0645 \u0627\u0644\u0641\u0639\u0644 (\u062D\u0631\u0641 \u0627\u0644\u0639\u0644\u0629) \u0644\u0644\u062C\u0632\u0645" : void 0);
+    });
+    const mudari = { marfu: buildMudari("marfu"), mansub: buildMudari("mansub"), majzum: buildMudari("majzum") };
+    const amr = [];
+    const AMR_IDS = ["anta", "anti", "antuma", "antum", "antunna"];
+    let longB = amrB;
+    if (ajwaf && amrB.endsWith("\u0652")) {
+      const m = amrB.match(/([َُِ])(.)ْ$/);
+      if (m) longB = amrB.slice(0, -2) + LONG[m[1]] + m[2];
+    }
+    if (det.type === "naqisW" || det.type === "naqisY") longB = amrB;
+    for (const id of AMR_IDS) {
+      let w, n;
+      if (id === "anta") w = amrB;
+      else if (id === "anti") {
+        if (ajwaf) {
+          w = longB + "\u0650\u064A";
+          n = "\u0639\u0627\u062F \u062D\u0631\u0641 \u0627\u0644\u0639\u0644\u0629 \u0642\u0628\u0644 \u064A\u0627\u0621 \u0627\u0644\u0645\u062E\u0627\u0637\u0628\u0629";
+        } else if (naqis) w = deSukun(amrB) + "\u0650\u064A";
+        else if (mudaf && amrB.endsWith(SH_F)) w = amrB.slice(0, -2) + SH_I + "\u064A";
+        else w = deSukun(amrB) + "\u0650\u064A";
+      } else if (id === "antuma") {
+        if (ajwaf) w = longB + "\u064E\u0627";
+        else if (naqis) w = deSukun(amrB) + (amrB.endsWith("\u064F") ? "\u064F\u0648\u064E\u0627" : "\u0650\u064A\u064E\u0627");
+        else if (mudaf && amrB.endsWith(SH_F)) w = amrB + "\u0627";
+        else w = deSukun(amrB) + "\u064E\u0627";
+      } else if (id === "antum") {
+        if (ajwaf) w = longB + "\u064F\u0648\u0627";
+        else if (naqis) {
+          w = deSukun(amrB) + "\u064F\u0648\u0627";
+          n = "\u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629 \u0628\u0639\u062F \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629";
+        } else if (mudaf && amrB.endsWith(SH_F)) {
+          w = amrB.slice(0, -2) + SH_U + "\u0648\u0627";
+          n = "\u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629 \u0628\u0639\u062F \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629";
+        } else w = deSukun(amrB) + "\u064F\u0648\u0627";
+      } else {
+        if (naqis) w = deSukun(amrB) + (amrB.endsWith("\u064F") ? "\u064F\u0648\u0646\u064E" : "\u0650\u064A\u0646\u064E");
+        else if (mudaf && amrB.endsWith(SH_F)) w = amrB.replace(/(.)\u0651\u064E$/, "$1" + (form === 1 && "\u064E\u064F\u0650".includes(mu[1]) ? mu[1] : "\u064E") + "$1\u0652") + "\u0646\u064E";
+        else w = amrB + "\u0646\u064E";
+      }
+      amr.push({ pron: PRONOUNS.find((p) => p.id === id).ar, word: w, note: n });
+    }
+    let masdar;
+    if (form === 1) {
+      if (opt.masdar) {
+        const fromLex = !!(lexEntry && lexEntry.masdar && lexEntry.masdar.includes(opt.masdar));
+        masdar = { word: opt.masdar, note: fromLex ? "\u0645\u0635\u062F\u0631 \u0633\u0645\u0627\u0639\u064A \u0645\u0646 \u0627\u0644\u0645\u0639\u062C\u0645 \u0627\u0644\u062F\u0627\u062E\u0644\u064A" : "\u0645\u0635\u062F\u0631 \u0627\u0644\u062B\u0644\u0627\u062B\u064A \u063A\u064A\u0631 \u0642\u064A\u0627\u0633\u064A\u061B \u0623\u064F\u062F\u062E\u0644 \u064A\u062F\u0648\u064A\u064B\u0627" };
+        if (fromLex && lexEntry.masdar.length > 1) masdar.others = lexEntry.masdar.slice(1);
+      } else masdar = { word: null, note: "\u0645\u0635\u062F\u0631 \u0627\u0644\u0641\u0639\u0644 \u0627\u0644\u062B\u0644\u0627\u062B\u064A \u063A\u064A\u0631 \u0642\u064A\u0627\u0633\u064A\u060C \u064A\u064F\u0624\u062E\u0630 \u0645\u0646 \u0627\u0644\u0645\u0639\u062C\u0645 (\u0643\u0650\u062A\u0627\u0628\u0629\u060C \u0636\u064E\u0631\u0652\u0628\u060C \u0639\u0650\u0644\u0652\u0645). \u0645\u0631\u0651\u0631 masdar \u0644\u0625\u0638\u0647\u0627\u0631\u0647." };
+    } else masdar = { word: fill(masdT, r), note: "\u0642\u064A\u0627\u0633\u064A \u0639\u0644\u0649 \u0648\u0632\u0646 " + FORM_NAMES[form] };
+    if (det.type === "lafifW" && form === 8 && masdar.word) masdar.word = masdar.word.replace(/^اِ[وي]ْتِ/, "\u0627\u0650\u062A\u0650\u0651");
+    return {
+      root: b,
+      form,
+      formName: FORM_NAMES[form],
+      type: det.type,
+      typeName: TYPES[det.type] || TYPES[det.type],
+      typeNote: note,
+      madi,
+      mudari,
+      amr,
+      masdar,
+      warnings,
+      meta: { madiVowel: opt.madiVowel || null, mudariVowel: opt.mudariVowel || null, fromLex: !!lexEntry }
+    };
+  };
+  var listForms = () => Object.entries(FORM_NAMES).map(([n, w]) => ({ form: +n, name: w }));
+  var listTypes = () => Object.entries(TYPES).map(([id, name]) => ({ id, name }));
+  var _h = { PRONOUNS, detectType, fill, nz, stripEnd, deSukun, sukun, LONG, TASH, FORM_NAMES, TYPES };
+
+  // src/passive.js
+  var { PRONOUNS: PRONOUNS2, detectType: detectType2, fill: fill2, nz: nz2, stripEnd: stripEnd2, deSukun: deSukun2, FORM_NAMES: FORM_NAMES2, TYPES: TYPES2 } = _h;
+  var P = {
+    1: {
+      sound: ["1\u064F2\u06503\u064E", "1\u064F2\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      hamzF: ["\u0623\u064F2\u06503\u064E", "\u0623\u064F2\u06503\u0652", "\u0623\u06522\u064E3\u064F", "u"],
+      hamzA: ["1\u064F2\u06503\u064E", "1\u064F2\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      hamzL: ["1\u064F2\u06503\u064E", "1\u064F2\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      mudaf: ["1\u064F2\u064E\u0651", "1\u064F2\u06502\u0652", "1\u064F2\u064F\u0651", "u"],
+      mithalW: ["1\u064F2\u06503\u064E", "1\u064F2\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      mithalY: ["1\u064F2\u06503\u064E", "1\u064F2\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      ajwafW: ["1\u0650\u064A3\u064E", "1\u0650\u064A3\u0652", "1\u064E\u06273\u064F", "u"],
+      ajwafY: ["1\u0650\u064A3\u064E", "1\u0650\u064A3\u0652", "1\u064E\u06273\u064F", "u"],
+      naqisW: ["1\u064F2\u0650\u064A\u064E", "1\u064F2\u0650\u064A", "1\u06522\u064E\u0649", "u"],
+      naqisY: ["1\u064F2\u0650\u064A\u064E", "1\u064F2\u0650\u064A", "1\u06522\u064E\u0649", "u"]
+    },
+    2: {
+      sound: ["1\u064F2\u0650\u06513\u064E", "1\u064F2\u0650\u06513\u0652", "1\u064E2\u064E\u06513\u064F", "u"],
+      hamzF: ["1\u064F2\u0650\u06513\u064E", "1\u064F2\u0650\u06513\u0652", "1\u064E2\u064E\u06513\u064F", "u"],
+      hamzA: ["1\u064F2\u0650\u06513\u064E", "1\u064F2\u0650\u06513\u0652", "1\u064E2\u064E\u06513\u064F", "u"],
+      hamzL: ["1\u064F2\u0650\u06513\u064E", "1\u064F2\u0650\u06513\u0652", "1\u064E2\u064E\u06513\u064F", "u"],
+      mudaf: ["1\u064F2\u0650\u06512\u064E", "1\u064F2\u0650\u06512\u0652", "1\u064E2\u064E\u06512\u064F", "u"],
+      mithalW: ["1\u064F2\u0650\u06513\u064E", "1\u064F2\u0650\u06513\u0652", "1\u064E2\u064E\u06513\u064F", "u"],
+      mithalY: ["1\u064F2\u0650\u06513\u064E", "1\u064F2\u0650\u06513\u0652", "1\u064E2\u064E\u06513\u064F", "u"],
+      ajwafW: ["1\u064F\u0648\u0650\u06513\u064E", "1\u064F\u0648\u0650\u06513\u0652", "1\u064E\u0648\u064E\u06513\u064F", "u"],
+      ajwafY: ["1\u064F\u064A\u0650\u06513\u064E", "1\u064F\u064A\u0650\u06513\u0652", "1\u064E\u064A\u064E\u06513\u064F", "u"],
+      naqisW: ["1\u064F2\u0650\u0651\u064A\u064E", "1\u064F2\u0650\u0651\u064A", "1\u064E2\u064E\u0651\u0649", "u"],
+      naqisY: ["1\u064F2\u0650\u0651\u064A\u064E", "1\u064F2\u0650\u0651\u064A", "1\u064E2\u064E\u0651\u0649", "u"]
+    },
+    3: {
+      sound: ["1\u064F\u06482\u06503\u064E", "1\u064F\u06482\u06503\u0652", "1\u064E\u06272\u064E3\u064F", "u"],
+      hamzF: ["1\u064F\u06482\u06503\u064E", "1\u064F\u06482\u06503\u0652", "1\u064E\u06272\u064E3\u064F", "u"],
+      hamzA: ["1\u064F\u06482\u06503\u064E", "1\u064F\u06482\u06503\u0652", "1\u064E\u06272\u064E3\u064F", "u"],
+      hamzL: ["1\u064F\u06482\u06503\u064E", "1\u064F\u06482\u06503\u0652", "1\u064E\u06272\u064E3\u064F", "u"],
+      mudaf: ["1\u064F\u06482\u064E\u0651", "1\u064F\u06482\u06502\u0652", "1\u064E\u06272\u064F\u0651", "u"],
+      mithalW: ["1\u064F\u06482\u06503\u064E", "1\u064F\u06482\u06503\u0652", "1\u064E\u06272\u064E3\u064F", "u"],
+      mithalY: ["1\u064F\u06482\u06503\u064E", "1\u064F\u06482\u06503\u0652", "1\u064E\u06272\u064E3\u064F", "u"],
+      ajwafW: ["1\u064F\u06482\u06503\u064E", "1\u064F\u06482\u06503\u0652", "1\u064E\u06272\u064E3\u064F", "u"],
+      ajwafY: ["1\u064F\u06482\u06503\u064E", "1\u064F\u06482\u06503\u0652", "1\u064E\u06272\u064E3\u064F", "u"],
+      naqisW: ["1\u064F\u06482\u0650\u064A\u064E", "1\u064F\u06482\u0650\u064A", "1\u064E\u06272\u064E\u0649", "u"],
+      naqisY: ["1\u064F\u06482\u0650\u064A\u064E", "1\u064F\u06482\u0650\u064A", "1\u064E\u06272\u064E\u0649", "u"]
+    },
+    4: {
+      sound: ["\u0623\u064F1\u06522\u06503\u064E", "\u0623\u064F1\u06522\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      hamzF: ["\u0623\u064F2\u06503\u064E", "\u0623\u064F2\u06503\u0652", "2\u064E3\u064F", "u"],
+      hamzA: ["\u0623\u064F1\u06522\u06503\u064E", "\u0623\u064F1\u06522\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      hamzL: ["\u0623\u064F1\u06522\u06503\u064E", "\u0623\u064F1\u06522\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      mudaf: ["\u0623\u064F1\u06502\u064E\u0651", "\u0623\u064F1\u06502\u06502\u0652", "1\u06502\u064F\u0651", "u"],
+      mithalW: ["\u0623\u064F1\u06522\u06503\u064E", "\u0623\u064F1\u06522\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      mithalY: ["\u0623\u064F1\u06522\u06503\u064E", "\u0623\u064F1\u06522\u06503\u0652", "1\u06522\u064E3\u064F", "u"],
+      ajwafW: ["\u0623\u064F1\u0650\u064A3\u064E", "\u0623\u064F1\u0650\u064A3\u0652", "1\u064E\u06273\u064F", "u"],
+      ajwafY: ["\u0623\u064F1\u0650\u064A3\u064E", "\u0623\u064F1\u0650\u064A3\u0652", "1\u064E\u06273\u064F", "u"],
+      naqisW: ["\u0623\u064F1\u06522\u0650\u064A\u064E", "\u0623\u064F1\u06522\u0650\u064A", "1\u06522\u064E\u0649", "u"],
+      naqisY: ["\u0623\u064F1\u06522\u0650\u064A\u064E", "\u0623\u064F1\u06522\u0650\u064A", "1\u06522\u064E\u0649", "u"]
+    },
+    5: {
+      sound: ["\u062A\u064F1\u064F2\u0650\u06513\u064E", "\u062A\u064F1\u064F2\u0650\u06513\u0652", "\u062A\u064E1\u064E2\u064E\u06513\u064F", "u"],
+      hamzF: ["\u062A\u064F1\u064F2\u0650\u06513\u064E", "\u062A\u064F1\u064F2\u0650\u06513\u0652", "\u062A\u064E1\u064E2\u064E\u06513\u064F", "u"],
+      hamzA: ["\u062A\u064F1\u064F2\u0650\u06513\u064E", "\u062A\u064F1\u064F2\u0650\u06513\u0652", "\u062A\u064E1\u064E2\u064E\u06513\u064F", "u"],
+      hamzL: ["\u062A\u064F1\u064F2\u0650\u06513\u064E", "\u062A\u064F1\u064F2\u0650\u06513\u0652", "\u062A\u064E1\u064E2\u064E\u06513\u064F", "u"],
+      mudaf: ["\u062A\u064F1\u064F2\u0650\u06512\u064E", "\u062A\u064F1\u064F2\u0650\u06512\u0652", "\u062A\u064E1\u064E2\u064E\u06512\u064F", "u"],
+      mithalW: ["\u062A\u064F1\u064F2\u0650\u06513\u064E", "\u062A\u064F1\u064F2\u0650\u06513\u0652", "\u062A\u064E1\u064E2\u064E\u06513\u064F", "u"],
+      mithalY: ["\u062A\u064F1\u064F2\u0650\u06513\u064E", "\u062A\u064F1\u064F2\u0650\u06513\u0652", "\u062A\u064E1\u064E2\u064E\u06513\u064F", "u"],
+      ajwafW: ["\u062A\u064F1\u064F\u0648\u0650\u06513\u064E", "\u062A\u064F1\u064F\u0648\u0650\u06513\u0652", "\u062A\u064E1\u064E\u0648\u064E\u06513\u064F", "u"],
+      ajwafY: ["\u062A\u064F1\u064F\u064A\u0650\u06513\u064E", "\u062A\u064F1\u064F\u064A\u0650\u06513\u0652", "\u062A\u064E1\u064E\u064A\u064E\u06513\u064F", "u"],
+      naqisW: ["\u062A\u064F1\u064F2\u0650\u0651\u064A\u064E", "\u062A\u064F1\u064F2\u0650\u0651\u064A", "\u062A\u064E1\u064E2\u064E\u0651\u0649", "u"],
+      naqisY: ["\u062A\u064F1\u064F2\u0650\u0651\u064A\u064E", "\u062A\u064F1\u064F2\u0650\u0651\u064A", "\u062A\u064E1\u064E2\u064E\u0651\u0649", "u"]
+    },
+    6: {
+      sound: ["\u062A\u064F1\u064F2\u06503\u064E", "\u062A\u064F1\u064F2\u06503\u0652", "\u062A\u064E1\u064E\u06272\u064E3\u064F", "u"],
+      hamzF: ["\u062A\u064F1\u064F2\u06503\u064E", "\u062A\u064F1\u064F2\u06503\u0652", "\u062A\u064E1\u064E\u06272\u064E3\u064F", "u"],
+      hamzA: ["\u062A\u064F1\u064F2\u06503\u064E", "\u062A\u064F1\u064F2\u06503\u0652", "\u062A\u064E1\u064E\u06272\u064E3\u064F", "u"],
+      hamzL: ["\u062A\u064F1\u064F2\u06503\u064E", "\u062A\u064F1\u064F2\u06503\u0652", "\u062A\u064E1\u064E\u06272\u064E3\u064F", "u"],
+      mudaf: ["\u062A\u064F1\u064F2\u064E\u0651", "\u062A\u064F1\u064F2\u06502\u0652", "\u062A\u064E1\u064E\u06272\u064F\u0651", "u"],
+      mithalW: ["\u062A\u064F1\u064F2\u06503\u064E", "\u062A\u064F1\u064F2\u06503\u0652", "\u062A\u064E1\u064E\u06272\u064E3\u064F", "u"],
+      mithalY: ["\u062A\u064F1\u064F2\u06503\u064E", "\u062A\u064F1\u064F2\u06503\u0652", "\u062A\u064E1\u064E\u06272\u064E3\u064F", "u"],
+      ajwafW: ["\u062A\u064F1\u064F2\u06503\u064E", "\u062A\u064F1\u064F2\u06503\u0652", "\u062A\u064E1\u064E\u06272\u064E3\u064F", "u"],
+      ajwafY: ["\u062A\u064F1\u064F2\u06503\u064E", "\u062A\u064F1\u064F2\u06503\u0652", "\u062A\u064E1\u064E\u06272\u064E3\u064F", "u"],
+      naqisW: ["\u062A\u064F1\u064F2\u0650\u064A\u064E", "\u062A\u064F1\u064F2\u0650\u064A\u0652", "\u062A\u064E1\u064E\u06272\u064E\u0649", "u"],
+      naqisY: ["\u062A\u064F1\u064F2\u0650\u064A\u064E", "\u062A\u064F1\u064F2\u0650\u064A\u0652", "\u062A\u064E1\u064E\u06272\u064E\u0649", "u"]
+    },
+    7: {
+      sound: ["\u0627\u064F\u0646\u06521\u064F2\u06503\u064E", "\u0627\u064F\u0646\u06521\u064F2\u06503\u0652", "\u0646\u06521\u064E2\u064E3\u064F", "u"],
+      hamzF: ["\u0627\u064F\u0646\u06521\u064F2\u06503\u064E", "\u0627\u064F\u0646\u06521\u064F2\u06503\u0652", "\u0646\u06521\u064E2\u064E3\u064F", "u"],
+      hamzA: ["\u0627\u064F\u0646\u06521\u064F2\u06503\u064E", "\u0627\u064F\u0646\u06521\u064F2\u06503\u0652", "\u0646\u06521\u064E2\u064E3\u064F", "u"],
+      hamzL: ["\u0627\u064F\u0646\u06521\u064F2\u06503\u064E", "\u0627\u064F\u0646\u06521\u064F2\u06503\u0652", "\u0646\u06521\u064E2\u064E3\u064F", "u"],
+      mudaf: ["\u0627\u064F\u0646\u06521\u064F2\u064E\u0651", "\u0627\u064F\u0646\u06521\u064F2\u06502\u0652", "\u0646\u06521\u064E2\u064F\u0651", "u"],
+      mithalW: null,
+      mithalY: ["\u0627\u064F\u0646\u06521\u064F2\u06503\u064E", "\u0627\u064F\u0646\u06521\u064F2\u06503\u0652", "\u0646\u06521\u064E2\u064E3\u064F", "u"],
+      ajwafW: ["\u0627\u064F\u0646\u06521\u0650\u064A3\u064E", "\u0627\u064F\u0646\u06521\u0650\u064A3\u0652", "\u0646\u06521\u064E\u06273\u064F", "u"],
+      ajwafY: ["\u0627\u064F\u0646\u06521\u0650\u064A3\u064E", "\u0627\u064F\u0646\u06521\u0650\u064A3\u0652", "\u0646\u06521\u064E\u06273\u064F", "u"],
+      naqisW: ["\u0627\u064F\u0646\u06521\u064F2\u0650\u064A\u064E", "\u0627\u064F\u0646\u06521\u064F2\u0650\u064A", "\u0646\u06521\u064E2\u064E\u0649", "u"],
+      naqisY: ["\u0627\u064F\u0646\u06521\u064F2\u0650\u064A\u064E", "\u0627\u064F\u0646\u06521\u064F2\u0650\u064A", "\u0646\u06521\u064E2\u064E\u0649", "u"]
+    },
+    8: {
+      sound: ["\u0627\u064F1\u0652\u062A\u064F2\u06503\u064E", "\u0627\u064F1\u0652\u062A\u064F2\u06503\u0652", "1\u0652\u062A\u064E2\u064E3\u064F", "u"],
+      hamzF: ["\u0627\u064F\u062A\u064F\u06512\u06503\u064E", "\u0627\u064F\u062A\u064F\u06512\u06503\u0652", "\u062A\u064F\u06512\u064E3\u064F", "u"],
+      hamzA: ["\u0627\u064F1\u0652\u062A\u064F2\u06503\u064E", "\u0627\u064F1\u0652\u062A\u064F2\u06503\u0652", "1\u0652\u062A\u064E2\u064E3\u064F", "u"],
+      hamzL: ["\u0627\u064F1\u0652\u062A\u064F2\u06503\u064E", "\u0627\u064F1\u0652\u062A\u064F2\u06503\u0652", "1\u0652\u062A\u064E2\u064E3\u064F", "u"],
+      mudaf: ["\u0627\u064F1\u0652\u062A\u064F2\u064E\u0651", "\u0627\u064F1\u0652\u062A\u064F2\u06502\u0652", "1\u0652\u062A\u064E2\u064F\u0651", "u"],
+      mithalW: ["\u0627\u064F\u062A\u064F\u06512\u06503\u064E", "\u0627\u064F\u062A\u064F\u06512\u06503\u0652", "\u062A\u064F\u06512\u064E3\u064F", "u"],
+      mithalY: ["\u0627\u064F1\u0652\u062A\u064F2\u06503\u064E", "\u0627\u064F1\u0652\u062A\u064F2\u06503\u0652", "1\u0652\u062A\u064E2\u064E3\u064F", "u"],
+      ajwafW: ["\u0627\u064F1\u0652\u062A\u0650\u064A3\u064E", "\u0627\u064F1\u0652\u062A\u0650\u064A3\u0652", "1\u0652\u062A\u064E\u06273\u064F", "u"],
+      ajwafY: ["\u0627\u064F1\u0652\u062A\u0650\u064A3\u064E", "\u0627\u064F1\u0652\u062A\u0650\u064A3\u0652", "1\u0652\u062A\u064E\u06273\u064F", "u"],
+      naqisW: ["\u0627\u064F1\u0652\u062A\u064F2\u0650\u064A\u064E", "\u0627\u064F1\u0652\u062A\u064F2\u0650\u064A", "1\u0652\u062A\u064E2\u064E\u0649", "u"],
+      naqisY: ["\u0627\u064F1\u0652\u062A\u064F2\u0650\u064A\u064E", "\u0627\u064F1\u0652\u062A\u064F2\u0650\u064A", "1\u0652\u062A\u064E2\u064E\u0649", "u"]
+    },
+    9: {
+      _any: ["\u0627\u064F1\u06522\u064F3\u064E\u0651", "\u0627\u064F1\u06522\u064F3\u06503\u0652", "1\u06522\u064E3\u064F\u0651", "u"]
+    },
+    10: {
+      sound: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u0652", "\u0633\u0652\u062A\u064E1\u06522\u064E3\u064F", "u"],
+      hamzF: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u0652", "\u0633\u0652\u062A\u064E1\u06522\u064E3\u064F", "u"],
+      hamzA: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u0652", "\u0633\u0652\u062A\u064E1\u06522\u064E3\u064F", "u"],
+      hamzL: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u0652", "\u0633\u0652\u062A\u064E1\u06522\u064E3\u064F", "u"],
+      mudaf: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06502\u064E\u0651", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06502\u06502\u0652", "\u0633\u0652\u062A\u064E1\u06502\u064F\u0651", "u"],
+      mithalW: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u0652", "\u0633\u0652\u062A\u064E1\u06522\u064E3\u064F", "u"],
+      mithalY: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u06503\u0652", "\u0633\u0652\u062A\u064E1\u06522\u064E3\u064F", "u"],
+      ajwafW: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u0650\u064A3\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u0650\u064A3\u0652", "\u0633\u0652\u062A\u064E1\u064E\u06273\u064F", "u"],
+      ajwafY: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u0650\u064A3\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u0650\u064A3\u0652", "\u0633\u0652\u062A\u064E1\u064E\u06273\u064F", "u"],
+      naqisW: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u0650\u064A\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u0650\u064A", "\u0633\u0652\u062A\u064E1\u06522\u064E\u0649", "u"],
+      naqisY: ["\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u0650\u064A\u064E", "\u0627\u064F\u0633\u0652\u062A\u064F1\u06522\u0650\u064A", "\u0633\u0652\u062A\u064E1\u06522\u064E\u0649", "u"]
+    }
+  };
+  var conjugatePassive = (root, opt = {}) => {
+    const form = opt.form || 1;
+    const det = detectType2(root, opt);
+    if (det.error) return { error: det.error };
+    const type = form === 9 ? "any" : det.type;
+    const cell = form === 9 ? P[9]._any : P[form] && P[form][type];
+    if (!cell) {
+      if (form === 7 && det.type === "mithalW") return { error: "\u0627\u0644\u0645\u062B\u0627\u0644 \u0627\u0644\u0648\u0627\u0648\u064A \u0644\u0627 \u064A\u062C\u064A\u0621 \u0639\u0644\u0649 \u0648\u0632\u0646 \u0627\u0650\u0646\u0652\u0641\u064E\u0639\u064E\u0644\u064E \u0642\u064A\u0627\u0633\u064B\u0627", root: det.root3 };
+      return { error: "\u0647\u0630\u0627 \u0627\u0644\u062A\u0631\u0643\u064A\u0628 \u063A\u064A\u0631 \u0645\u062F\u0639\u0648\u0645 \u0641\u064A \u0627\u0644\u0645\u0628\u0646\u064A \u0644\u0644\u0645\u062C\u0647\u0648\u0644: " + FORM_NAMES2[form] + " \u0645\u0639 " + (TYPES2[det.type] || det.type) };
+    }
+    const b = det.root3;
+    const r = [b[0], b[1], b[2]];
+    const [ghT, mkT, muT, pre] = cell;
+    const gh = fill2(ghT, r), mk = fill2(mkT, r), mu = fill2(muT, r);
+    const naqis = det.type === "naqisW" || det.type === "naqisY";
+    const ajwaf = det.type === "ajwafW" || det.type === "ajwafY";
+    const mudaf = det.type === "mudaf" || form === 9;
+    const rows2 = [];
+    const row = (id, word, note) => ({ pron: PRONOUNS2.find((p) => p.id === id).ar, word, note: note || void 0 });
+    const madi = PRONOUNS2.map((p) => {
+      const id = p.id;
+      if (id === "huwa") return row(id, gh, "\u0636\u064F\u0645\u0651\u062A \u0627\u0644\u0641\u0627\u0621 \u0648\u0643\u064F\u0633\u0631 \u0645\u0627 \u0642\u0628\u0644 \u0627\u0644\u0622\u062E\u0631");
+      if (id === "huma_m") return row(id, gh + "\u0627");
+      if (id === "hiya") return row(id, naqis ? gh + "\u062A\u0652" : gh + "\u062A\u0652");
+      if (id === "huma_f") return row(id, gh + "\u062A\u064E\u0627");
+      if (id === "hum") {
+        if (naqis) return row(id, gh.replace(/ِيَ$/, "\u064F\u0648\u0627"), "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u064A\u0627\u0621 \u0642\u0628\u0644 \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629\u060C \u0648\u0643\u064F\u062A\u0628\u062A \u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629");
+        if (mudaf && gh.endsWith("\u0651")) return row(id, gh.slice(0, -2) + "\u064F\u0651\u0648\u0627");
+        return row(id, stripEnd2(gh) + "\u064F\u0648\u0627", "\u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629 \u062A\u062A\u0628\u0639\u0647\u0627 \u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629");
+      }
+      if (id === "hunna") {
+        if (naqis) return row(id, gh.replace(/ِيَ$/, "\u0650\u064A\u0646\u064E"));
+        return row(id, mk + "\u0646\u064E");
+      }
+      const MK2 = { ana: "\u062A\u064F", nahnu: "\u0646\u064E\u0627", anta: "\u062A\u064E", anti: "\u062A\u0650", antuma: "\u062A\u064F\u0645\u064E\u0627", antum: "\u062A\u064F\u0645\u0652", antunna: "\u062A\u064F\u0646\u064E\u0651" };
+      return row(id, mk + MK2[id]);
+    });
+    const preV = "\u064F";
+    const pre3 = { ana: "\u0623", nahnu: "\u0646", anta: "\u062A", anti: "\u062A", antuma: "\u062A", antum: "\u062A", antunna: "\u062A", huwa: "\u064A", hiya: "\u062A", huma_m: "\u064A", huma_f: "\u062A", hum: "\u064A", hunna: "\u064A" };
+    let jzm;
+    if (ajwaf) jzm = mu.replace(/([َُِ])[اوي](.?)[َُِ]$/, "$1$2\u0652");
+    else if (naqis) jzm = mu.replace(/[ويى]$/, "");
+    else if (mudaf) jzm = mu.replace(/(.)ّ([َُِ])$/, "$1$2$1\u0652");
+    else jzm = mu.replace(/[َُِ]$/, "") + "\u0652";
+    const is52 = (id) => ["anti", "antuma", "antum", "huma_m", "huma_f", "hum"].includes(id);
+    const FIVE2 = { anti: "\u0650\u064A\u0646\u064E", antuma: "\u064E\u0627\u0646\u0650", antum: "\u064F\u0648\u0646\u064E", huma_m: "\u064E\u0627\u0646\u0650", huma_f: "\u064E\u0627\u0646\u0650", hum: "\u064F\u0648\u0646\u064E" };
+    const SH_F = "\u0651\u064E", SH_I = "\u0651\u0650";
+    const build = (state) => PRONOUNS2.map((p) => {
+      const id = p.id, P0 = pre3[id] + preV;
+      if (state === "marfu") {
+        if (is52(id)) {
+          if (id === "anti" && naqis && mu.endsWith("\u064E\u0649")) return row(id, P0 + mu.replace(/َى$/, "\u064E\u064A\u0652") + "\u0646\u064E");
+          if ((id === "antuma" || id === "huma_m" || id === "huma_f") && naqis && mu.endsWith("\u064E\u0649")) return row(id, P0 + mu.replace(/َى$/, "\u064E\u064A\u064E\u0627") + "\u0646\u0650");
+          if ((id === "antum" || id === "hum") && naqis) return row(id, P0 + mu.replace(/َى$/, "\u064F\u0648\u0646\u064E"), "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0623\u0644\u0641 \u0642\u0628\u0644 \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629 \u0648\u062F\u0644\u0651\u062A \u0639\u0644\u064A\u0647\u0627 \u0627\u0644\u0636\u0645\u0629");
+          if ((id === "antum" || id === "hum") && mudaf && mu.endsWith("\u0651")) return row(id, P0 + mu + "\u0648\u0646\u064E");
+          if (id === "anti" && mudaf && mu.endsWith("\u0651")) return row(id, P0 + mu.slice(0, -2) + SH_I + "\u064A\u0646\u064E");
+          if ((id === "antuma" || id === "huma_m" || id === "huma_f") && mudaf && mu.endsWith("\u0651")) return row(id, P0 + mu.slice(0, -2) + SH_F + "\u0627\u0646\u0650");
+          return row(id, P0 + stripEnd2(mu) + FIVE2[id]);
+        }
+        if (id === "antunna" || id === "hunna") {
+          if (ajwaf) return row(id, P0 + jzm + "\u0646\u064E");
+          if (mudaf) {
+            let ex = mu.replace(/(.)ّ([َُِ])$/, "$1\u064E$1\u0652");
+            if (form === 1) ex = ex.replace(/^(.)[َُِ]/, "$1\u0652");
+            return row(id, P0 + ex + "\u0646\u064E", "\u0641\u064F\u0643\u0651 \u0627\u0644\u0625\u062F\u063A\u0627\u0645 \u0642\u0628\u0644 \u0646\u0648\u0646 \u0627\u0644\u0646\u0633\u0648\u0629");
+          }
+          if (naqis) return row(id, P0 + mu.replace(/َى$/, "\u064E\u064A") + "\u0646\u064E");
+          return row(id, P0 + stripEnd2(mu) + "\u0652\u0646\u064E");
+        }
+        return row(id, P0 + mu);
+      }
+      if (state === "mansub") {
+        if (id === "antunna" || id === "hunna") return row(id, build("marfu").find((x) => x.pron === p.ar).word);
+        if (is52(id)) {
+          const w0 = build("marfu").find((x) => x.pron === p.ar).word;
+          const w = w0.endsWith("\u0648\u0646\u064E") ? w0.slice(0, -3) + "\u0648\u0627" : w0.replace(/ن[َِ]$/, "");
+          return row(id, w, "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0646\u0648\u0646 \u0644\u0644\u0646\u0635\u0628");
+        }
+        return row(id, stripEnd2(mu) + "\u064E");
+      }
+      if (is52(id)) {
+        const w0 = build("marfu").find((x) => x.pron === p.ar).word;
+        const w = w0.endsWith("\u0648\u0646\u064E") ? w0.slice(0, -3) + "\u0648\u0627" : w0.replace(/ن[َِ]$/, "");
+        return row(id, w, "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0646\u0648\u0646 \u0644\u0644\u062C\u0632\u0645");
+      }
+      if (id === "antunna" || id === "hunna") return row(id, build("marfu").find((x) => x.pron === p.ar).word);
+      return row(id, P0 + jzm, ajwaf || naqis ? "\u062D\u064F\u0630\u0641\u062A \u0644\u0627\u0645 \u0627\u0644\u0641\u0639\u0644 \u0644\u0644\u062C\u0632\u0645" : void 0);
+    });
+    const mudari = { marfu: build("marfu"), mansub: build("mansub"), majzum: build("majzum") };
+    return {
+      root: b,
+      form,
+      formName: FORM_NAMES2[form],
+      type: det.type,
+      typeName: TYPES2[det.type],
+      voice: "passive",
+      typeNote: "\u0627\u0644\u0645\u0628\u0646\u064A \u0644\u0644\u0645\u062C\u0647\u0648\u0644: \u062A\u064F\u0636\u0645 \u0627\u0644\u0641\u0627\u0621 \u0648\u0645\u0627 \u0642\u0628\u0644\u0647\u0627 \u0645\u0646 \u0627\u0644\u0632\u064A\u0627\u062F\u0629 \u0648\u064A\u064F\u0643\u0633\u0631 \u0645\u0627 \u0642\u0628\u0644 \u0627\u0644\u0622\u062E\u0631 \u0645\u0627\u0636\u064A\u064B\u0627\u060C \u0648\u062A\u064F\u0636\u0645 \u0627\u0644\u0645\u0636\u0627\u0631\u0639\u0629 \u0648\u064A\u064F\u0641\u062A\u062D \u0645\u0627 \u0642\u0628\u0644 \u0627\u0644\u0622\u062E\u0631 \u0645\u0636\u0627\u0631\u0639\u064B\u0627",
+      madi,
+      mudari,
+      amr: null,
+      masdar: { word: null, note: "\u0644\u0627 \u0623\u0645\u0631 \u0648\u0644\u0627 \u0645\u0635\u062F\u0631 \u0644\u0644\u0645\u0628\u0646\u064A \u0644\u0644\u0645\u062C\u0647\u0648\u0644" },
+      warnings: det.unsure ? ['\u0639\u064A\u0646 \u0627\u0644\u062C\u0630\u0631 \u0623\u0644\u0641: \u0627\u0641\u062A\u0631\u0636\u0646\u0627 \u0627\u0644\u0648\u0627\u0648\u064A\u061B \u0645\u0631\u0651\u0631 weak:"y" \u0625\u0646 \u0643\u0627\u0646 \u064A\u0627\u0626\u064A\u064B\u0627.'] : []
+    };
+  };
+
+  // src/quad.js
+  var { PRONOUNS: PRONOUNS3, nz: nz3, stripEnd: stripEnd3, deSukun: deSukun3 } = _h;
+  var fill4 = (tpl, r) => nz3(tpl.replaceAll("1", r[0]).replaceAll("2", r[1]).replaceAll("3", r[2]).replaceAll("4", r[3]));
+  var QUAD_FORMS = {
+    1: { name: "\u0641\u064E\u0639\u0652\u0644\u064E\u0644\u064E", note: "\u0627\u0644\u0631\u0628\u0627\u0639\u064A \u0627\u0644\u0645\u062C\u0631\u062F", masdar: "\u0641\u064E\u0639\u0652\u0644\u064E\u0644\u064E\u0629 (\u062F\u064E\u062D\u0652\u0631\u064E\u062C\u064E\u0629) \u0648\u0641\u0650\u0639\u0652\u0644\u0627\u0644 (\u0632\u0650\u0644\u0652\u0632\u0627\u0644)" },
+    2: { name: "\u062A\u064E\u0641\u064E\u0639\u0652\u0644\u064E\u0644\u064E", note: "\u0645\u0632\u064A\u062F \u0628\u062D\u0631\u0641: \u062A\u0627\u0621", masdar: "\u062A\u064E\u0641\u064E\u0639\u0652\u0644\u064F\u0644 (\u062A\u064E\u062F\u064E\u062D\u0652\u0631\u064F\u062C)" },
+    3: { name: "\u0627\u0650\u0641\u0652\u0639\u064E\u0646\u0652\u0644\u064E\u0644\u064E", note: "\u0645\u0632\u064A\u062F \u0628\u062D\u0631\u0641\u064A\u0646: \u0647\u0645\u0632\u0629 \u0648\u0646\u0648\u0646", masdar: "\u0627\u0650\u0641\u0652\u0639\u0650\u0646\u0652\u0644\u0627\u0644 (\u0627\u0650\u062D\u0652\u0631\u0650\u0646\u0652\u062C\u064E\u0627\u0645)" },
+    4: { name: "\u0627\u0650\u0641\u0652\u0639\u064E\u0644\u064E\u0644\u064E\u0651", note: "\u0645\u0632\u064A\u062F \u0628\u062D\u0631\u0641\u064A\u0646 \u0645\u0639 \u062A\u0636\u0639\u064A\u0641 \u0627\u0644\u0644\u0627\u0645", masdar: "\u0627\u0650\u0641\u0652\u0639\u0650\u0644\u0652\u0644\u0627\u0644 (\u0627\u0650\u0637\u0652\u0645\u0650\u0626\u0652\u0646\u064E\u0627\u0646)" }
+  };
+  var TPL = {
+    1: ["1\u064E2\u06523\u064E4\u064E", "1\u064E2\u06523\u06504\u064F", "1\u064E2\u06523\u06504\u0652", "1\u064E2\u06523\u064E4\u064E\u0629", "\u0645\u064F1\u064E2\u06523\u06504", "\u0645\u064F1\u064E2\u06523\u064E4", "1\u064F2\u06523\u06504\u064E", "1\u064E2\u06523\u064E4\u064F"],
+    2: ["\u062A\u064E1\u064E2\u06523\u064E4\u064E", "\u062A\u064E1\u064E2\u06523\u064E4\u064F", "\u062A\u064E1\u064E2\u06523\u064E4\u0652", "\u062A\u064E1\u064E2\u06523\u064F4", "\u0645\u064F\u062A\u064E1\u064E2\u06523\u06504", "\u0645\u064F\u062A\u064E1\u064E2\u06523\u064E4", "\u062A\u064F1\u064F2\u06523\u06504\u064E", "\u062A\u064E1\u064E2\u06523\u064E4\u064F"],
+    3: ["\u0627\u06501\u06522\u064E\u0646\u06523\u064E4\u064E", "1\u06522\u064E\u0646\u06523\u06504\u064F", "\u0627\u06501\u06522\u064E\u0646\u06523\u06504\u0652", "\u0627\u06501\u06522\u0650\u0646\u06523\u064E\u06274", "\u0645\u064F1\u06522\u064E\u0646\u06523\u06504", "\u0645\u064F1\u06522\u064E\u0646\u06523\u064E4", "\u0627\u064F1\u06522\u064F\u0646\u06523\u06504\u064E", "1\u06522\u064E\u0646\u06523\u064E4\u064F"],
+    4: ["\u0627\u06501\u06522\u064E3\u064E4\u064E\u0651", "1\u06522\u064E\u0626\u06504\u064F\u0651", "\u0627\u06501\u06522\u064E\u0626\u06504\u064E\u0651", "\u0627\u06501\u06522\u0650\u0626\u06524\u064E\u06274", "\u0645\u064F1\u06522\u064E\u0626\u06504\u0651", "\u0645\u064F1\u06522\u064E3\u064E4\u0651", "\u0627\u064F1\u06522\u064F\u0626\u06504\u064E\u0651", "1\u06522\u064E3\u064E4\u064F\u0651"]
+  };
+  var MK = { ana: "\u062A\u064F", nahnu: "\u0646\u064E\u0627", anta: "\u062A\u064E", anti: "\u062A\u0650", antuma: "\u062A\u064F\u0645\u064E\u0627", antum: "\u062A\u064F\u0645\u0652", antunna: "\u062A\u064F\u0646\u064E\u0651" };
+  var PRE = { ana: "\u0623\u064F", nahnu: "\u0646\u064F", anta: "\u062A\u064F", anti: "\u062A\u064F", antuma: "\u062A\u064F", antum: "\u062A\u064F", antunna: "\u062A\u064F", huwa: "\u064A\u064F", hiya: "\u062A\u064F", huma_m: "\u064A\u064F", huma_f: "\u062A\u064F", hum: "\u064A\u064F", hunna: "\u064A\u064F" };
+  var PRE_FATHA = { ana: "\u0623\u064E", nahnu: "\u0646\u064E", anta: "\u062A\u064E", anti: "\u062A\u064E", antuma: "\u062A\u064E", antum: "\u062A\u064E", antunna: "\u062A\u064E", huwa: "\u064A\u064E", hiya: "\u062A\u064E", huma_m: "\u064A\u064E", huma_f: "\u062A\u064E", hum: "\u064A\u064E", hunna: "\u064A\u064E" };
+  var FIVE = { anti: "\u0650\u064A\u0646\u064E", antuma: "\u064E\u0627\u0646\u0650", antum: "\u064F\u0648\u0646\u064E", huma_m: "\u064E\u0627\u0646\u0650", huma_f: "\u064E\u0627\u0646\u0650", hum: "\u064F\u0648\u0646\u064E" };
+  var is5 = (id) => ["anti", "antuma", "antum", "huma_m", "huma_f", "hum"].includes(id);
+  var madiTable = (gh, row, mkTpl) => PRONOUNS3.map((p) => {
+    const id = p.id;
+    if (id === "huwa") return row(id, gh);
+    if (id === "hiya") return row(id, gh + "\u062A\u0652");
+    if (id === "huma_m") return row(id, gh + "\u0627");
+    if (id === "huma_f") return row(id, gh + "\u062A\u064E\u0627");
+    if (id === "hum") return row(id, stripEnd3(gh) + "\u064F\u0648\u0627", "\u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629 \u062A\u062A\u0628\u0639\u0647\u0627 \u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629");
+    const mk = mkTpl || stripEnd3(gh) + "\u0652";
+    if (id === "hunna") return row(id, mkTpl ? mk.replace(/نْ$/, "\u0646\u064E\u0651") : mk + "\u0646\u064E");
+    if (mkTpl && id === "nahnu") return row(id, mk.replace(/نْ$/, "\u0646\u064E\u0651") + "\u0627");
+    return row(id, mk + MK[id]);
+  });
+  var mudariStates = (mu, row, pre = PRE) => {
+    const build = (state) => PRONOUNS3.map((p) => {
+      const id = p.id, P2 = pre[id];
+      if (state === "marfu") {
+        if (is5(id)) return row(id, P2 + stripEnd3(mu) + FIVE[id]);
+        if (id === "antunna" || id === "hunna") return row(id, P2 + stripEnd3(mu) + "\u0652\u0646\u064E");
+        return row(id, P2 + mu);
+      }
+      if (state === "mansub") {
+        if (id === "antunna" || id === "hunna") return row(id, build("marfu").find((x) => x.pron === p.ar).word);
+        if (is5(id)) {
+          const w0 = build("marfu").find((x) => x.pron === p.ar).word;
+          const w = w0.endsWith("\u0648\u0646\u064E") ? w0.slice(0, -3) + "\u0648\u0627" : w0.replace(/ن[َِ]$/, "");
+          return row(id, w, "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0646\u0648\u0646 \u0644\u0644\u0646\u0635\u0628");
+        }
+        return row(id, stripEnd3(mu) + "\u064E");
+      }
+      if (is5(id)) {
+        const w0 = build("marfu").find((x) => x.pron === p.ar).word;
+        const w = w0.endsWith("\u0648\u0646\u064E") ? w0.slice(0, -3) + "\u0648\u0627" : w0.replace(/ن[َِ]$/, "");
+        return row(id, w, "\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0646\u0648\u0646 \u0644\u0644\u062C\u0632\u0645");
+      }
+      if (id === "antunna" || id === "hunna") return row(id, build("marfu").find((x) => x.pron === p.ar).word);
+      return row(id, P2 + stripEnd3(mu) + "\u0652");
+    });
+    return { marfu: build("marfu"), mansub: build("mansub"), majzum: build("majzum") };
+  };
+  var conjugateQuad = (root, opt = {}) => {
+    const b = String(root || "").replace(/[ً-ْٰ]/g, "").trim();
+    if (b.length !== 4) return { error: "\u062C\u0630\u0631 \u0627\u0644\u0631\u0628\u0627\u0639\u064A \u0623\u0631\u0628\u0639\u0629 \u0623\u062D\u0631\u0641: " + b };
+    const form = opt.form || 1;
+    const t = TPL[form];
+    if (!t) return { error: "\u0627\u0644\u0623\u0648\u0632\u0627\u0646 \u0627\u0644\u0631\u0628\u0627\u0639\u064A\u0629 \u0627\u0644\u0645\u062F\u0639\u0648\u0645\u0629 \u0645\u0646 \u0661 \u0625\u0644\u0649 \u0664" };
+    const r = [b[0], b[1], b[2], b[3]];
+    const row = (id, word, note) => ({ pron: PRONOUNS3.find((p) => p.id === id).ar, word: nz3(word), note: note || void 0 });
+    const gh = fill4(t[0], r), mu = fill4(t[1], r), amrBase = fill4(t[2], r);
+    const mkTpl = form === 4 ? fill4("\u0627\u06501\u06522\u064E3\u06524\u064E4\u0652", r) : null;
+    const madi = madiTable(gh, row, mkTpl);
+    const mudari = mudariStates(mu, row, form === 1 ? PRE : PRE_FATHA);
+    const amr = ["anta", "anti", "antuma", "antum", "antunna"].map((id) => {
+      if (id === "anta") return row(id, amrBase);
+      if (id === "anti") return row(id, deSukun3(amrBase) + "\u0650\u064A");
+      if (id === "antuma") return row(id, deSukun3(amrBase) + "\u064E\u0627");
+      if (id === "antum") return row(id, deSukun3(amrBase) + "\u064F\u0648\u0627", "\u0623\u0644\u0641 \u0641\u0627\u0631\u0642\u0629 \u0628\u0639\u062F \u0648\u0627\u0648 \u0627\u0644\u062C\u0645\u0627\u0639\u0629");
+      if (form === 4) return row(id, fill4("\u0627\u06501\u06522\u064E\u0626\u06524\u06504\u064E\u0651", r));
+      return row(id, amrBase + "\u0646\u064E");
+    });
+    return {
+      root: b,
+      form,
+      formName: QUAD_FORMS[form].name,
+      type: "quad",
+      typeName: "\u0631\u0628\u0627\u0639\u064A",
+      typeNote: QUAD_FORMS[form].note,
+      madi,
+      mudari,
+      amr,
+      masdar: { word: fill4(t[3], r), note: "\u0642\u064A\u0627\u0633\u064A \u0639\u0644\u0649 \u0648\u0632\u0646 " + QUAD_FORMS[form].masdar },
+      fa: { word: fill4(t[4], r), note: "\u0627\u0633\u0645 \u0627\u0644\u0641\u0627\u0639\u0644" },
+      mf: { word: fill4(t[5], r), note: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0641\u0639\u0648\u0644" },
+      warnings: []
+    };
+  };
+  var conjugateQuadPassive = (root, opt = {}) => {
+    const b = String(root || "").replace(/[ً-ْٰ]/g, "").trim();
+    if (b.length !== 4) return { error: "\u062C\u0630\u0631 \u0627\u0644\u0631\u0628\u0627\u0639\u064A \u0623\u0631\u0628\u0639\u0629 \u0623\u062D\u0631\u0641: " + b };
+    const form = opt.form || 1;
+    const t = TPL[form];
+    if (!t) return { error: "\u0627\u0644\u0623\u0648\u0632\u0627\u0646 \u0627\u0644\u0631\u0628\u0627\u0639\u064A\u0629 \u0627\u0644\u0645\u062F\u0639\u0648\u0645\u0629 \u0645\u0646 \u0661 \u0625\u0644\u0649 \u0664" };
+    const r = [b[0], b[1], b[2], b[3]];
+    const row = (id, word) => ({ pron: PRONOUNS3.find((p) => p.id === id).ar, word: nz3(word) });
+    const gh = fill4(t[6], r), mu = fill4(t[7], r);
+    const mkTpl = form === 4 ? fill4("\u0627\u064F1\u06522\u064F\u0626\u06524\u06504\u0652", r) : null;
+    return {
+      root: b,
+      form,
+      formName: QUAD_FORMS[form].name,
+      type: "quad",
+      typeName: "\u0631\u0628\u0627\u0639\u064A",
+      voice: "passive",
+      madi: madiTable(gh, row, mkTpl),
+      mudari: mudariStates(mu, row),
+      amr: null,
+      masdar: { word: null, note: "\u0644\u0627 \u0623\u0645\u0631 \u0648\u0644\u0627 \u0645\u0635\u062F\u0631 \u0644\u0644\u0645\u0628\u0646\u064A \u0644\u0644\u0645\u062C\u0647\u0648\u0644" },
+      warnings: []
+    };
+  };
+
+  // src/derive.js
+  var { fill: fill3, nz: nz4, TYPES: TYPES3 } = _h;
+  var DIAC = /[ً-ّْٰ]/;
+  var setVowelBeforeLast = (s, v) => {
+    const ch = [...s];
+    let i = ch.length - 1;
+    while (i >= 0 && DIAC.test(ch[i])) i--;
+    if (i < 1) return s;
+    let k = i - 1;
+    while (k >= 0 && DIAC.test(ch[k])) k--;
+    for (let m = k + 1; m < i; m++) {
+      if ("\u064E\u064F\u0650".includes(ch[m])) {
+        ch[m] = v;
+        return ch.join("");
+      }
+    }
+    return s;
+  };
+  var FA1 = {
+    sound: "1\u064E\u06272\u06503",
+    hamzF: "\u06222\u06503",
+    hamzA: "1\u064E\u0627\u0626\u06503",
+    hamzL: "1\u064E\u06272\u0650\u0626",
+    mudaf: "1\u064E\u06272\u0651",
+    mithalW: "1\u064E\u06272\u06503",
+    mithalY: "1\u064E\u06272\u06503",
+    ajwafW: "1\u064E\u0627\u0626\u06503",
+    ajwafY: "1\u064E\u0627\u0626\u06503",
+    naqisW: "1\u064E\u06272\u064D",
+    naqisY: "1\u064E\u06272\u064D",
+    lafifW: "1\u064E\u06272\u064D",
+    lafifM: "1\u064E\u06272\u064D"
+  };
+  var MF1 = {
+    sound: "\u0645\u064E1\u06522\u064F\u06483",
+    hamzF: "\u0645\u064E\u0623\u06522\u064F\u06483",
+    hamzA: "\u0645\u064E1\u0652\u0624\u064F\u06483",
+    hamzL: "\u0645\u064E1\u06522\u064F\u0648\u0621",
+    mudaf: "\u0645\u064E1\u06522\u064F\u06482",
+    mithalW: "\u0645\u064E1\u06522\u064F\u06483",
+    mithalY: "\u0645\u064E1\u06522\u064F\u06483",
+    ajwafW: "\u0645\u064E1\u064F\u06483",
+    ajwafY: "\u0645\u064E1\u0650\u064A3",
+    naqisW: "\u0645\u064E1\u06522\u064F\u0648\u0651",
+    naqisY: "\u0645\u064E1\u06522\u0650\u064A\u0651",
+    lafifW: "\u0645\u064E1\u06522\u0650\u064A\u0651",
+    lafifM: "\u0645\u064E1\u06522\u0650\u064A\u0651"
+  };
+  var MUB1 = [
+    { pattern: "1\u064E2\u064E\u0651\u06273", name: "\u0641\u064E\u0639\u064E\u0651\u0627\u0644", note: "\u0644\u0644\u0643\u062B\u0631\u0629: \u0643\u064E\u062A\u064E\u0651\u0627\u0628\u060C \u0642\u064E\u0648\u064E\u0651\u0627\u0644" },
+    { pattern: "1\u064E2\u064F\u06483", name: "\u0641\u064E\u0639\u064F\u0648\u0644", note: "\u0644\u0644\u0643\u062B\u0631\u0629: \u0623\u064E\u0643\u064F\u0648\u0644\u060C \u0634\u064E\u0643\u064F\u0648\u0631" },
+    { pattern: "1\u064E2\u0650\u064A3", name: "\u0641\u064E\u0639\u0650\u064A\u0644", note: "\u0644\u0644\u0645\u0628\u0627\u0644\u063A\u0629: \u0639\u064E\u0644\u0650\u064A\u0645\u060C \u0642\u064E\u062F\u0650\u064A\u0631" }
+  ];
+  var MUB1_WEAK = {
+    ajwafW: "1\u064E\u0648\u064E\u0651\u06273",
+    ajwafY: "1\u064E\u064A\u064E\u0651\u06273",
+    hamzL: "1\u064E2\u064E\u0651\u0627\u0621",
+    naqisW: "1\u064E2\u064E\u0651\u0627\u0621",
+    naqisY: "1\u064E2\u064E\u0651\u0627\u0621",
+    lafifW: "1\u064E2\u064E\u0651\u0627\u0621",
+    lafifM: "1\u064E2\u064E\u0651\u0627\u0621",
+    mudaf: "1\u064E2\u064E\u0651\u06272"
+  };
+  var ZM1_A = {
+    sound: "\u0645\u064E1\u06522\u064E3",
+    hamzF: "\u0645\u064E\u0623\u06522\u064E3",
+    hamzA: "\u0645\u064E1\u06522\u064E3",
+    hamzL: "\u0645\u064E1\u06522\u064E\u0623",
+    mudaf: "\u0645\u064E1\u064E2\u0651",
+    mithalY: "\u0645\u064E1\u06522\u064E3",
+    ajwafW: "\u0645\u064E1\u064E\u06273",
+    ajwafY: "\u0645\u064E1\u0650\u064A3",
+    naqisW: "\u0645\u064E1\u06522\u064B\u0649",
+    naqisY: "\u0645\u064E1\u06522\u064B\u0649",
+    lafifW: "\u0645\u064E1\u06522\u064B\u0649",
+    lafifM: "\u0645\u064E1\u06522\u064B\u0649"
+  };
+  var ZM1_I = {
+    sound: "\u0645\u064E1\u06522\u06503",
+    hamzF: "\u0645\u064E\u0623\u06522\u06503",
+    hamzA: "\u0645\u064E1\u06522\u06503",
+    hamzL: "\u0645\u064E1\u06522\u0650\u0626",
+    mudaf: "\u0645\u064E1\u064E2\u0651",
+    mithalW: "\u0645\u064E1\u06522\u06503",
+    mithalY: "\u0645\u064E1\u06522\u06503",
+    ajwafW: "\u0645\u064E1\u064E\u06273",
+    ajwafY: "\u0645\u064E1\u0650\u064A3",
+    naqisW: "\u0645\u064E1\u06522\u064B\u0649",
+    naqisY: "\u0645\u064E1\u06522\u064B\u0649",
+    lafifW: "\u0645\u064E1\u06522\u064B\u0649",
+    lafifM: "\u0645\u064E1\u06522\u064B\u0649"
+  };
+  var ZM_MAFALA = { sound: "\u0645\u064E1\u06522\u064E3\u064E\u0629", hamzF: "\u0645\u064E\u0623\u06522\u064E3\u064E\u0629", hamzA: "\u0645\u064E1\u06522\u064E3\u064E\u0629", hamzL: "\u0645\u064E1\u06522\u064E\u0623\u064E\u0629" };
+  var ZM_EXC = {
+    "\u0633\u062C\u062F": { word: "\u0645\u064E\u0633\u0652\u062C\u0650\u062F", note: "\u0634\u0627\u0630\u0629 \u0633\u0645\u0627\u0639\u064A\u0629 \u0639\u0644\u0649 \u0645\u064E\u0641\u0652\u0639\u0650\u0644 \u0645\u0639 \u0623\u0646 \u0645\u0636\u0627\u0631\u0639\u0647 \u0645\u0636\u0645\u0648\u0645 \u0627\u0644\u0639\u064A\u0646" },
+    "\u0646\u0633\u0643": { word: "\u0645\u064E\u0646\u0652\u0633\u0650\u0643", note: "\u0634\u0627\u0630\u0629 \u0633\u0645\u0627\u0639\u064A\u0629" },
+    "\u0637\u0644\u0639": { word: "\u0645\u064E\u0637\u0652\u0644\u0650\u0639", note: "\u0634\u0627\u0630\u0629 \u0633\u0645\u0627\u0639\u064A\u0629" },
+    "\u0634\u0631\u0642": { word: "\u0645\u064E\u0634\u0652\u0631\u0650\u0642", note: "\u0634\u0627\u0630\u0629 \u0633\u0645\u0627\u0639\u064A\u0629" },
+    "\u063A\u0631\u0628": { word: "\u0645\u064E\u063A\u0652\u0631\u0650\u0628", note: "\u0634\u0627\u0630\u0629 \u0633\u0645\u0627\u0639\u064A\u0629" }
+  };
+  var ALA = [
+    { pattern: "\u0645\u06501\u06522\u064E3", name: "\u0645\u0650\u0641\u0652\u0639\u064E\u0644", note: "\u0645\u0650\u0646\u0652\u0634\u064E\u0631\u060C \u0645\u0650\u0642\u0652\u0635\u064E\u0644" },
+    { pattern: "\u0645\u06501\u06522\u064E\u06273", name: "\u0645\u0650\u0641\u0652\u0639\u064E\u0627\u0644", note: "\u0645\u0650\u0641\u0652\u062A\u064E\u0627\u062D\u060C \u0645\u0650\u0642\u0652\u0635\u064E\u0627\u0644" },
+    { pattern: "\u0645\u06501\u06522\u064E3\u064E\u0629", name: "\u0645\u0650\u0641\u0652\u0639\u064E\u0644\u0629", note: "\u0645\u0650\u0643\u0652\u0646\u064E\u0633\u064E\u0629\u060C \u0645\u0650\u0637\u0652\u0631\u064E\u0642\u064E\u0629" }
+  ];
+  var TAF1 = {
+    sound: "\u0623\u064E1\u06522\u064E3",
+    hamzF: "\u06222\u064E3",
+    hamzA: "\u0623\u064E1\u06522\u064E3",
+    hamzL: "\u0623\u064E1\u06522\u064E3",
+    mudaf: "\u0623\u064E1\u064E2\u0651",
+    mithalW: "\u0623\u064E\u0648\u06522\u064E3",
+    mithalY: "\u0623\u064E\u064A\u06522\u064E3",
+    ajwafW: "\u0623\u064E1\u0652\u0648\u064E3",
+    ajwafY: "\u0623\u064E1\u0652\u064A\u064E3",
+    naqisW: "\u0623\u064E1\u06522\u064E\u0649",
+    naqisY: "\u0623\u064E1\u06522\u064E\u0649",
+    lafifW: "\u0623\u064E1\u06522\u064E\u0649",
+    lafifM: "\u0623\u064E1\u06522\u064E\u0649"
+  };
+  var TAFDIL_SHADH = {
+    "\u062E\u064A\u0631": { word: "\u062E\u064E\u064A\u0652\u0631", note: "\u0623\u0641\u0639\u0644 \u062A\u0641\u0636\u064A\u0644 \u0639\u0644\u0649 \u063A\u064A\u0631 \u0642\u064A\u0627\u0633 \u0645\u0646 \u0627\u0644\u062E\u064A\u0631" },
+    "\u0634\u0631\u0631": { word: "\u0634\u064E\u0631\u0651", note: "\u0623\u0641\u0639\u0644 \u062A\u0641\u0636\u064A\u0644 \u0639\u0644\u0649 \u063A\u064A\u0631 \u0642\u064A\u0627\u0633 \u0645\u0646 \u0627\u0644\u0634\u0631" },
+    "\u062D\u0628\u0628": { word: "\u0623\u064E\u062D\u064E\u0628\u0651", note: "\u062C\u0627\u0621 \u0639\u0644\u0649 \u0623\u0641\u0639\u0644 \u0645\u0639 \u062D\u0630\u0641 \u0647\u0645\u0632\u062A\u0647 \u0641\u064A \u0627\u0644\u0627\u0633\u062A\u0639\u0645\u0627\u0644: \u062D\u064E\u0628\u0651 \u2190 \u0623\u064E\u062D\u064E\u0628\u0651" }
+  };
+  var fromMudari = (muWord, form, naqis, kind) => {
+    let s = nz4(muWord).replace(/^[يتنأ][َُِ]/, "\u0645\u064F");
+    s = s.replace(/[ُ]$/, "");
+    if (naqis) {
+      let t = s.replace(/[ىي]$/, "");
+      if (kind === "fa") {
+        if (t.endsWith("\u0650\u0651")) t = t.slice(0, -2) + "\u064D\u0651";
+        else t = t.replace(/[َُِ]$/, "\u064D");
+        return t;
+      }
+      if (t.endsWith("\u0650\u0651")) t = t.slice(0, -2) + "\u064B\u0651\u0649";
+      else t = t.replace(/[َُِ]$/, "\u064B") + "\u0649";
+      return t;
+    }
+    if (kind === "fa") return form === 5 || form === 6 ? setVowelBeforeLast(s, "\u0650") : s;
+    if (form === 9) return s;
+    return setVowelBeforeLast(s, "\u064E");
+  };
+  var derive = (root, opt = {}) => {
+    const form = opt.form || 1;
+    const c = conjugate(root, opt);
+    if (c.error) return { error: c.error };
+    const det = detectType(root, opt);
+    const type = det.type;
+    const b = det.root3;
+    const r = [b[0], b[1], b[2]];
+    const naqis = ["naqisW", "naqisY", "lafifW", "lafifM"].includes(type);
+    const warnings = [];
+    let fa, mf, zamanMakan = [], ala = [], mubalagha = [], tafdil = null;
+    if (form === 1) {
+      const tpl = (t) => t ? fill3(t, r) : null;
+      const faw = tpl(FA1[type]);
+      fa = faw ? { word: faw, note: "\u0627\u0633\u0645 \u0627\u0644\u0641\u0627\u0639\u0644 \u0645\u0646 \u0627\u0644\u062B\u0644\u0627\u062B\u064A \u0639\u0644\u0649 \u0648\u0632\u0646 " + (type === "mudaf" ? "\u0641\u0627\u0639\u0650\u0644" : "\u0641\u0627\u0639\u0650\u0644") } : null;
+      const mfw = tpl(MF1[type]);
+      mf = mfw ? { word: mfw, note: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0641\u0639\u0648\u0644 \u0645\u0646 \u0627\u0644\u062B\u0644\u0627\u062B\u064A \u0639\u0644\u0649 \u0648\u0632\u0646 \u0645\u064E\u0641\u0652\u0639\u064F\u0648\u0644" } : null;
+      const weakTpl = MUB1_WEAK[type];
+      if (weakTpl) {
+        mubalagha.push({ word: tpl(weakTpl), pattern: "\u0641\u064E\u0639\u064E\u0651\u0627\u0644", note: "\u0644\u0644\u0643\u062B\u0631\u0629 \u0645\u0639 \u0627\u0644\u0646\u0627\u0642\u0635 \u0648\u0627\u0644\u0623\u062C\u0648\u0641", candidate: true });
+      } else {
+        for (const p of MUB1) mubalagha.push({ word: tpl(p.pattern), pattern: p.name, note: p.note, candidate: true });
+      }
+      const useKasra = type === "mithalW" || c.meta && c.meta.mudariVowel === "i";
+      const zmTpl = (useKasra ? ZM1_I : ZM1_A)[type];
+      const exc = ZM_EXC[b];
+      if (exc) zamanMakan.push({ word: exc.word, pattern: "\u0645\u064E\u0641\u0652\u0639\u0650\u0644", kind: "\u0632\u0645\u0627\u0646 \u0648\u0645\u0643\u0627\u0646", note: exc.note });
+      else if (zmTpl) zamanMakan.push({ word: tpl(zmTpl), pattern: useKasra ? "\u0645\u064E\u0641\u0652\u0639\u0650\u0644" : "\u0645\u064E\u0641\u0652\u0639\u064E\u0644", kind: "\u0632\u0645\u0627\u0646 \u0648\u0645\u0643\u0627\u0646" });
+      const mafalaTpl = ZM_MAFALA[type];
+      if (mafalaTpl) zamanMakan.push({ word: tpl(mafalaTpl), pattern: "\u0645\u064E\u0641\u0652\u0639\u064E\u0644\u0629", kind: "\u0645\u0643\u0627\u0646" });
+      if (!zmTpl && !mafalaTpl) warnings.push("\u0627\u0633\u0645 \u0627\u0644\u0632\u0645\u0627\u0646 \u0648\u0627\u0644\u0645\u0643\u0627\u0646 \u0645\u0646 \u0647\u0630\u0627 \u0627\u0644\u0646\u0648\u0639 \u064A\u064F\u0624\u062E\u0630 \u0633\u0645\u0627\u0639\u064B\u0627.");
+      if (type === "sound" || type === "hamzA") {
+        for (const p of ALA) ala.push({ word: tpl(p.pattern), pattern: p.name, note: p.note, candidate: true });
+      } else warnings.push("\u0627\u0633\u0645 \u0627\u0644\u0622\u0644\u0629 \u0642\u064A\u0627\u0633\u064A \u0641\u064A \u0627\u0644\u062B\u0644\u0627\u062B\u064A \u0627\u0644\u0635\u062D\u064A\u062D \u0627\u0644\u0633\u0627\u0644\u0645\u060C \u0648\u064A\u064F\u0624\u062E\u0630 \u0633\u0645\u0627\u0639\u064B\u0627 \u0641\u064A \u0627\u0644\u0645\u0639\u062A\u0644 \u0648\u0627\u0644\u0645\u0647\u0645\u0648\u0632.");
+      const shadh = TAFDIL_SHADH[b];
+      if (shadh) tafdil = { word: shadh.word, note: shadh.note, shadh: true };
+      else if (TAF1[type]) tafdil = { word: tpl(TAF1[type]), note: "\u0627\u0633\u0645 \u0627\u0644\u062A\u0641\u0636\u064A\u0644 \u0639\u0644\u0649 \u0648\u0632\u0646 \u0623\u064E\u0641\u0652\u0639\u064E\u0644\u060C \u0648\u0644\u0627 \u064A\u064F\u0634\u062A\u0642 \u0625\u0644\u0627 \u0645\u0646 \u0641\u0639\u0644 \u062B\u0644\u0627\u062B\u064A \u062A\u0627\u0645 \u0645\u062A\u0635\u0631\u0641 \u0645\u062B\u0628\u062A \u0645\u0639\u0644\u0648\u0645." };
+      else tafdil = null;
+    } else {
+      const muWord = c.mudari.marfu.find((x) => x.pron === "\u0647\u0648").word;
+      const FA_W = { 2: "\u0645\u064F\u0641\u064E\u0639\u0650\u0651\u0644", 3: "\u0645\u064F\u0641\u064E\u0627\u0639\u0650\u0644", 4: "\u0645\u064F\u0641\u0652\u0639\u0650\u0644", 5: "\u0645\u064F\u062A\u064E\u0641\u064E\u0639\u0650\u0651\u0644", 6: "\u0645\u064F\u062A\u064E\u0641\u064E\u0627\u0639\u0650\u0644", 7: "\u0645\u064F\u0646\u0652\u0641\u064E\u0639\u0650\u0644", 8: "\u0645\u064F\u0641\u0652\u062A\u064E\u0639\u0650\u0644", 9: "\u0645\u064F\u0641\u0652\u0639\u064E\u0644\u0651", 10: "\u0645\u064F\u0633\u0652\u062A\u064E\u0641\u0652\u0639\u0650\u0644" };
+      const MF_W = { 2: "\u0645\u064F\u0641\u064E\u0639\u064E\u0651\u0644", 3: "\u0645\u064F\u0641\u064E\u0627\u0639\u064E\u0644", 4: "\u0645\u064F\u0641\u0652\u0639\u064E\u0644", 5: "\u0645\u064F\u062A\u064E\u0641\u064E\u0639\u064E\u0651\u0644", 6: "\u0645\u064F\u062A\u064E\u0641\u064E\u0627\u0639\u064E\u0644", 7: "\u0645\u064F\u0646\u0652\u0641\u064E\u0639\u064E\u0644", 8: "\u0645\u064F\u0641\u0652\u062A\u064E\u0639\u064E\u0644", 9: "\u0645\u064F\u0641\u0652\u0639\u064E\u0644\u0651", 10: "\u0645\u064F\u0633\u0652\u062A\u064E\u0641\u0652\u0639\u064E\u0644" };
+      fa = { word: fromMudari(muWord, form, naqis, "fa"), note: "\u0627\u0633\u0645 \u0627\u0644\u0641\u0627\u0639\u0644 \u0645\u0646 " + c.formName + " \u0639\u0644\u0649 \u0648\u0632\u0646 " + (FA_W[form] || "") };
+      mf = { word: fromMudari(muWord, form, naqis, "mf"), note: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0641\u0639\u0648\u0644 \u0645\u0646 " + c.formName + " \u0639\u0644\u0649 \u0648\u0632\u0646 " + (MF_W[form] || "") };
+      zamanMakan.push({ word: mf.word, pattern: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0641\u0639\u0648\u0644", kind: "\u0632\u0645\u0627\u0646 \u0648\u0645\u0643\u0627\u0646", note: "\u0627\u0644\u0645\u0632\u064A\u062F \u064A\u064F\u0634\u062A\u0642 \u0627\u0633\u0645 \u0627\u0644\u0632\u0645\u0627\u0646 \u0648\u0627\u0644\u0645\u0643\u0627\u0646 \u0645\u0646\u0647 \u0639\u0644\u0649 \u0648\u0632\u0646 \u0627\u0633\u0645 \u0627\u0644\u0645\u0641\u0639\u0648\u0644" });
+      tafdil = null;
+      warnings.push("\u0635\u064A\u063A \u0627\u0644\u0645\u0628\u0627\u0644\u063A\u0629 \u0648\u0627\u0633\u0645 \u0627\u0644\u0622\u0644\u0629 \u0648\u0627\u0633\u0645 \u0627\u0644\u062A\u0641\u0636\u064A\u0644 \u062A\u064F\u0624\u062E\u0630 \u0645\u0646 \u0627\u0644\u062B\u0644\u0627\u062B\u064A \u0627\u0644\u0645\u062C\u0631\u062F\u060C \u0644\u0627 \u0645\u0646 \u0627\u0644\u0645\u0632\u064A\u062F.");
+    }
+    return {
+      root: b,
+      form,
+      formName: c.formName,
+      type,
+      typeName: TYPES3[type] || type,
+      fa,
+      mf,
+      mubalagha,
+      zamanMakan,
+      ala,
+      tafdil,
+      masdar: c.masdar,
+      warnings: warnings.concat(c.warnings || [])
+    };
+  };
+  var listDerivatives = () => [
+    { id: "fa", name: "\u0627\u0633\u0645 \u0627\u0644\u0641\u0627\u0639\u0644" },
+    { id: "mf", name: "\u0627\u0633\u0645 \u0627\u0644\u0645\u0641\u0639\u0648\u0644" },
+    { id: "mubalagha", name: "\u0635\u064A\u063A \u0627\u0644\u0645\u0628\u0627\u0644\u063A\u0629" },
+    { id: "zamanMakan", name: "\u0627\u0633\u0645 \u0627\u0644\u0632\u0645\u0627\u0646 \u0648\u0627\u0644\u0645\u0643\u0627\u0646" },
+    { id: "ala", name: "\u0627\u0633\u0645 \u0627\u0644\u0622\u0644\u0629" },
+    { id: "tafdil", name: "\u0627\u0633\u0645 \u0627\u0644\u062A\u0641\u0636\u064A\u0644" }
+  ];
+
+  // src/irregular.js
+  var rows = (words) => PRONOUNS.map((p, i) => ({ pron: p.ar, word: words[i] }));
+  var amrRows = (words) => ["\u0623\u0646\u062A\u064E", "\u0623\u0646\u062A\u0650", "\u0623\u0646\u062A\u0645\u0627", "\u0623\u0646\u062A\u0645", "\u0623\u0646\u062A\u0646\u064E\u0651"].map((pr, i) => ({ pron: pr, word: words[i] }));
+  var JAMID = {
+    "\u0644\u064A\u0633": {
+      root: "\u0644\u064A\u0633",
+      type: "\u0641\u0639\u0644 \u062C\u0627\u0645\u062F",
+      formName: "\u0644\u064A\u0633",
+      note: "\u0641\u0639\u0644 \u0646\u0627\u0642\u0635 \u062C\u0627\u0645\u062F\u060C \u064A\u0631\u0641\u0639 \u0627\u0644\u0627\u0633\u0645 \u0648\u064A\u0646\u0635\u0628 \u0627\u0644\u062E\u0628\u0631\u060C \u0648\u0644\u0627 \u064A\u064F\u0635\u0631\u064E\u0651\u0641 \u0645\u0646\u0647 \u0645\u0636\u0627\u0631\u0639 \u0648\u0644\u0627 \u0623\u0645\u0631.",
+      madi: rows(["\u0644\u064E\u0633\u0652\u062A\u064F", "\u0644\u064E\u0633\u0652\u0646\u064E\u0627", "\u0644\u064E\u0633\u0652\u062A\u064E", "\u0644\u064E\u0633\u0652\u062A\u0650", "\u0644\u064E\u0633\u0652\u062A\u064F\u0645\u064E\u0627", "\u0644\u064E\u0633\u0652\u062A\u064F\u0645\u0652", "\u0644\u064E\u0633\u0652\u062A\u064F\u0646\u064E\u0651", "\u0644\u064E\u064A\u0652\u0633\u064E", "\u0644\u064E\u064A\u0652\u0633\u064E\u062A\u0652", "\u0644\u064E\u064A\u0652\u0633\u064E\u0627", "\u0644\u064E\u064A\u0652\u0633\u064E\u062A\u064E\u0627", "\u0644\u064E\u064A\u0652\u0633\u064F\u0648\u0627", "\u0644\u064E\u0633\u0652\u0646\u064E"]),
+      mudari: null,
+      amr: null,
+      masdar: null,
+      rules: [
+        "\u0627\u062A\u0635\u0644\u062A \u0628\u0647 \u062A\u0627\u0621 \u0627\u0644\u0641\u0627\u0639\u0644 \u0641\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u064A\u0627\u0621: \u0644\u064E\u0633\u0652\u062A\u064F\u060C \u0644\u064E\u0633\u0652\u062A\u064E.",
+        "\u0645\u0639 \u0627\u0644\u063A\u0627\u0626\u0628 \u062A\u0638\u0647\u0631 \u0627\u0644\u064A\u0627\u0621 \u0633\u0627\u0643\u0646\u0629: \u0644\u064E\u064A\u0652\u0633\u064E\u060C \u0644\u064E\u064A\u0652\u0633\u064E\u062A\u0652.",
+        "\u0645\u0639 \u0646\u0648\u0646 \u0627\u0644\u0646\u0633\u0648\u0629: \u0644\u064E\u0633\u0652\u0646\u064E."
+      ]
+    },
+    "\u0639\u0633\u0649": {
+      root: "\u0639\u0633\u0649",
+      type: "\u0641\u0639\u0644 \u062C\u0627\u0645\u062F",
+      formName: "\u0639\u0633\u0649",
+      note: "\u0645\u0646 \u0623\u0641\u0639\u0627\u0644 \u0627\u0644\u0631\u062C\u0627\u0621\u060C \u062C\u0627\u0645\u062F \u0641\u064A \u0627\u0644\u0627\u0633\u062A\u0639\u0645\u0627\u0644\u060C \u0648\u0644\u0627 \u064A\u0643\u0627\u062F \u064A\u064F\u0633\u062A\u0639\u0645\u0644 \u0645\u0646\u0647 \u0645\u0636\u0627\u0631\u0639.",
+      madi: rows(["\u0639\u064E\u0633\u064E\u064A\u0652\u062A\u064F", "\u0639\u064E\u0633\u064E\u064A\u0652\u0646\u064E\u0627", "\u0639\u064E\u0633\u064E\u064A\u0652\u062A\u064E", "\u0639\u064E\u0633\u064E\u064A\u0652\u062A\u0650", "\u0639\u064E\u0633\u064E\u064A\u0652\u062A\u064F\u0645\u064E\u0627", "\u0639\u064E\u0633\u064E\u064A\u0652\u062A\u064F\u0645\u0652", "\u0639\u064E\u0633\u064E\u064A\u0652\u062A\u064F\u0646\u064E\u0651", "\u0639\u064E\u0633\u064E\u0649", "\u0639\u064E\u0633\u064E\u062A\u0652", "\u0639\u064E\u0633\u064E\u064A\u064E\u0627", "\u0639\u064E\u0633\u064E\u062A\u064E\u0627", "\u0639\u064E\u0633\u064E\u0648\u0652\u0627", "\u0639\u064E\u0633\u064E\u064A\u0652\u0646\u064E"]),
+      mudari: null,
+      amr: null,
+      masdar: null,
+      rules: [
+        "\u0627\u0644\u0623\u0635\u0644: \u0639\u064E\u0633\u0650\u064A\u064E\u060C \u0641\u0642\u064F\u0644\u0628\u062A \u0627\u0644\u0643\u0633\u0631\u0629 \u0641\u062A\u062D\u0629 \u0648\u0627\u0644\u064A\u0627\u0621 \u0623\u0644\u0641\u064B\u0627 \u0641\u064A \u0627\u0644\u063A\u0627\u0626\u0628: \u0639\u064E\u0633\u064E\u0649.",
+        "\u0645\u0639 \u0627\u0644\u0636\u0645\u0627\u0626\u0631 \u062A\u0639\u0648\u062F \u0627\u0644\u064A\u0627\u0621: \u0639\u064E\u0633\u064E\u064A\u0652\u062A\u064F\u060C \u0639\u064E\u0633\u064E\u064A\u0652\u062A\u0650.",
+        "\u064A\u064F\u0633\u062A\u0639\u0645\u0644 \u063A\u0627\u0644\u0628\u064B\u0627 \u0645\u0639 \xAB\u0623\u0646\xBB: \u0639\u0633\u0649 \u0623\u0646 \u062A\u0646\u062C\u062D."
+      ]
+    },
+    "\u0646\u0639\u0645": {
+      root: "\u0646\u0639\u0645",
+      type: "\u0641\u0639\u0644 \u062C\u0627\u0645\u062F",
+      formName: "\u0646\u0639\u0645",
+      note: "\u0641\u0639\u0644 \u0645\u062F\u062D \u062C\u0627\u0645\u062F\u060C \u0645\u0628\u0646\u064A \u0639\u0644\u0649 \u0627\u0644\u0641\u062A\u062D \u0641\u064A \u0627\u0644\u0627\u0633\u062A\u0639\u0645\u0627\u0644\u060C \u064A\u0631\u0641\u0639 \u0641\u0627\u0639\u0644\u064B\u0627 \u0638\u0627\u0647\u0631\u064B\u0627.",
+      madi: rows(["\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u0646\u0650\u0639\u0652\u0645\u064E", "\u0646\u0650\u0639\u0652\u0645\u064E\u062A\u0652", "\u2014", "\u2014", "\u2014", "\u2014"]),
+      mudari: null,
+      amr: null,
+      masdar: null,
+      rules: ["\u0644\u0627 \u064A\u064F\u0635\u0631\u064E\u0651\u0641\u061B \u064A\u0644\u0632\u0645 \u0635\u0648\u0631\u0629 \u0648\u0627\u062D\u062F\u0629 \u0645\u0639 \u0627\u0644\u0641\u0627\u0639\u0644 \u0627\u0644\u0638\u0627\u0647\u0631: \u0646\u0650\u0639\u0652\u0645\u064E \u0627\u0644\u0631\u062C\u0644\u064F \u0632\u064A\u062F\u064C.", "\u0645\u0639 \u0627\u0644\u0645\u0624\u0646\u062B: \u0646\u0650\u0639\u0652\u0645\u064E\u062A\u0652."]
+    },
+    "\u0628\u0626\u0633": {
+      root: "\u0628\u0626\u0633",
+      type: "\u0641\u0639\u0644 \u062C\u0627\u0645\u062F",
+      formName: "\u0628\u0626\u0633",
+      note: "\u0641\u0639\u0644 \u0630\u0645 \u062C\u0627\u0645\u062F\u060C \u0646\u0638\u064A\u0631 \xAB\u0646\u0639\u0645\xBB \u0641\u064A \u0627\u0644\u0639\u0645\u0644.",
+      madi: rows(["\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u2014", "\u0628\u0650\u0626\u0652\u0633\u064E", "\u0628\u0650\u0626\u0652\u0633\u064E\u062A\u0652", "\u2014", "\u2014", "\u2014", "\u2014"]),
+      mudari: null,
+      amr: null,
+      masdar: null,
+      rules: ["\u062C\u0627\u0645\u062F \u0644\u0627 \u064A\u064F\u0635\u0631\u064E\u0651\u0641: \u0628\u0650\u0626\u0652\u0633\u064E \u0627\u0644\u0639\u0645\u0644\u064F \u0627\u0644\u062E\u064A\u0627\u0646\u0629\u064F.", "\u0645\u0639 \u0627\u0644\u0645\u0624\u0646\u062B: \u0628\u0650\u0626\u0652\u0633\u064E\u062A\u0652."]
+    }
+  };
+  var IRREGULAR = {
+    "\u0631\u0623\u0649": {
+      root: "\u0631\u0623\u0649",
+      type: "\u0634\u0627\u0630 (\u0645\u0647\u0645\u0648\u0632 \u0627\u0644\u0644\u0627\u0645 \u0645\u0639\u062A\u0644\u0651\u0647\u0627)",
+      formName: "\u0631\u0623\u0649",
+      note: "\u0623\u0635\u0644\u0647\u0627 \u0631\u064E\u0623\u064E\u064A\u064E\u060C \u0641\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0647\u0645\u0632\u0629 \u0648\u0623\u064F\u0639\u0644\u0651\u062A \u0627\u0644\u0644\u0627\u0645. \u0623\u0645\u0631\u0647\u0627 \xAB\u0631\u064E\xBB \u0639\u0644\u0649 \u062D\u0631\u0641 \u0648\u0627\u062D\u062F.",
+      madi: rows(["\u0631\u064E\u0623\u064E\u064A\u0652\u062A\u064F", "\u0631\u064E\u0623\u064E\u064A\u0652\u0646\u064E\u0627", "\u0631\u064E\u0623\u064E\u064A\u0652\u062A\u064E", "\u0631\u064E\u0623\u064E\u064A\u0652\u062A\u0650", "\u0631\u064E\u0623\u064E\u064A\u0652\u062A\u064F\u0645\u064E\u0627", "\u0631\u064E\u0623\u064E\u064A\u0652\u062A\u064F\u0645\u0652", "\u0631\u064E\u0623\u064E\u064A\u0652\u062A\u064F\u0646\u064E\u0651", "\u0631\u064E\u0623\u064E\u0649", "\u0631\u064E\u0623\u064E\u062A\u0652", "\u0631\u064E\u0623\u064E\u064A\u064E\u0627", "\u0631\u064E\u0623\u064E\u062A\u064E\u0627", "\u0631\u064E\u0623\u064E\u0648\u0652\u0627", "\u0631\u064E\u0623\u064E\u064A\u0652\u0646\u064E"]),
+      mudari: {
+        marfu: rows(["\u0623\u064E\u0631\u064E\u0649", "\u0646\u064E\u0631\u064E\u0649", "\u062A\u064E\u0631\u064E\u0649", "\u062A\u064E\u0631\u064E\u064A\u0652\u0646\u064E", "\u062A\u064E\u0631\u064E\u064A\u064E\u0627\u0646\u0650", "\u062A\u064E\u0631\u064E\u0648\u0652\u0646\u064E", "\u062A\u064E\u0631\u064E\u064A\u0652\u0646\u064E", "\u064A\u064E\u0631\u064E\u0649", "\u062A\u064E\u0631\u064E\u0649", "\u064A\u064E\u0631\u064E\u064A\u064E\u0627\u0646\u0650", "\u062A\u064E\u0631\u064E\u064A\u064E\u0627\u0646\u0650", "\u064A\u064E\u0631\u064E\u0648\u0652\u0646\u064E", "\u064A\u064E\u0631\u064E\u064A\u0652\u0646\u064E"]),
+        mansub: rows(["\u0623\u064E\u0631\u064E\u0649", "\u0646\u064E\u0631\u064E\u0649", "\u062A\u064E\u0631\u064E\u0649", "\u062A\u064E\u0631\u064E\u064A\u0652", "\u062A\u064E\u0631\u064E\u064A\u064E\u0627", "\u062A\u064E\u0631\u064E\u0648\u0652\u0627", "\u062A\u064E\u0631\u064E\u064A\u0652\u0646\u064E", "\u064A\u064E\u0631\u064E\u0649", "\u062A\u064E\u0631\u064E\u0649", "\u064A\u064E\u0631\u064E\u064A\u064E\u0627", "\u062A\u064E\u0631\u064E\u064A\u064E\u0627", "\u064A\u064E\u0631\u064E\u0648\u0652\u0627", "\u062A\u064E\u0631\u064E\u064A\u0652\u0646\u064E"]),
+        majzum: rows(["\u0623\u064E\u0631\u064E", "\u0646\u064E\u0631\u064E", "\u062A\u064E\u0631\u064E", "\u062A\u064E\u0631\u064E\u064A\u0652", "\u062A\u064E\u0631\u064E\u064A\u064E\u0627", "\u062A\u064E\u0631\u064E\u0648\u0652\u0627", "\u062A\u064E\u0631\u064E\u064A\u0652\u0646\u064E", "\u064A\u064E\u0631\u064E", "\u062A\u064E\u0631\u064E", "\u064A\u064E\u0631\u064E\u064A\u064E\u0627", "\u062A\u064E\u0631\u064E\u064A\u064E\u0627", "\u064A\u064E\u0631\u064E\u0648\u0652\u0627", "\u062A\u064E\u0631\u064E\u064A\u0652\u0646\u064E"])
+      },
+      amr: amrRows(["\u0631\u064E", "\u0631\u064E\u064A\u0652", "\u0631\u064E\u064A\u064E\u0627", "\u0631\u064E\u0648\u0652\u0627", "\u0631\u064E\u064A\u0652\u0646\u064E"]),
+      masdar: { word: "\u0631\u064F\u0624\u0652\u064A\u064E\u0629", others: ["\u0631\u064E\u0623\u0652\u064A"], note: "\u0645\u0635\u062F\u0631 \u0633\u0645\u0627\u0639\u064A" },
+      rules: [
+        "\u0627\u0644\u0623\u0635\u0644: \u0631\u064E\u0623\u064E\u064A\u064E \u064A\u064E\u0631\u0652\u0623\u064E\u064A\u064F\u060C \u0641\u062D\u064F\u0630\u0641\u062A \u0627\u0644\u0647\u0645\u0632\u0629 \u062A\u062E\u0641\u064A\u0641\u064B\u0627 \u0648\u0623\u064F\u0639\u0644\u0651\u062A \u0627\u0644\u0644\u0627\u0645: \u064A\u064E\u0631\u064E\u0649.",
+        "\u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0639\u0644\u0649 \u0627\u0644\u0623\u0644\u0641\u060C \u0641\u062A\u064F\u0642\u062F\u064E\u0651\u0631 \u0627\u0644\u0641\u062A\u062D\u0629 \u0641\u064A \u0627\u0644\u0645\u0646\u0635\u0648\u0628: \u0644\u0646 \u064A\u064E\u0631\u064E\u0649\u060C \u0648\u062A\u064F\u062D\u0630\u0641 \u0641\u064A \u0627\u0644\u0645\u062C\u0632\u0648\u0645: \u0644\u0645 \u064A\u064E\u0631\u064E.",
+        "\u0627\u0644\u0623\u0645\u0631 \u0645\u0646\u0647\u0627 \xAB\u0631\u064E\xBB \u0639\u0644\u0649 \u062D\u0631\u0641 \u0648\u0627\u062D\u062F\u060C \u0648\u0647\u0648 \u0634\u0627\u0630."
+      ]
+    },
+    "\u0623\u0631\u0649": {
+      root: "\u0631\u0623\u064A",
+      type: "\u0634\u0627\u0630 (\u0627\u0644\u0631\u0628\u0627\u0639\u064A \u0623\u064E\u0641\u0652\u0639\u064E\u0644 \u0645\u0646 \u0631\u0623\u0649)",
+      formName: "\u0623\u0641\u0639\u0644",
+      note: "\u0627\u0644\u0645\u0627\u0636\u064A \u0623\u064E\u0631\u064E\u0649 \u0645\u0646 \xAB\u0631\u0623\u0649\xBB \u0639\u0644\u0649 \u0648\u0632\u0646 \u0623\u064E\u0641\u0652\u0639\u064E\u0644\u060C \u0645\u0636\u0627\u0631\u0639\u0647 \u064A\u064F\u0631\u0650\u064A\u060C \u0648\u0623\u0645\u0631\u0647 \u0623\u064E\u0631\u0650.",
+      madi: rows(["\u0623\u064E\u0631\u064E\u064A\u0652\u062A\u064F", "\u0623\u064E\u0631\u064E\u064A\u0652\u0646\u064E\u0627", "\u0623\u064E\u0631\u064E\u064A\u0652\u062A\u064E", "\u0623\u064E\u0631\u064E\u064A\u0652\u062A\u0650", "\u0623\u064E\u0631\u064E\u064A\u0652\u062A\u064F\u0645\u064E\u0627", "\u0623\u064E\u0631\u064E\u064A\u0652\u062A\u064F\u0645\u0652", "\u0623\u064E\u0631\u064E\u064A\u0652\u062A\u064F\u0646\u064E\u0651", "\u0623\u064E\u0631\u064E\u0649", "\u0623\u064E\u0631\u064E\u062A\u0652", "\u0623\u064E\u0631\u064E\u064A\u064E\u0627", "\u0623\u064E\u0631\u064E\u062A\u064E\u0627", "\u0623\u064E\u0631\u064E\u0648\u0652\u0627", "\u0623\u064E\u0631\u064E\u064A\u0652\u0646\u064E"]),
+      mudari: {
+        marfu: rows(["\u0623\u064F\u0631\u0650\u064A", "\u0646\u064F\u0631\u0650\u064A", "\u062A\u064F\u0631\u0650\u064A", "\u062A\u064F\u0631\u0650\u064A\u0646\u064E", "\u062A\u064F\u0631\u0650\u064A\u064E\u0627\u0646\u0650", "\u062A\u064F\u0631\u064F\u0648\u0646\u064E", "\u062A\u064F\u0631\u0650\u064A\u0646\u064E", "\u064A\u064F\u0631\u0650\u064A", "\u062A\u064F\u0631\u0650\u064A", "\u064A\u064F\u0631\u0650\u064A\u064E\u0627\u0646\u0650", "\u062A\u064F\u0631\u0650\u064A\u064E\u0627\u0646\u0650", "\u064A\u064F\u0631\u064F\u0648\u0646\u064E", "\u064A\u064F\u0631\u0650\u064A\u0646\u064E"]),
+        mansub: rows(["\u0623\u064F\u0631\u0650\u064A\u064E", "\u0646\u064F\u0631\u0650\u064A\u064E", "\u062A\u064F\u0631\u0650\u064A\u064E", "\u062A\u064F\u0631\u0650\u064A", "\u062A\u064F\u0631\u0650\u064A\u064E\u0627", "\u062A\u064F\u0631\u064F\u0648\u0627", "\u062A\u064F\u0631\u0650\u064A\u0646\u064E", "\u064A\u064F\u0631\u0650\u064A\u064E", "\u062A\u064F\u0631\u0650\u064A\u064E", "\u064A\u064F\u0631\u0650\u064A\u064E\u0627", "\u062A\u064F\u0631\u0650\u064A\u064E\u0627", "\u064A\u064F\u0631\u064F\u0648\u0627", "\u062A\u064F\u0631\u0650\u064A\u0646\u064E"]),
+        majzum: rows(["\u0623\u064F\u0631\u0650", "\u0646\u064F\u0631\u0650", "\u062A\u064F\u0631\u0650", "\u062A\u064F\u0631\u0650\u064A", "\u062A\u064F\u0631\u0650\u064A\u064E\u0627", "\u062A\u064F\u0631\u064F\u0648\u0627", "\u062A\u064F\u0631\u0650\u064A\u0646\u064E", "\u064A\u064F\u0631\u0650", "\u062A\u064F\u0631\u0650", "\u064A\u064F\u0631\u0650\u064A\u064E\u0627", "\u062A\u064F\u0631\u0650\u064A\u064E\u0627", "\u064A\u064F\u0631\u064F\u0648\u0627", "\u062A\u064F\u0631\u0650\u064A\u0646\u064E"])
+      },
+      amr: amrRows(["\u0623\u064E\u0631\u0650", "\u0623\u064E\u0631\u0650\u064A", "\u0623\u064E\u0631\u0650\u064A\u064E\u0627", "\u0623\u064E\u0631\u064F\u0648\u0627", "\u0623\u064E\u0631\u0650\u064A\u0646\u064E"]),
+      masdar: { word: "\u0625\u0650\u0631\u064E\u0627\u0621\u064E\u0629", others: [], note: "\u0642\u064A\u0627\u0633\u064A \u0639\u0644\u0649 \u0648\u0632\u0646 \u0625\u0650\u0641\u0652\u0639\u064E\u0627\u0644" },
+      rules: [
+        "\u0647\u0645\u0632\u0629 \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0645\u0636\u0645\u0648\u0645\u0629: \u0623\u064F\u0631\u0650\u064A\u060C \u0646\u064F\u0631\u0650\u064A\u060C \u0648\u064A\u064F\u062D\u0630\u0641 \u062D\u0631\u0641 \u0627\u0644\u0639\u0644\u0629 \u0641\u064A \u0627\u0644\u0645\u062C\u0632\u0648\u0645: \u0644\u0645 \u064A\u064F\u0631\u0650.",
+        "\u0627\u0644\u0623\u0645\u0631 \xAB\u0623\u064E\u0631\u0650\xBB \u0628\u0641\u062A\u062D \u0627\u0644\u0647\u0645\u0632\u0629 \u0644\u0623\u0646\u0647\u0627 \u0647\u0645\u0632\u0629 \u0642\u0637\u0639 \u0645\u0646 \u0627\u0644\u0645\u0627\u0636\u064A \u0627\u0644\u0631\u0628\u0627\u0639\u064A."
+      ]
+    },
+    "\u0648\u0623\u0649": {
+      root: "\u0648\u0623\u0649",
+      type: "\u0634\u0627\u0630 (\u0644\u0641\u064A\u0641 \u0645\u0641\u0631\u0648\u0642 \u0645\u0647\u0645\u0648\u0632)",
+      formName: "\u0648\u0623\u0649",
+      note: "\u0648\u0623\u0649 \u064A\u064E\u0626\u0650\u064A \u0648\u0623\u064A\u064B\u0627: \u0648\u0639\u062F. \u0646\u0627\u062F\u0631 \u0627\u0644\u0627\u0633\u062A\u0639\u0645\u0627\u0644\u060C \u0648\u0645\u0636\u0627\u0631\u0639\u0647 \u064A\u064E\u0626\u0650\u064A.",
+      madi: rows(["\u0648\u064E\u0623\u064E\u064A\u0652\u062A\u064F", "\u0648\u064E\u0623\u064E\u064A\u0652\u0646\u064E\u0627", "\u0648\u064E\u0623\u064E\u064A\u0652\u062A\u064E", "\u0648\u064E\u0623\u064E\u064A\u0652\u062A\u0650", "\u0648\u064E\u0623\u064E\u064A\u0652\u062A\u064F\u0645\u064E\u0627", "\u0648\u064E\u0623\u064E\u064A\u0652\u062A\u064F\u0645\u0652", "\u0648\u064E\u0623\u064E\u064A\u0652\u062A\u064F\u0646\u064E\u0651", "\u0648\u064E\u0623\u064E\u0649", "\u0648\u064E\u0623\u064E\u062A\u0652", "\u0648\u064E\u0623\u064E\u064A\u064E\u0627", "\u0648\u064E\u0623\u064E\u062A\u064E\u0627", "\u0648\u064E\u0623\u064E\u0648\u0652\u0627", "\u0648\u064E\u0623\u064E\u064A\u0652\u0646\u064E"]),
+      mudari: {
+        marfu: rows(["\u0623\u064E\u0626\u0650\u064A", "\u0646\u064E\u0626\u0650\u064A", "\u062A\u064E\u0626\u0650\u064A", "\u062A\u064E\u0626\u0650\u064A\u0646\u064E", "\u062A\u064E\u0626\u0650\u064A\u064E\u0627\u0646\u0650", "\u062A\u064E\u0626\u064F\u0648\u0646\u064E", "\u062A\u064E\u0626\u0650\u064A\u0646\u064E", "\u064A\u064E\u0626\u0650\u064A", "\u062A\u064E\u0626\u0650\u064A", "\u064A\u064E\u0626\u0650\u064A\u064E\u0627\u0646\u0650", "\u062A\u064E\u0626\u0650\u064A\u064E\u0627\u0646\u0650", "\u064A\u064E\u0626\u064F\u0648\u0646\u064E", "\u064A\u064E\u0626\u0650\u064A\u0646\u064E"]),
+        mansub: rows(["\u0623\u064E\u0626\u0650\u064A\u064E", "\u0646\u064E\u0626\u0650\u064A\u064E", "\u062A\u064E\u0626\u0650\u064A\u064E", "\u062A\u064E\u0626\u0650\u064A", "\u062A\u064E\u0626\u0650\u064A\u064E\u0627", "\u062A\u064E\u0626\u064F\u0648\u0627", "\u062A\u064E\u0626\u0650\u064A\u0646\u064E", "\u064A\u064E\u0626\u0650\u064A\u064E", "\u062A\u064E\u0626\u0650\u064A\u064E", "\u064A\u064E\u0626\u0650\u064A\u064E\u0627", "\u062A\u064E\u0626\u0650\u064A\u064E\u0627", "\u064A\u064E\u0626\u064F\u0648\u0627", "\u062A\u064E\u0626\u0650\u064A\u0646\u064E"]),
+        majzum: rows(["\u0623\u064E\u0626\u0650", "\u0646\u064E\u0626\u0650", "\u062A\u064E\u0626\u0650", "\u062A\u064E\u0626\u0650\u064A", "\u062A\u064E\u0626\u0650\u064A\u064E\u0627", "\u062A\u064E\u0626\u064F\u0648\u0627", "\u062A\u064E\u0626\u0650\u064A\u0646\u064E", "\u064A\u064E\u0626\u0650", "\u062A\u064E\u0626\u0650", "\u064A\u064E\u0626\u0650\u064A\u064E\u0627", "\u062A\u064E\u0626\u0650\u064A\u064E\u0627", "\u064A\u064E\u0626\u064F\u0648\u0627", "\u062A\u064E\u0626\u0650\u064A\u0646\u064E"])
+      },
+      amr: amrRows(["\u0625\u0650\u0647\u0652", "\u0625\u0650\u064A", "\u0625\u0650\u064A\u064E\u0627", "\u0625\u064F\u0648\u0627", "\u0625\u0650\u064A\u0646\u064E"]),
+      masdar: { word: "\u0648\u064E\u0623\u0652\u064A", others: ["\u0648\u064E\u0639\u0652\u062F"], note: "\u0645\u0635\u062F\u0631 \u0633\u0645\u0627\u0639\u064A" },
+      rules: [
+        "\u062A\u064F\u062D\u0630\u0641 \u0641\u0627\u0621 \u0627\u0644\u0641\u0639\u0644 (\u0627\u0644\u0648\u0627\u0648) \u0641\u064A \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0648\u0627\u0644\u0623\u0645\u0631 \u0643\u0645\u0627 \u0641\u064A \u0627\u0644\u0645\u062B\u0627\u0644\u060C \u0648\u064A\u0628\u0642\u0649 \u0627\u0644\u0647\u0645\u0632: \u064A\u064E\u0626\u0650\u064A.",
+        "\u0645\u0636\u0627\u0631\u0639\u0647\u0627 \u0648\u0623\u0645\u0631\u0647\u0627 \u0634\u062F\u064A\u062F\u0627 \u0627\u0644\u0634\u0630\u0648\u0630\u060C \u0648\u0644\u0627 \u064A\u064F\u0633\u062A\u0639\u0645\u0644\u0627\u0646 \u0625\u0644\u0627 \u0642\u0644\u064A\u0644\u064B\u0627."
+      ]
+    }
+  };
+  var SISTERS = [
+    { root: "\u0643\u0627\u0646", name: "\u0643\u0627\u0646", kind: "\u0646\u0627\u0642\u0635\u0629", note: "\u0627\u0644\u0623\u0645: \u0643\u0627\u0646 \u064A\u064E\u0643\u064F\u0648\u0646\u060C \u062A\u0631\u0641\u0639 \u0627\u0644\u0627\u0633\u0645 \u0648\u062A\u0646\u0635\u0628 \u0627\u0644\u062E\u0628\u0631." },
+    { root: "\u0623\u0635\u0628\u062D", name: "\u0623\u0635\u0628\u062D", kind: "\u0646\u0627\u0642\u0635\u0629", note: "\u0623\u0641\u0639\u0627\u0644 \u062A\u0627\u0645\u0651\u0629 \u0627\u0644\u062A\u0635\u0631\u0641\u060C \u062A\u0639\u0645\u0644 \u0639\u0645\u0644 \u0643\u0627\u0646." },
+    { root: "\u0623\u0645\u0633\u0649", name: "\u0623\u0645\u0633\u0649", kind: "\u0646\u0627\u0642\u0635\u0629", note: "" },
+    { root: "\u0623\u0636\u062D\u0649", name: "\u0623\u0636\u062D\u0649", kind: "\u0646\u0627\u0642\u0635\u0629", note: "" },
+    { root: "\u0638\u0644", name: "\u0638\u0644\u0651", kind: "\u0646\u0627\u0642\u0635\u0629", note: "\u0645\u0636\u0639\u0651\u0641: \u0638\u064E\u0644\u0650\u0644\u0652\u062A\u064F\u060C \u064A\u064E\u0638\u064E\u0644\u064F\u0651." },
+    { root: "\u0628\u0627\u062A", name: "\u0628\u0627\u062A", kind: "\u0646\u0627\u0642\u0635\u0629", note: "\u0628\u0627\u062A \u064A\u064E\u0628\u064A\u062A." },
+    { root: "\u0635\u0627\u0631", name: "\u0635\u0627\u0631", kind: "\u0646\u0627\u0642\u0635\u0629", note: "\u0644\u0644\u062A\u062D\u0648\u0644." },
+    { root: "\u0644\u064A\u0633", name: "\u0644\u064A\u0633", kind: "\u0646\u0627\u0642\u0635\u0629 \u062C\u0627\u0645\u062F\u0629", note: "\u062C\u0627\u0645\u062F\u0629 \u0644\u0627 \u0645\u0636\u0627\u0631\u0639 \u0644\u0647\u0627." },
+    { root: "\u0632\u0627\u0644", name: "\u0645\u0627 \u0632\u0627\u0644", kind: "\u0646\u0627\u0642\u0635\u0629", note: "\u062A\u0633\u0628\u0642\u0647\u0627 \u0646\u0641\u064A \u0623\u0648 \u0646\u0647\u064A: \u0645\u0627 \u0632\u0627\u0644\u060C \u0644\u0627 \u064A\u0632\u0627\u0644." },
+    { root: "\u0628\u0631\u062D", name: "\u0645\u0627 \u0628\u0631\u062D", kind: "\u0646\u0627\u0642\u0635\u0629", note: "" },
+    { root: "\u0641\u062A\u0626", name: "\u0645\u0627 \u0641\u062A\u0626", kind: "\u0646\u0627\u0642\u0635\u0629", note: "" },
+    { root: "\u0627\u0646\u0641\u0643", name: "\u0645\u0627 \u0627\u0646\u0641\u0643\u0651", kind: "\u0646\u0627\u0642\u0635\u0629", note: "" },
+    { root: "\u062F\u0627\u0645", name: "\u0645\u0627 \u062F\u0627\u0645", kind: "\u0646\u0627\u0642\u0635\u0629", note: "\u0645\u0635\u062F\u0631\u064A\u0629 \u0638\u0631\u0641\u064A\u0629: \u0645\u0627 \u062F\u0627\u0645." }
+  ];
+  var PHASE = [
+    { root: "\u0639\u0633\u0649", name: "\u0639\u0633\u0649", kind: "\u0631\u062C\u0627\u0621", note: "\u062C\u0627\u0645\u062F \u0641\u064A \u0627\u0644\u0627\u0633\u062A\u0639\u0645\u0627\u0644." },
+    { root: "\u0623\u0648\u0634\u0643", name: "\u0623\u0648\u0634\u0643", kind: "\u0631\u062C\u0627\u0621", note: "\u0623\u0648\u0634\u0643 \u0623\u0646 \u064A\u0641\u0639\u0644." },
+    { root: "\u0643\u0627\u062F", name: "\u0643\u0627\u062F", kind: "\u0645\u0642\u0627\u0631\u0628\u0629", note: "\u0643\u0627\u062F \u064A\u0641\u0639\u0644." },
+    { root: "\u0634\u0631\u0639", name: "\u0634\u0631\u0639", kind: "\u0634\u0631\u0648\u0639", note: "\u0634\u0631\u0639 \u064A\u0641\u0639\u0644." },
+    { root: "\u0623\u062E\u0630", name: "\u0623\u062E\u0630", kind: "\u0634\u0631\u0648\u0639", note: "\u0623\u062E\u0630 \u064A\u0641\u0639\u0644." },
+    { root: "\u0637\u0641\u0642", name: "\u0637\u0641\u0642", kind: "\u0634\u0631\u0648\u0639", note: "\u0637\u0641\u0642 \u064A\u0641\u0639\u0644." },
+    { root: "\u062C\u0639\u0644", name: "\u062C\u0639\u0644", kind: "\u0634\u0631\u0648\u0639", note: "\u062C\u0639\u0644 \u064A\u0641\u0639\u0644." },
+    { root: "\u0623\u0646\u0634\u0623", name: "\u0623\u0646\u0634\u0623", kind: "\u0634\u0631\u0648\u0639", note: "\u0623\u0646\u0634\u0623 \u064A\u0641\u0639\u0644." }
+  ];
+  var lookup = (root) => {
+    const b = String(root || "").trim();
+    return IRREGULAR[b] || JAMID[b] || null;
+  };
+  var conjugateIrregular = (root) => {
+    const e = lookup(root);
+    if (!e) return null;
+    return { ...e, irregular: true, warnings: [] };
+  };
+  var listIrregular = () => [
+    ...Object.values(IRREGULAR).map((e) => ({ root: e.root, kind: "\u0634\u0627\u0630", note: e.note })),
+    ...Object.values(JAMID).map((e) => ({ root: e.root, kind: "\u062C\u0627\u0645\u062F", note: e.note }))
+  ];
+  var isIrregular = (root) => !!lookup(root);
+
+  // src/all.js
+  var conjugateAny = (root, opt = {}) => {
+    const irr = conjugateIrregular(root);
+    if (irr) return irr;
+    return conjugate(root, opt);
+  };
+  return __toCommonJS(all_exports);
+})();
