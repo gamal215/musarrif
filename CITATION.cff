@@ -8,6 +8,7 @@ authors:
     alias: "Gamal Ayman"
     orcid: "https://orcid.org/0009-0009-6853-7174"
 version: 0.2.1
+doi: 10.5281/zenodo.24714650
 date-released: 2026-12-01
 license: Apache-2.0
 repository-code: "https://github.com/gamal215/musarrif"
