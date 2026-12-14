@@ -1,5 +1,8 @@
 # مصرّف — Arabic verb conjugator
 
+![Rule-based Arabic verb conjugator: the ten forms, passive, four-root verbs and derived nouns, with the grammar rule attached to every form. Offline. — نسخة تجريبية](assets/screenshot.png)
+
+
 Rule-based conjugation of Arabic verbs in the ten forms (الأوزان العشرة), for all thirteen pronouns, with the grammar rule attached to each form. Also: the passive, the four-root verb, the derived nouns (المشتقات), and a hand-written set of irregular and frozen verbs. No server, no model, no dependencies.
 
 **Version 0.2.1.** The tool is called مصرّف; the name is settled.
